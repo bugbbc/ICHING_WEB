@@ -33,6 +33,24 @@ test("clean URLs serve the nine original pages, including both languages", async
   }
 });
 
+test("all page menus keep the five bilingual sections without Community or Consult", () => {
+  for (const slug of pages) {
+    const html = fs.readFileSync(path.join(root, slug + ".html"), "utf8");
+    const panel = html.match(/<div class="nav-panel"[\s\S]*?<\/header>/)[0];
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
+    const nav = panel + footer;
+    assert.doesNotMatch(nav, /社群|Community|咨询|CONSULT|js-consult-link|ichingciv\.(net|com)|student-associations\.html/i, slug);
+    assert.equal((panel.match(/data-nav-toggle/g) || []).length, 3, slug);
+    const top = panel.replace(/<div class="nav-submenu">[\s\S]*?<\/div>/g, "");
+    const labels = [...top.matchAll(/<span class="lang-(?:zh|en)">([^<]+)<\/span/g)];
+    assert.deepEqual(labels.map(match => match[1]), [
+      "关于", "About", "研究", "Research", "活动", "Events",
+      "出版", "Publications", "联系", "Contact",
+    ], slug);
+    assert.match(panel, /id="lang-switch"/, slug);
+  }
+});
+
 test("old HTML links retain query parameters and use canonical paths", async () => {
   for (const slug of pages) {
     const response = await get("/" + slug + ".html?lang=zh&src=home");

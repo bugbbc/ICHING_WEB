@@ -375,21 +375,6 @@ html:not(.nav-ready) .nav-group:focus-within .nav-submenu,
   gap: 0.55rem;
 }
 
-.nav-cta {
-  padding: 0.82rem 1.2rem;
-  border-radius: 0.42rem;
-  background: var(--accent);
-  color: #fffdfa;
-  box-shadow: 0 12px 26px rgba(184, 137, 61, 0.18);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.nav-cta:hover,
-.nav-cta:focus-visible {
-  transform: translateY(-1px);
-}
-
 .page-main {
   min-height: 100vh;
 }

@@ -5,7 +5,6 @@
   const menuToggle = document.getElementById("menu-toggle");
   const navPanel = document.getElementById("nav-panel");
   const navGroups = Array.from(document.querySelectorAll(".nav-group"));
-  const consultLinks = Array.from(document.querySelectorAll(".js-consult-link"));
   // Keep regular page links usable when opened in a separate tab without storage.
   // Leave document fragments, downloads, mail links and other sites untouched.
   const pageLinks = Array.from(document.links).filter((link) =>
@@ -18,10 +17,6 @@
   const inquiryForms = Array.from(document.querySelectorAll(".js-inquiry-form"));
   const baguaModules = Array.from(document.querySelectorAll(".js-bagua"));
   const LANGUAGE_STORAGE_KEY = "center-language";
-  const CONSULT_URLS = {
-    zh: "https://ichingciv.com/zh/index.html",
-    en: "https://ichingciv.com/en/index.html",
-  };
   const titleText = {
     zh: body.dataset.titleZh || document.title,
     en: body.dataset.titleEn || document.title,
@@ -184,10 +179,6 @@
     document.querySelector(".footer-nav")?.setAttribute("aria-label", lang === "zh" ? "页脚导航" : "Footer Navigation");
     updatePlaceholders(lang);
     updateTopicText(lang);
-
-    consultLinks.forEach((link) => {
-      link.href = lang === "zh" ? CONSULT_URLS.zh : CONSULT_URLS.en;
-    });
 
     pageLinks.forEach((link) => {
       const url = new URL(link.href);
