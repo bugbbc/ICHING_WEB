@@ -165,18 +165,15 @@
     });
   }
 
-  function clearLanguageParamInUrl() {
-    const url = new URL(window.location.href);
-    if (url.searchParams.has("lang")) {
-      url.searchParams.delete("lang");
-      window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
-    }
-  }
-
   function setLanguage(lang) {
     body.dataset.lang = lang;
     html.lang = lang === "zh" ? "zh-CN" : "en";
     document.title = titleText[lang];
+    const home = document.querySelector(".breadcrumb a");
+    if (home) home.textContent = lang === "zh" ? "首页" : "Home";
+    document.querySelector(".brand")?.setAttribute("aria-label", lang === "zh" ? "网站首页" : "Site Home");
+    document.querySelector(".nav-links")?.setAttribute("aria-label", lang === "zh" ? "主导航" : "Main Navigation");
+    document.querySelector(".footer-nav")?.setAttribute("aria-label", lang === "zh" ? "页脚导航" : "Footer Navigation");
     updatePlaceholders(lang);
     updateTopicText(lang);
 
@@ -200,7 +197,8 @@
   }
 
   function getInitialLanguage() {
-    clearLanguageParamInUrl();
+    const requested = new URLSearchParams(window.location.search).get("lang");
+    if (requested === "zh" || requested === "en") return requested;
 
     try {
       const savedLanguage = sessionStorage.getItem(LANGUAGE_STORAGE_KEY);
@@ -218,70 +216,94 @@
     langSwitch.addEventListener("click", () => {
       const nextLang = body.dataset.lang === "zh" ? "en" : "zh";
       setLanguage(nextLang);
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("lang")) {
+        url.searchParams.set("lang", nextLang);
+        window.history.replaceState(window.history.state, "", url);
+      }
     });
   }
 
+  // Restore the current language when a page comes back from the history cache.
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) setLanguage(getInitialLanguage());
+  });
+
   if (menuToggle && navPanel) {
-    function closeNavGroups() {
+    const compact = window.matchMedia("(max-width: 1120px)");
+    const current = navPanel.querySelector("a.is-current");
+    current?.setAttribute("aria-current", "page");
+    let pinned = null;
+
+    function showGroup(active, pin = false) {
+      pinned = pin ? active : null;
       navGroups.forEach((group) => {
-        group.classList.remove("open");
-        const toggle = group.querySelector("[data-nav-toggle]");
-        if (toggle) {
-          toggle.setAttribute("aria-expanded", "false");
-        }
+        const open = group === active;
+        group.classList.toggle("open", open);
+        group.querySelector("[data-nav-toggle]")?.setAttribute("aria-expanded", String(open));
       });
     }
 
-    menuToggle.addEventListener("click", () => {
-      closeNavGroups();
-      const isOpen = navPanel.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
+    function setMenu(open) {
+      showGroup(null);
+      navPanel.classList.toggle("open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+    }
 
-    navGroups.forEach((group) => {
+    menuToggle.addEventListener("click", () => setMenu(!navPanel.classList.contains("open")));
+
+    navGroups.forEach((group, index) => {
       const toggle = group.querySelector("[data-nav-toggle]");
+      const submenu = group.querySelector(".nav-submenu");
+      if (!toggle || !submenu) return;
+      submenu.id ||= "submenu-" + index;
+      toggle.setAttribute("aria-controls", submenu.id);
 
-      if (!toggle) {
-        return;
-      }
-
-      toggle.addEventListener("click", (event) => {
-        event.preventDefault();
-
-        const willOpen = !group.classList.contains("open");
-        closeNavGroups();
-        group.classList.toggle("open", willOpen);
-        toggle.setAttribute("aria-expanded", String(willOpen));
+      toggle.addEventListener("click", () => {
+        showGroup(pinned === group ? null : group, true);
       });
-    });
-
-    Array.from(
-      document.querySelectorAll(
-        ".nav-links a, .footer-nav a, .footer-links a, .nav-cta",
-      ),
-    ).forEach((link) => {
-      link.addEventListener("click", () => {
-        closeNavGroups();
-        navPanel.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
+      group.addEventListener("pointerenter", (event) => {
+        if (!compact.matches && event.pointerType === "mouse" && !pinned) showGroup(group);
+      });
+      group.addEventListener("pointerleave", () => {
+        if (!compact.matches && !pinned && !submenu.contains(document.activeElement)) showGroup(null);
+      });
+      group.addEventListener("focusout", (event) => {
+        // Collapsing a stacked submenu on pointer-down moves the next target
+        // before its click. Let the clicked button switch groups instead.
+        if (compact.matches) return;
+        if (group.classList.contains("open") && !group.contains(event.relatedTarget)) showGroup(null);
       });
     });
 
     document.addEventListener("click", (event) => {
-      if (!navPanel.contains(event.target) && event.target !== menuToggle) {
-        closeNavGroups();
-        navPanel.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
+      if (menuToggle.contains(event.target)) return;
+      if (!navPanel.contains(event.target) || event.target.closest("a")) {
+        setMenu(false);
+      } else if (!event.target.closest(".nav-group")) {
+        showGroup(null);
       }
     });
 
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 860) {
-        closeNavGroups();
-        navPanel.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
+    document.addEventListener("focusin", (event) => {
+      if (!menuToggle.contains(event.target) && !navPanel.contains(event.target)) setMenu(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      const open = navPanel.querySelector(".nav-group.open");
+      if (open) {
+        showGroup(null);
+        open.querySelector("[data-nav-toggle]").focus();
+      } else if (navPanel.classList.contains("open")) {
+        setMenu(false);
+        menuToggle.focus();
       }
     });
+
+    compact.addEventListener("change", () => setMenu(false));
+    window.addEventListener("pageshow", () => setMenu(false));
+    html.classList.add("nav-ready");
   }
 
   function renderFuxiExplorer() {
@@ -666,6 +688,7 @@
     setActive(0);
   }
 
+  setLanguage(getInitialLanguage());
   renderFuxiExplorer();
 
   baguaModules.forEach((module) => {
@@ -804,12 +827,14 @@
     });
   });
 
-  if (revealItems.length) {
+  if (revealItems.length && "IntersectionObserver" in window &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
           }
         });
       },
@@ -817,7 +842,6 @@
     );
 
     revealItems.forEach((item) => observer.observe(item));
+    html.classList.add("reveal-ready");
   }
-
-  setLanguage(getInitialLanguage());
 })();
