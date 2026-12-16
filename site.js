@@ -6,6 +6,14 @@
   const navPanel = document.getElementById("nav-panel");
   const navGroups = Array.from(document.querySelectorAll(".nav-group"));
   const consultLinks = Array.from(document.querySelectorAll(".js-consult-link"));
+  // Keep regular page links usable when opened in a separate tab without storage.
+  // Leave document fragments, downloads, mail links and other sites untouched.
+  const pageLinks = Array.from(document.links).filter((link) =>
+    link.origin === window.location.origin &&
+    link.pathname.endsWith(".html") &&
+    !link.getAttribute("href").startsWith("#") &&
+    !link.hasAttribute("download")
+  );
   const revealItems = Array.from(document.querySelectorAll(".reveal"));
   const inquiryForms = Array.from(document.querySelectorAll(".js-inquiry-form"));
   const baguaModules = Array.from(document.querySelectorAll(".js-bagua"));
@@ -181,6 +189,12 @@
       link.href = lang === "zh" ? CONSULT_URLS.zh : CONSULT_URLS.en;
     });
 
+    pageLinks.forEach((link) => {
+      const url = new URL(link.href);
+      url.searchParams.set("lang", lang);
+      link.href = url.href;
+    });
+
     if (langSwitch) {
       langSwitch.textContent = lang === "zh" ? "EN" : "中文";
       langSwitch.setAttribute(
@@ -214,13 +228,20 @@
 
   if (langSwitch) {
     langSwitch.addEventListener("click", () => {
+      // Translation changes the height of earlier cards. Restore the active
+      // lecture only if its heading is in view, never after the reader moved on.
+      const target = document.querySelector(".content-card:target");
+      const heading = target?.querySelector("h3")?.getBoundingClientRect();
+      const keepTarget = heading && heading.bottom > document.querySelector(".site-header").offsetHeight &&
+        heading.top < window.innerHeight;
       const nextLang = body.dataset.lang === "zh" ? "en" : "zh";
       setLanguage(nextLang);
-      const url = new URL(window.location.href);
-      if (url.searchParams.has("lang")) {
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        const url = new URL(window.location.href);
         url.searchParams.set("lang", nextLang);
         window.history.replaceState(window.history.state, "", url);
       }
+      if (keepTarget) target.scrollIntoView({ block: "start", behavior: "instant" });
     });
   }
 
@@ -251,6 +272,15 @@
     }
 
     menuToggle.addEventListener("click", () => setMenu(!navPanel.classList.contains("open")));
+
+    function closeMenuAndFocusToggle() {
+      setMenu(false);
+      menuToggle.focus({ preventScroll: true });
+    }
+
+    langSwitch?.addEventListener("click", () => {
+      if (compact.matches) closeMenuAndFocusToggle();
+    });
 
     navGroups.forEach((group, index) => {
       const toggle = group.querySelector("[data-nav-toggle]");
@@ -292,12 +322,14 @@
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
       const open = navPanel.querySelector(".nav-group.open");
-      if (open) {
+      if (open?.contains(document.activeElement)) {
         showGroup(null);
         open.querySelector("[data-nav-toggle]").focus();
       } else if (navPanel.classList.contains("open")) {
-        setMenu(false);
-        menuToggle.focus();
+        closeMenuAndFocusToggle();
+      } else if (open) {
+        // A pointer-only hover must not steal keyboard focus on Escape.
+        showGroup(null);
       }
     });
 

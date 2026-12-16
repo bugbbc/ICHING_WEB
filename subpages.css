@@ -566,6 +566,13 @@ html:not(.nav-ready) .nav-group:focus-within .nav-submenu,
   padding: 1.35rem;
 }
 
+/* Account for the sticky bilingual header when following a lecture link. */
+.content-card:target {
+  scroll-margin-top: 4rem;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .content-card h2 {
   margin: 0 0 1.25rem;
   font-family: var(--font-serif);
@@ -851,6 +858,13 @@ html:not(.nav-ready) .nav-group:focus-within .nav-submenu,
 
   .page-title {
     font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .brand-title.lang-en {
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
   }
 }
 

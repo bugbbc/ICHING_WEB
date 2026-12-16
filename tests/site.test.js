@@ -90,6 +90,52 @@ test("only public content is served, preview cannot submit inquiries", async () 
   assert.equal(post.status, 405);
 });
 
+test("each lecture link targets its own bilingual card with the same date and titles", () => {
+  const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const lectures = fs.readFileSync(path.join(root, "lectures.html"), "utf8");
+  const rows = [...home.matchAll(/<article class="event-row">([\s\S]*?)<\/article>/g)];
+  assert.equal(rows.length, 3);
+  const targets = new Set();
+  for (const [, row] of rows) {
+    const date = row.match(/datetime="([\d-]+)T/)[1];
+    const href = row.match(/<a class="event-link" href="([^"]+)"/)[1];
+    const target = new URL(href, origin);
+    assert.equal(target.pathname, "/lectures.html");
+    assert.equal(target.hash, "#lecture-" + date);
+    targets.add(target.hash);
+    const card = lectures.split('id="' + target.hash.slice(1) + '"')[1]?.split("</article>")[0];
+    assert.ok(card, "Missing detail for " + href);
+    const dates = date.split("-").map(Number);
+    assert.ok(card.includes(dates[0] + " 年 " + dates[1] + " 月 " + dates[2] + " 日"));
+    const heading = html => html.match(/<h3>([\s\S]*?)<\/h3>/)[1]
+      .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    assert.equal(heading(card), heading(row));
+  }
+  assert.equal(targets.size, rows.length);
+});
+
+test("June 2026 lecture summaries agree with the schedule in both languages", () => {
+  const home = fs.readFileSync(path.join(root, "index.html"), "utf8").split('id="events"')[1];
+  const lectures = fs.readFileSync(path.join(root, "lectures.html"), "utf8");
+  for (const source of [home, lectures]) {
+    assert.match(source, /2026\s*年\s*6\s*月/);
+    assert.match(source, /June 2026/);
+    assert.doesNotMatch(source, /2026\s*年\s*5\s*月|即将举行|Upcoming Events|will host/i);
+  }
+});
+
+test("preview serves fresh assets while normal mode retains its static caching policy", async t => {
+  const normal = createServer();
+  await new Promise(resolve => normal.listen(0, "127.0.0.1", resolve));
+  t.after(() => normal.close());
+  for (const asset of ["/site.js?v=local", "/subpages.css", "/images/image.png"]) {
+    const preview = await get(asset, { method: "HEAD" });
+    const live = await fetch("http://127.0.0.1:" + normal.address().port + asset, { method: "HEAD" });
+    assert.equal(preview.headers.get("cache-control"), "no-store", asset);
+    assert.equal(live.headers.get("cache-control"), "public, max-age=3600", asset);
+  }
+});
+
 test("legacy links point to the correct section without forwarding queries off site", async () => {
   const routes = [
     ["/main/books.html?lang=zh", 301, "/books.html?lang=zh"],
@@ -105,18 +151,66 @@ test("legacy links point to the correct section without forwarding queries off s
   }
 });
 
-test("invalid inquiry bodies never reach storage or delivery", async (t) => {
+async function inquiryEndpoint(t) {
   const app = createServer();
   await new Promise(resolve => app.listen(0, "127.0.0.1", resolve));
   t.after(() => app.close());
+  const previous = process.env.DISABLE_SENDMAIL;
+  process.env.DISABLE_SENDMAIL = "1";
+  t.after(() => {
+    if (previous === undefined) delete process.env.DISABLE_SENDMAIL;
+    else process.env.DISABLE_SENDMAIL = previous;
+  });
+  return "http://127.0.0.1:" + app.address().port + "/api/inquiry";
+}
+
+test("invalid inquiry bodies never reach storage or delivery", async (t) => {
+  const url = await inquiryEndpoint(t);
   const storage = t.mock.method(fs.promises, "mkdir", async () => {
     throw new Error("unexpected write");
   });
-  const url = "http://127.0.0.1:" + app.address().port + "/api/inquiry";
   for (const body of ["null", "[]", "{", "{}", "x".repeat(1024 * 1024 + 1)]) {
     const response = await fetch(url, { method: "POST", body });
     assert.equal(response.status, 400);
     assert.equal((await response.json()).ok, false);
   }
   assert.equal(storage.mock.callCount(), 0);
+});
+
+test("inquiries reject non-text fields and broken Unicode before processing", async t => {
+  const url = await inquiryEndpoint(t);
+  const storage = t.mock.method(fs.promises, "mkdir", async () => {
+    throw new Error("unexpected write");
+  });
+  const sample = { name: "读者", email: "reader@example.invalid", message: "讲座安排" };
+  for (const field of [{ message: {} }, { email: [sample.email] }, { name: true },
+    { message: "\ud800" }, { subject: ["hello"] }, { name: "A\u0000B" }]) {
+    const response = await fetch(url, { method: "POST", body: JSON.stringify({ ...sample, ...field }) });
+    assert.equal(response.status, 400, JSON.stringify(field));
+  }
+  const corrupt = Buffer.from(JSON.stringify(sample));
+  corrupt[corrupt.indexOf("读")] = 0xff;
+  const result = await fetch(url, { method: "POST", body: corrupt });
+  assert.equal(result.status, 400);
+  assert.equal(storage.mock.callCount(), 0);
+});
+
+test("valid bilingual inquiries preserve text in storage and the fallback draft without sending mail", async t => {
+  const url = await inquiryEndpoint(t);
+  t.mock.method(fs.promises, "mkdir", async () => {});
+  const log = t.mock.method(fs.promises, "appendFile", async () => {});
+  const input = { name: "读者", email: "reader@example.invalid", topic: "event",
+    message: "讲座 #2 & Q&A\n读书会 📚" };
+  const response = await fetch(url, { method: "POST", body: JSON.stringify(input) });
+  const data = await response.json();
+  assert.equal(response.status, 202);
+  assert.equal(data.delivered, false);
+  assert.equal(data.reason, "disabled");
+  assert.equal(log.mock.callCount(), 1);
+  const saved = JSON.parse(log.mock.calls[0].arguments[1]);
+  assert.equal(saved.message, input.message);
+  assert.equal(saved.topicLabel, "Events and Lectures");
+  const draft = new URL(data.mailFallbackUrl);
+  assert.equal(draft.protocol, "mailto:");
+  assert.ok(draft.searchParams.get("body").endsWith(input.message));
 });

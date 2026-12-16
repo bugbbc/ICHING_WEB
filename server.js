@@ -109,24 +109,34 @@ function pickTopicLabel(topic) {
     research: "Academic Collaboration",
     relationship: "Relationship",
   };
-  return labels[topic] || "Website Inquiry";
+  return Object.hasOwn(labels, topic) ? labels[topic] : "Website Inquiry";
 }
 
 function normalizeRecord(input) {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     throw new ValidationError("request body must be an object");
   }
+  // Do not coerce arrays or objects into plausible-looking message text.
+  // Validate Unicode before saving, since the mail fallback encodes these fields.
+  function readField(key, fallback = "") {
+    const value = input[key] ?? "";
+    if (typeof value !== "string" || !value.isWellFormed() || value.includes("\0")) {
+      throw new ValidationError(key + " must be valid text");
+    }
+    return value.trim() || fallback;
+  }
+
   const record = {
-    email: String(input.email || "").trim(),
-    lang: String(input.lang || "zh").trim().toLowerCase(),
-    message: String(input.message || "").trim(),
-    name: String(input.name || "").trim(),
-    organization: String(input.organization || "").trim(),
-    page: String(input.page || "").trim(),
-    phone: String(input.phone || "").trim(),
-    subject: String(input.subject || "").trim(),
-    timeline: String(input.timeline || "").trim(),
-    topic: String(input.topic || "consulting").trim(),
+    email: readField("email"),
+    lang: readField("lang", "zh").toLowerCase(),
+    message: readField("message"),
+    name: readField("name"),
+    organization: readField("organization"),
+    page: readField("page"),
+    phone: readField("phone"),
+    subject: readField("subject"),
+    timeline: readField("timeline"),
+    topic: readField("topic", "consulting"),
   };
 
   if (!record.name) {
@@ -231,7 +241,8 @@ function readJsonBody(req) {
       if (bytes > MAX_BODY_SIZE) return;
       try {
         // A UTF-8 character can span multiple incoming chunks.
-        resolve(JSON.parse(Buffer.concat(chunks).toString("utf8")));
+        const decoder = new TextDecoder("utf-8", { fatal: true });
+        resolve(JSON.parse(decoder.decode(Buffer.concat(chunks))));
       } catch (error) {
         reject(new ValidationError("request body must be valid JSON"));
       }
@@ -273,7 +284,8 @@ async function serveStatic(req, res, filePath) {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || "application/octet-stream";
     const headers = {
-      "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=3600",
+      "Cache-Control": res.getHeader("Cache-Control") ??
+        (ext === ".html" ? "no-cache" : "public, max-age=3600"),
       "Content-Type": contentType,
       "Content-Length": stats.size,
     };
@@ -343,13 +355,14 @@ function requestHandler(req, res) {
       try {
         const payload = await readJsonBody(req);
         const record = normalizeRecord(payload);
+        const mailFallbackUrl = buildMailFallbackUrl(record);
         await persistInquiry(record);
         const mailResult = await deliverMail(record);
 
         sendJson(res, mailResult.delivered ? 200 : 202, {
           ok: true,
           delivered: Boolean(mailResult.delivered),
-          mailFallbackUrl: buildMailFallbackUrl(record),
+          mailFallbackUrl,
           reason: mailResult.reason || null,
           recipient: RECIPIENT_EMAIL,
           stored: true,
@@ -400,6 +413,7 @@ function requestHandler(req, res) {
 
 function createServer({ preview = false } = {}) {
   return http.createServer((req, res) => {
+    if (preview) res.setHeader("Cache-Control", "no-store");
     if (preview && req.method !== "GET" && req.method !== "HEAD") {
       res.setHeader("Allow", "GET, HEAD");
       sendText(res, 405, "Method Not Allowed");
