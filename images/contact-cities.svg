@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 250" fill="none" stroke="#e6c48d" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="water" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="540" y2="0">
+      <stop stop-color="#e6c48d" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#e6c48d"/>
+      <stop offset=".78" stop-color="#e6c48d"/>
+      <stop offset="1" stop-color="#e6c48d" stop-opacity="0"/>
+    </linearGradient>
+    <path id="spark" d="M0-5 1-1 5 0 1 1 0 5-1 1-5 0-1-1Z" fill="#f5d69e" stroke="none"/>
+  </defs>
+  <!-- A letter in flight between the two waterfronts. -->
+  <g opacity=".32">
+    <circle cx="270" cy="118" r="88"/>
+    <circle cx="270" cy="118" r="99" stroke-dasharray="1 6.14"/>
+    <path d="M207 118h126M270 88v103M213 145a65 65 0 0 1 114 0"/>
+  </g>
+  <path d="M100 67Q182 4 247 48M298 61Q340 97 386 50" stroke-width="1.65" stroke-dasharray="3 6"/>
+  <path d="M241 57 302 30l-17 50-19-15-10 10 1-15zM257 60l45-30-36 35-10 10" fill="#1b344a" stroke-width="1.8"/>
+  <path d="m266 65 36-35-17 50z" fill="#ebc78d" fill-opacity=".18"/>
+  <circle cx="99" cy="67" r="3" fill="#f1d59e"/>
+  <circle cx="387" cy="49" r="3" fill="#f1d59e"/>
+  <use href="#spark" x="197" y="75"/>
+  <use href="#spark" x="270" y="118"/>
+  <use href="#spark" x="470" y="112"/>
+  <use href="#spark" x="43" y="114"/>
+  <g stroke-width="1.1" opacity=".48">
+    <path d="M9 174q24-22 40-21l22-12 23 8 42-15 18 10 25-8 49 30 18 3 24 17"/>
+    <path d="M293 190v-17h10v-16h15m12 9h8v-30h15v27h16v-25h6v-11h8v36m28 2h10m32-21h17v15h9v-24h14v44h9v-12h15v16h11"/>
+  </g>
+  <!-- Hong Kong -->
+  <g stroke-width="1.65" fill="#1a3449">
+    <path d="M20 204v-21h11v-19h15v40M44 204v-63h8v-9h8v9h6v63M65 204v-44h10v44"/>
+    <path d="M76 204V99l4-10h4v-6h11v6h4l4 10v105M103 204v-64h15v64"/>
+    <path d="M118 204V112l17-17v32l16 17v60M135 95V73m-5 26V79"/>
+    <path d="M152 204v-31h13v-16h14v47M181 204v-55l12-16 12 16v55m-12-71v-20M205 204v-32h14v32M220 204v-18h17v18"/>
+    <path d="M48 174h15v30H48zM90 204v-34h16v34M164 204v-25h17v25"/>
+  </g>
+  <g opacity=".82">
+    <path d="M82 102v88M89 93v69m7-60v59M118 112l33 32-33 33 27 27M135 127l-17 17 33 33-27 27M135 96v108M118 144h33M118 177h33M193 134v70M181 149h24M186 154v39m13-39v39M49 148h12m-12 6h12m-12 6h12"/>
+    <path d="M34 188h8m-8 5h8m15-12v16m42-19v17m13-49v35m56 5h9m-9 6h9m36-14v18"/>
+  </g>
+  <!-- Shanghai -->
+  <g stroke-width="1.65" fill="#1b354a">
+    <path d="M300 204v-15h15v-11h11v26m-17 0 13-41m25 41-16-41m-10 0 3-24V97h6v42l3 24M327 95V56m-3 74h6"/>
+    <circle cx="327" cy="95" r="9.5"/>
+    <circle cx="327" cy="154" r="15"/>
+    <path d="M328 169v35m11-28h15v28M352 204v-93l9-11h17l7 104M355 112h20l-3 16h-11z"/>
+    <path d="M384 204q2-48 6-82t-2-42q12-7 27-4c-10 44 8 84 5 128Z"/>
+    <path d="M423 204v-60h4v-10h4v-9h4v-9h4v9h4v9h4v10h4v60m-14-88V99M451 204v-43h11v-10h8v53M470 204v-23h10v-12h13v35m0-13h17v13"/>
+  </g>
+  <g opacity=".8">
+    <path d="M318 95h18m-23 58h28m-26 6h24M358 136l4 57m8-57 5 57m17 7q17-79 0-118M385 182q18-35 28-89M400 79q-6 17-3 31M388 80l24 10M437 128v68m-10-47h20m-20 7h20m-20 7h20m-20 7h20m-20 7h20m-20 7h20m33-9h9m-9 7h9"/>
+    <path d="M245 197h51l-6 7h-36zM254 197l4-7h22l8 7M264 190v-5h9v5m-4-5v-8"/>
+  </g>
+  <g stroke="url(#water)" stroke-width="1.6">
+    <path d="M0 204h540"/>
+    <path d="M22 212h95m11 0h80m23 0h83m21 0h58m10 0h111M29 220h55m17 0h42m46 0h89m71 0h82m17 0h39M65 228h40m23 0h32m89 0h60m25 0h37m23 0h71M102 236h26m142 0h13m105 0h24" opacity=".58"/>
+  </g>
+</svg>

@@ -49,6 +49,7 @@ test("all page menus keep the five bilingual sections without Community or Consu
       ["research-team.html", "团队与网络", "Team and Networks"],
     ], slug);
     const top = panel.replace(/<div class="nav-submenu">[\s\S]*?<\/div>/g, "");
+    assert.match(top, /<a\b[^>]*href="contact\.html"[^>]*>\s*<span class="lang-zh">联系<\/span\s*>/, slug);
     const labels = [...top.matchAll(/<span class="lang-(?:zh|en)">([^<]+)<\/span/g)];
     assert.deepEqual(labels.map(match => match[1]), [
       "关于", "About", "研究", "Research", "活动", "Events",
@@ -124,6 +125,36 @@ test("the team page distinguishes the director, fellows, academic contacts and e
     assert.equal(list.match(/<dd>/g).length, size);
   }
   assert.equal(page.split('id="networks"')[1].match(/<li>/g).length, 6);
+});
+
+test("contact details distinguish official channels from the Shanghai Base address", async () => {
+  const page = await (await get("/contact")).text();
+  const [institute, shanghai] = [...page.matchAll(/<section class="contact-panel\b[^"]*"[^>]*>([\s\S]*?)<\/section>/g)]
+    .map(match => match[1].replace(/<\/?span\b[^>]*>/g, "").replaceAll("&#160;", " "));
+  assert.match(institute, /中国香港九龙旺角弥敦道610号荷李活商业中心11楼/);
+  assert.match(institute, /11th Floor, Hollywood Commercial Centre, 610 Nathan Road, Mong Kok, Kowloon, Hong Kong/);
+  assert.match(institute, /999077/);
+  assert.match(institute, /href="https:\/\/ichingciv\.org"[^>]*>\s*https:\/\/ichingciv\.org\s*</);
+  assert.match(shanghai, /易学与世界文明研究中心[\s\S]*Center for I Ching and World Civilizations/);
+  assert.match(shanghai, /中国上海市浦东新区沪城环路999号/);
+  assert.match(shanghai, /Hucheng Ring Road 999, Pudong, Shanghai, China\./);
+  assert.equal(shanghai.match(/<dd>/g).length, 1);
+  assert.doesNotMatch(shanghai, /mailto:|Postal Code|邮政编码/);
+  const skyline = await get("/images/contact-cities.svg", { method: "HEAD" });
+  assert.equal(skyline.status, 200);
+  assert.match(skyline.headers.get("content-type"), /^image\/svg\+xml/);
+});
+
+test("the institute and both conference translations link to the official mailbox", async () => {
+  for (const [path, count] of [["/contact", 1], ["/conferences", 2]]) {
+    const html = await (await get(path)).text();
+    const links = [...html.matchAll(/<a\b[^>]*href="mailto:([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+    assert.equal(links.length, count, path);
+    for (const [, recipient, label] of links) {
+      assert.equal(recipient, "info@ichingciv.org");
+      assert.equal(label, recipient);
+    }
+  }
 });
 
 test("old HTML links retain query parameters and use canonical paths", async () => {
@@ -307,5 +338,7 @@ test("valid bilingual inquiries preserve text in storage and the fallback draft 
   assert.equal(saved.topicLabel, "Events and Lectures");
   const draft = new URL(data.mailFallbackUrl);
   assert.equal(draft.protocol, "mailto:");
+  assert.equal(data.recipient, process.env.INQUIRY_EMAIL || "info@ichingciv.org");
+  assert.equal(draft.pathname, data.recipient);
   assert.ok(draft.searchParams.get("body").endsWith(input.message));
 });
