@@ -14,427 +14,11 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;600;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="subpages.css?v=20261217-13" />
     <style>
       :root {
-        --ink: #12263a;
-        --ink-soft: #20384f;
-        --paper: #f5f4ef;
-        --paper-deep: #ece8df;
-        --surface: #ffffff;
-        --line: rgba(18, 38, 58, 0.12);
         --line-strong: rgba(255, 255, 255, 0.16);
-        --accent: #b8893d;
-        --accent-soft: #d5b57f;
         --olive: #4d5f63;
-        --copy: #314456;
-        --muted: #6b7b89;
-        --shadow: 0 22px 48px rgba(18, 38, 58, 0.08);
-        --font-sans: "Source Sans 3", "Noto Sans SC", sans-serif;
-        --font-serif: "Cormorant Garamond", "Noto Serif SC", serif;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 6.5rem;
-      }
-
-      body {
-        margin: 0;
-        font-family: var(--font-sans);
-        background: linear-gradient(
-          180deg,
-          #fbfaf6 0%,
-          var(--paper) 22%,
-          #f7f5ef 100%
-        );
-        color: var(--copy);
-        line-height: 1.65;
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
-      }
-
-      body[data-lang="zh"] .lang-en,
-      body[data-lang="en"] .lang-zh {
-        display: none !important;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      button,
-      input,
-      textarea,
-      select {
-        font: inherit;
-      }
-
-      img {
-        display: block;
-        max-width: 100%;
-      }
-
-      .container {
-        width: min(1180px, calc(100% - 2rem));
-        margin: 0 auto;
-      }
-
-      .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 30;
-        backdrop-filter: blur(14px);
-        background: rgba(255, 255, 255, 0.94);
-        border-bottom: 1px solid var(--line);
-        box-shadow: 0 10px 28px rgba(18, 38, 58, 0.05);
-      }
-
-      .topline {
-        border-bottom: 1px solid var(--line);
-        background: linear-gradient(90deg, #11283d, #1a3045 60%, #24384a 100%);
-        font-size: 0.85rem;
-        color: rgba(255, 255, 255, 0.8);
-      }
-
-      .topline .container {
-        padding: 0.65rem 0;
-      }
-
-      .nav-wrap {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        min-height: 5.25rem;
-      }
-
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.9rem;
-        min-width: 0;
-        padding: 0.6rem 0.95rem 0.6rem 0.6rem;
-        border: 1px solid rgba(18, 38, 58, 0.12);
-        border-radius: 0.5rem;
-        background: rgba(255, 255, 255, 0.96);
-        box-shadow: 0 10px 26px rgba(18, 38, 58, 0.06);
-        transition: transform 0.2s ease, box-shadow 0.2s ease,
-          border-color 0.2s ease;
-      }
-
-      .brand:hover,
-      .brand:focus-visible {
-        transform: translateY(-1px);
-        border-color: rgba(184, 137, 61, 0.36);
-        box-shadow: 0 14px 30px rgba(18, 38, 58, 0.09);
-      }
-
-      .brand-mark {
-        width: 3.2rem;
-        height: 3.2rem;
-        display: grid;
-        align-content: center;
-        gap: 0.28rem;
-        padding: 0.7rem;
-        border-radius: 0.35rem;
-        background: linear-gradient(
-            180deg,
-            rgba(184, 137, 61, 0.12),
-            rgba(18, 38, 58, 0.04)
-          ),
-          #f7f3eb;
-        border: 1px solid rgba(18, 38, 58, 0.12);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
-      }
-
-      .brand-mark span {
-        display: block;
-        height: 0.22rem;
-        background: var(--ink);
-      }
-
-      .brand-mark .broken {
-        position: relative;
-        background: transparent;
-      }
-
-      .brand-mark .broken::before,
-      .brand-mark .broken::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        width: 40%;
-        height: 100%;
-        background: var(--ink);
-      }
-
-      .brand-mark .broken::after {
-        right: 0;
-      }
-
-      .brand-copy {
-        min-width: 0;
-      }
-
-      .brand-title {
-        display: block;
-        font-family: var(--font-serif);
-        line-height: 1.05;
-        color: var(--ink);
-      }
-
-      .brand-title.lang-zh {
-        font-size: clamp(1.35rem, 2vw, 1.72rem);
-        letter-spacing: 0.12em;
-      }
-
-      .brand-title.lang-en {
-        font-size: clamp(0.94rem, 1.22vw, 1.12rem);
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
-      .nav-panel {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 1.15rem;
-      }
-
-      .nav-links > a,
-      .nav-parent {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.55rem;
-        padding: 0.55rem 0;
-        color: var(--copy);
-        font-size: 0.9rem;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .nav-parent {
-        background: transparent;
-        border: 0;
-        cursor: pointer;
-      }
-
-      .nav-group {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-      }
-
-      .nav-group::after {
-        content: "";
-        position: absolute;
-        left: -1rem;
-        right: -1rem;
-        top: 100%;
-        height: 1rem;
-      }
-
-      .nav-links > a::after,
-      .nav-parent::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: -0.2rem;
-        width: 100%;
-        height: 2px;
-        background: var(--accent);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.25s ease;
-      }
-
-      .nav-links > a:hover::after,
-      .nav-links > a:focus-visible::after,
-      .nav-group:hover > .nav-parent::after,
-      .nav-group:focus-within > .nav-parent::after,
-      .nav-group.open > .nav-parent::after {
-        transform: scaleX(1);
-      }
-
-      .nav-caret {
-        width: 0.58rem;
-        height: 0.58rem;
-        margin-top: -0.12rem;
-        border-right: 1.5px solid currentColor;
-        border-bottom: 1.5px solid currentColor;
-        transform: rotate(45deg);
-        transition: transform 0.2s ease;
-      }
-
-      html:not(.nav-ready) .nav-group:hover .nav-caret,
-      html:not(.nav-ready) .nav-group:focus-within .nav-caret,
-      .nav-group.open .nav-caret {
-        transform: rotate(225deg);
-      }
-
-      .nav-submenu {
-        position: absolute;
-        top: calc(100% + 0.32rem);
-        left: -1rem;
-        min-width: 17.5rem;
-        padding: 0.75rem;
-        display: grid;
-        gap: 0.15rem;
-        border-radius: 0.55rem;
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.99);
-        box-shadow: 0 22px 44px rgba(18, 38, 58, 0.1),
-          0 0 0 1px rgba(18, 38, 58, 0.02);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transform: translateY(0.35rem);
-        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
-      }
-
-      /* Keep the final dropdown inside the viewport even while it is hidden. */
-      @media (width > 26em) {
-        .nav-group:last-of-type .nav-submenu {
-          left: auto;
-          right: -1rem;
-        }
-      }
-
-      .nav-submenu::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: -0.75rem;
-        height: 0.75rem;
-      }
-
-      .nav-submenu a {
-        padding: 0.88rem 0.95rem;
-        border-radius: 0.38rem;
-        font-size: 0.86rem;
-        line-height: 1.3;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        text-transform: none;
-      }
-
-      .nav-submenu a + a {
-        border-top: 1px solid rgba(17, 26, 32, 0.06);
-      }
-
-      .nav-submenu a:hover,
-      .nav-submenu a:focus-visible {
-        background: rgba(17, 26, 32, 0.045);
-      }
-
-      html:not(.nav-ready) .nav-group:hover .nav-submenu,
-      html:not(.nav-ready) .nav-group:focus-within .nav-submenu,
-      .nav-group.open .nav-submenu {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0);
-      }
-
-      .lang-switch,
-      .menu-toggle,
-      .button {
-        border: 1px solid transparent;
-        cursor: pointer;
-        transition: transform 0.2s ease, background-color 0.2s ease,
-          border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-      }
-
-      .lang-switch {
-        display: inline-grid;
-        grid-template-columns: 1.25rem 2.1em;
-        align-items: center;
-        justify-content: center;
-        gap: 0.45rem;
-        min-height: 2.75rem;
-        padding: 0.45rem 0.95rem;
-        border-color: rgba(184, 137, 61, 0.42);
-        border-radius: 2rem;
-        background: #fcfaf5;
-        color: var(--ink);
-        font: 600 0.94rem/1.25 var(--font-sans);
-        letter-spacing: 0.04em;
-        white-space: nowrap;
-      }
-
-      .lang-switch::before {
-        content: "";
-        width: 1.25rem;
-        height: 1.25rem;
-        background: url("images/language.svg") center / contain no-repeat;
-      }
-
-      .lang-switch:focus-visible {
-        outline: 2px solid var(--ink-soft);
-        outline-offset: 3px;
-      }
-
-      @media (hover: hover) {
-        .lang-switch:hover {
-          color: var(--surface);
-          background: var(--ink);
-          border-color: var(--ink);
-          box-shadow: 0 4px 12px rgba(18, 38, 58, 0.14);
-        }
-      }
-
-      .lang-switch:active {
-        background: var(--ink-soft);
-        color: var(--surface);
-        box-shadow: none;
-      }
-
-      @media (prefers-reduced-motion: no-preference) {
-        .lang-switch::before {
-          transition: transform 0.36s ease;
-        }
-
-        .lang-switch:lang(zh)::before {
-          transform: rotate(-23.5deg);
-        }
-
-        .lang-switch:active {
-          transform: scale(0.96);
-          transition-duration: 0.08s;
-        }
-      }
-
-      .menu-toggle {
-        background: var(--surface);
-        color: var(--ink);
-        border-color: rgba(17, 26, 32, 0.12);
-        border-radius: 0.4rem;
-        padding: 0.68rem 1rem;
-        font-size: 0.92rem;
-        white-space: nowrap;
-      }
-
-      .menu-toggle:hover {
-        transform: translateY(-1px);
-        border-color: rgba(159, 106, 52, 0.36);
-      }
-
-      .menu-toggle {
-        display: none;
       }
 
       .hero {
@@ -668,8 +252,7 @@
       .card-title,
       .publication-feature h3,
       .advisory-card h3,
-      .contact-card h3,
-      .footer-title {
+      .contact-card h3 {
         margin: 0;
         font-family: var(--font-serif);
         color: var(--ink);
@@ -1790,6 +1373,10 @@
       }
 
       .program-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
         padding: 1.45rem 1.35rem 1.55rem;
         text-align: center;
       }
@@ -1814,6 +1401,7 @@
       }
 
       .program-body h3 {
+        text-wrap: balance;
         margin: 0.8rem 0 0;
         color: var(--ink);
         font-size: 1.42rem;
@@ -1823,27 +1411,11 @@
       }
 
       .program-body p {
-        margin: 0.85rem 0 0;
+        margin: 0.85rem 0 1.15rem;
       }
 
       .program-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 2.85rem;
-        margin-top: 1.15rem;
-        padding: 0.75rem 1.3rem;
-        border-radius: 999px;
-        background: #111a20;
-        color: #fffaf2;
-        font-size: 0.84rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-
-      .program-link:hover {
-        background: var(--accent);
+        margin-top: auto;
       }
 
       .event-ledger {
@@ -1923,11 +1495,8 @@
         max-width: 48rem;
       }
 
-      .event-body-new .event-link {
-        display: inline-flex;
+      .event-link {
         margin-top: 0.75rem;
-        color: var(--accent);
-        font-weight: 700;
       }
 
       .fuxi-frame-circle,
@@ -2180,46 +1749,6 @@
         color: var(--muted);
       }
 
-      .footer {
-        padding: 2.2rem 0;
-        color: rgba(255, 250, 242, 0.7);
-        background: #11283d;
-        border-top: 1px solid rgba(255, 250, 242, 0.08);
-      }
-
-      .footer-grid {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1.2rem;
-      }
-
-      .footer-title {
-        color: #fffaf2;
-        font-size: 1.6rem;
-      }
-
-      .footer-copy p {
-        margin: 0.28rem 0 0;
-      }
-
-      .footer-nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.9rem 1.2rem;
-      }
-
-      .reveal-ready .reveal {
-        opacity: 0;
-        transform: translateY(22px);
-        transition: opacity 0.7s ease, transform 0.7s ease;
-      }
-
-      .reveal.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
       @media (max-width: 1080px) {
         .quick-links {
           grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2252,182 +1781,6 @@
         .image-card.medium,
         .image-card.wide {
           grid-column: auto;
-        }
-      }
-
-      /* Keep the five sections visible, with tighter spacing on smaller screens. */
-      @media (26em < width <= 64em) {
-        .nav-wrap,
-        .nav-panel,
-        .nav-links {
-          gap: clamp(0.65rem, 1.45vw, 0.95rem);
-        }
-
-        .brand {
-          gap: 0.65rem;
-          padding: 0.45rem 0.75rem 0.45rem 0.45rem;
-        }
-
-        .brand-mark {
-          flex: none;
-          width: 2.625rem;
-          height: 2.625rem;
-          padding: 0.55rem;
-        }
-
-        .brand-title.lang-en {
-          letter-spacing: 0.1em;
-          text-wrap: balance;
-        }
-
-        .nav-panel {
-          flex: none;
-        }
-
-        .nav-links > a,
-        .nav-parent {
-          gap: 0.38rem;
-          min-height: 2.75rem;
-          letter-spacing: 0.04em;
-          white-space: nowrap;
-        }
-
-        .nav-caret {
-          width: 0.5rem;
-          height: 0.5rem;
-        }
-
-        .lang-switch {
-          padding-inline: 0.75rem;
-        }
-
-        .nav-group:nth-of-type(2) .nav-submenu {
-          left: 50%;
-          translate: -50% 0;
-        }
-      }
-
-      @media (26em < width <= 54em) {
-        .nav-links > a,
-        .nav-parent {
-          text-transform: none;
-          letter-spacing: normal;
-        }
-      }
-
-      /* On narrow screens put the sections below the brand and language switch. */
-      @media (26em < width <= 46em) {
-        .nav-wrap {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) auto;
-          gap: 0.25rem 1rem;
-          padding-top: 0.5rem;
-        }
-
-        .brand {
-          justify-self: start;
-        }
-
-        .nav-panel {
-          display: contents;
-        }
-
-        .nav-links {
-          grid-column: 1 / -1;
-          grid-row: 2;
-          justify-content: space-between;
-          gap: 0.375rem;
-        }
-
-        .nav-links > a::after,
-        .nav-parent::after {
-          bottom: 0;
-        }
-      }
-
-      @media (max-width: 26em) {
-        .menu-toggle {
-          display: inline-flex;
-        }
-
-        .nav-panel {
-          position: absolute;
-          top: calc(100% + 0.8rem);
-          left: 0;
-          right: 0;
-          z-index: 20;
-          display: none;
-          flex-direction: column;
-          align-items: stretch;
-          padding: 1rem;
-          border-radius: 0.7rem;
-          border: 1px solid var(--line);
-          background: rgba(255, 255, 255, 0.99);
-          box-shadow: var(--shadow);
-        }
-
-        .nav-panel.open {
-          display: flex;
-          max-height: calc(100vh - 12rem);
-          max-height: calc(100dvh - 12rem);
-          overflow-y: auto;
-          overscroll-behavior: contain;
-        }
-
-        .nav-links {
-          flex-direction: column;
-          align-items: stretch;
-          gap: 0.2rem;
-        }
-
-        .nav-group {
-          width: 100%;
-          flex-direction: column;
-          align-items: stretch;
-        }
-
-        .nav-group::after,
-        .nav-submenu::before {
-          display: none;
-        }
-
-        .nav-links > a,
-        .nav-parent {
-          width: 100%;
-          justify-content: space-between;
-          padding: 0.7rem 0;
-        }
-
-        .nav-submenu {
-          position: static;
-          min-width: 0;
-          margin: 0 0 0.35rem;
-          padding: 0.2rem 0 0.2rem 0.9rem;
-          border: 0;
-          border-left: 1px solid rgba(17, 26, 32, 0.1);
-          border-radius: 0;
-          background: transparent;
-          box-shadow: none;
-          opacity: 1;
-          visibility: visible;
-          pointer-events: auto;
-          transform: none;
-          display: none;
-        }
-
-        .nav-submenu a {
-          padding: 0.62rem 0;
-          border-radius: 0;
-        }
-
-        .nav-submenu a:hover,
-        .nav-submenu a:focus-visible {
-          background: transparent;
-          color: var(--accent);
-        }
-
-        .nav-group.open .nav-submenu {
-          display: grid;
         }
       }
 
@@ -2488,8 +1841,7 @@
         }
 
         .section-head,
-        .form-foot,
-        .footer-grid {
+        .form-foot {
           align-items: start;
           flex-direction: column;
         }
@@ -2506,16 +1858,6 @@
       }
 
       @media (max-width: 640px) {
-        .topline {
-          font-size: 0.78rem;
-        }
-
-        .brand {
-          gap: 0.72rem;
-          padding: 0.45rem 0.72rem 0.45rem 0.45rem;
-          border-radius: 1.1rem;
-        }
-
         .section,
         .hero-grid {
           padding-bottom: 3rem;
@@ -2582,29 +1924,6 @@
         }
       }
 
-      @media (max-width: 340px) {
-        .brand-title.lang-en {
-          font-size: 0.9rem;
-          letter-spacing: 0.08em;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        .reveal,
-        .button,
-        .lang-switch,
-        .menu-toggle,
-        .nav-links > a::after,
-        .nav-parent::after,
-        .nav-caret,
-        .nav-submenu {
-          transition: none;
-        }
-      }
     </style>
   </head>
   <body
@@ -2728,9 +2047,7 @@
             </a>
           </nav>
 
-          <button class="lang-switch" id="lang-switch" type="button">
-            中文
-          </button>
+          <button class="lang-switch" id="lang-switch" type="button"><span class="action-face">中文</span></button>
         </div>
       </div>
     </header>
@@ -2850,8 +2167,10 @@
                   target="_blank"
                   rel="noopener"
                 >
-                  <span class="lang-zh">阅读论文</span>
-                  <span class="lang-en">Read PDF</span>
+                  <span class="action-face">
+                    <span class="lang-zh">阅读论文</span>
+                    <span class="lang-en">Read PDF</span>
+                  </span>
                 </a>
               </div>
             </article>
@@ -2876,8 +2195,10 @@
                   target="_blank"
                   rel="noopener"
                 >
-                  <span class="lang-zh">阅读论文</span>
-                  <span class="lang-en">Read PDF</span>
+                  <span class="action-face">
+                    <span class="lang-zh">阅读论文</span>
+                    <span class="lang-en">Read PDF</span>
+                  </span>
                 </a>
               </div>
             </article>
@@ -2902,8 +2223,10 @@
                   target="_blank"
                   rel="noopener"
                 >
-                  <span class="lang-zh">阅读论文</span>
-                  <span class="lang-en">Read PDF</span>
+                  <span class="action-face">
+                    <span class="lang-zh">阅读论文</span>
+                    <span class="lang-en">Read PDF</span>
+                  </span>
                 </a>
               </div>
             </article>
@@ -2928,8 +2251,10 @@
                   target="_blank"
                   rel="noopener"
                 >
-                  <span class="lang-zh">阅读论文</span>
-                  <span class="lang-en">Read PDF</span>
+                  <span class="action-face">
+                    <span class="lang-zh">阅读论文</span>
+                    <span class="lang-en">Read PDF</span>
+                  </span>
                 </a>
               </div>
             </article>
@@ -2963,8 +2288,10 @@
                   target="_blank"
                   rel="noopener"
                 >
-                  <span class="lang-zh">阅读专著</span>
-                  <span class="lang-en">Read PDF</span>
+                  <span class="action-face">
+                    <span class="lang-zh">阅读专著</span>
+                    <span class="lang-en">Read PDF</span>
+                  </span>
                 </a>
               </div>
             </article>
@@ -2995,8 +2322,10 @@
                   target="_blank"
                   rel="noopener"
                 >
-                  <span class="lang-zh">阅读专著</span>
-                  <span class="lang-en">Read PDF</span>
+                  <span class="action-face">
+                    <span class="lang-zh">阅读专著</span>
+                    <span class="lang-en">Read PDF</span>
+                  </span>
                 </a>
               </div>
             </article>
@@ -3069,8 +2398,10 @@
                     on textual layering and structural development.
                   </p>
                   <a class="event-link" href="lectures.html#lecture-2026-06-10">
-                    <span class="lang-zh">查看讲座详情</span>
-                    <span class="lang-en">View Lecture Details</span>
+                    <span class="action-face">
+                      <span class="lang-zh">查看讲座详情</span>
+                      <span class="lang-en">View Lecture Details</span>
+                    </span>
                   </a>
                 </div>
               </article>
@@ -3108,8 +2439,10 @@
                     psychology.
                   </p>
                   <a class="event-link" href="lectures.html#lecture-2026-06-17">
-                    <span class="lang-zh">查看讲座详情</span>
-                    <span class="lang-en">View Lecture Details</span>
+                    <span class="action-face">
+                      <span class="lang-zh">查看讲座详情</span>
+                      <span class="lang-en">View Lecture Details</span>
+                    </span>
                   </a>
                 </div>
               </article>
@@ -3149,8 +2482,10 @@
                     civilizational order.
                   </p>
                   <a class="event-link" href="lectures.html#lecture-2026-06-24">
-                    <span class="lang-zh">查看讲座详情</span>
-                    <span class="lang-en">View Lecture Details</span>
+                    <span class="action-face">
+                      <span class="lang-zh">查看讲座详情</span>
+                      <span class="lang-en">View Lecture Details</span>
+                    </span>
                   </a>
                 </div>
               </article>
@@ -3167,6 +2502,6 @@
         </div>
       </div>
     </footer>
-    <script src="site.js?v=20261217-5"></script>
+    <script src="site.js?v=20261217-13"></script>
   </body>
 </html>

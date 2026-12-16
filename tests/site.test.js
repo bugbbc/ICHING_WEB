@@ -63,11 +63,19 @@ test("home, subpages and menu interaction use the same narrow-screen breakpoint"
   const script = fs.readFileSync(path.join(root, "site.js"), "utf8");
   const compact = script.match(/const compact = window\.matchMedia\("([^"]+)"\)/)?.[1];
   assert.equal(compact, "(max-width: 26em)");
-  for (const file of ["index.html", "subpages.css"]) {
-    const css = fs.readFileSync(path.join(root, file), "utf8");
-    const menu = css.match(/@media\s+([^{]+?)\s*\{\s*\.menu-toggle\s*\{\s*display:\s*inline-flex/);
-    assert.equal(menu?.[1], compact, file);
+  const css = fs.readFileSync(path.join(root, "subpages.css"), "utf8");
+  const menu = css.match(/@media\s+([^{]+?)\s*\{\s*\.menu-toggle\s*\{\s*display:\s*inline-flex/);
+  assert.equal(menu?.[1], compact);
+  const assets = new Set();
+  for (const slug of pages) {
+    const html = fs.readFileSync(path.join(root, slug + ".html"), "utf8");
+    const shared = [...html.matchAll(/(?:href|src)="((?:subpages\.css|site\.js)\?v=[\d-]+)"/g)];
+    assert.equal(shared.length, 2, slug);
+    assets.add(shared.map(match => match[1]).join(" "));
+    assert.doesNotMatch(html, /\.menu-toggle\s*\{/, slug);
+    assert.match(html, /id="lang-switch"[^>]*><span class="action-face">中文<\/span>/, slug);
   }
+  assert.equal(assets.size, 1);
 });
 
 test("About presents the bilingual Institute, work and mission sections without footer shortcuts", () => {

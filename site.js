@@ -13,7 +13,6 @@
     !link.getAttribute("href").startsWith("#") &&
     !link.hasAttribute("download")
   );
-  const revealItems = Array.from(document.querySelectorAll(".reveal"));
   const inquiryForms = Array.from(document.querySelectorAll(".js-inquiry-form"));
   const baguaModules = Array.from(document.querySelectorAll(".js-bagua"));
   const LANGUAGE_STORAGE_KEY = "center-language";
@@ -187,7 +186,8 @@
     });
 
     if (langSwitch) {
-      langSwitch.textContent = lang === "zh" ? "EN" : "中文";
+      const label = langSwitch.querySelector(".action-face") || langSwitch;
+      label.textContent = lang === "zh" ? "EN" : "中文";
       langSwitch.lang = lang === "zh" ? "en" : "zh-CN";
       langSwitch.setAttribute(
         "aria-label",
@@ -247,13 +247,18 @@
     const current = navPanel.querySelector("a.is-current");
     current?.setAttribute("aria-current", "page");
     let pinned = null;
+    let leaveTimer;
 
     function showGroup(active, pin = false) {
+      clearTimeout(leaveTimer);
       pinned = pin ? active : null;
       navGroups.forEach((group) => {
         const open = group === active;
         group.classList.toggle("open", open);
         group.querySelector("[data-nav-toggle]")?.setAttribute("aria-expanded", String(open));
+        // The closing panel may still be fading out. Its links are already inactive.
+        const submenu = group.querySelector(".nav-submenu");
+        if (submenu) submenu.inert = !open;
       });
     }
 
@@ -285,10 +290,17 @@
         showGroup(pinned === group ? null : group, true);
       });
       group.addEventListener("pointerenter", (event) => {
-        if (!compact.matches && event.pointerType === "mouse" && !pinned) showGroup(group);
+        if (!compact.matches && event.pointerType === "mouse" && !pinned &&
+            !navPanel.querySelector(".nav-submenu :focus-visible")) showGroup(group);
       });
-      group.addEventListener("pointerleave", () => {
-        if (!compact.matches && !pinned && !submenu.contains(document.activeElement)) showGroup(null);
+      group.addEventListener("pointerleave", (event) => {
+        // Give diagonal mouse travel across the gap a little forgiveness.
+        // Clicks, Escape, keyboard focus and opening a sibling always take priority.
+        if (event.pointerType !== "mouse" || compact.matches || pinned ||
+            !group.classList.contains("open")) return;
+        leaveTimer = setTimeout(() => {
+          if (!pinned && !submenu.contains(document.activeElement)) showGroup(null);
+        }, 125);
       });
       group.addEventListener("focusout", (event) => {
         // Collapsing a stacked submenu on pointer-down moves the next target
@@ -851,21 +863,111 @@
     });
   });
 
-  if (revealItems.length && "IntersectionObserver" in window &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 },
-    );
+  // Only the inner face moves. The link's hit area and keyboard outline stay put.
+  function setupAttraction() {
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const headerFaces = document.querySelectorAll(".site-header .action-face, .brand-mark");
+    const pageFaces = document.querySelectorAll("main .action-face");
+    const radius = 28;
+    const maxPull = 4;
+    let active = null;
+    let frame = 0;
+    let point;
 
-    revealItems.forEach((item) => observer.observe(item));
-    html.classList.add("reveal-ready");
+    function release() {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      active?.style.removeProperty("translate");
+      active = null;
+    }
+
+    function update() {
+      frame = 0;
+      const { x, y, inHeader } = point;
+      let closest = null;
+      let distance = radius;
+      let offset;
+      for (const face of inHeader ? headerFaces : pageFaces) {
+        const control = face.parentElement;
+        const rect = control.getBoundingClientRect();
+        if (!rect.width || !rect.height || rect.bottom < 0 || rect.top > innerHeight) continue;
+        const dx = x - rect.left - rect.width / 2;
+        const dy = y - rect.top - rect.height / 2;
+        const gap = Math.hypot(Math.max(0, Math.abs(dx) - rect.width / 2),
+          Math.max(0, Math.abs(dy) - rect.height / 2));
+        if (gap >= distance) continue;
+        // Fade the pull to zero at the edge of the approach zone.
+        const strength = (1 - gap / radius) * Math.min(0.13, maxPull / (Math.hypot(dx, dy) || 1));
+        distance = gap;
+        closest = face;
+        offset = (dx * strength).toFixed(2) + "px " + (dy * strength).toFixed(2) + "px";
+        if (!gap) break;
+      }
+      if (closest !== active) release();
+      active = closest;
+      if (active && active.style.translate !== offset) active.style.translate = offset;
+    }
+
+    function track(event) {
+      if (event.pointerType !== "mouse" || event.buttons || event.target.closest(".nav-links")) {
+        release();
+        return;
+      }
+      point = { x: event.clientX, y: event.clientY, inHeader: Boolean(event.target.closest(".site-header")) };
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    function sync() {
+      release();
+      if (fine.matches) {
+        document.addEventListener("pointermove", track, { passive: true });
+      } else {
+        document.removeEventListener("pointermove", track);
+      }
+    }
+
+    fine.addEventListener("change", sync);
+    sync();
+    for (const type of ["pointerleave", "pointercancel", "keydown", "visibilitychange", "click"]) {
+      document.addEventListener(type, release);
+    }
+    window.addEventListener("blur", release);
+    window.addEventListener("resize", release);
+    window.addEventListener("scroll", release, { passive: true, capture: true });
   }
+
+  // Default visibility is always readable, including in print, find-in-page and
+  // browsers without observers. Never animate a whole multi-screen article.
+  function setupEntrances() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduce.matches || !("IntersectionObserver" in window)) return;
+    const items = document.querySelectorAll([
+      ".reveal:not(.event-ledger)", ".event-row", ".page-title", ".hero-meta-card",
+      ".section-head", ".card-grid > .content-card", ".split-layout > *", ".contact-panel",
+      ".about-intro", ".work-columns article", ".about-mission", ".chapter-heading",
+      ".field-card", ".current-project", ".emerging-project", ".director",
+      ".fellows-list", ".network-list", ".exchange-grid", ".page-section > .container > .content-card > h2",
+    ].join(","));
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (!entry.target.matches(":target, :focus-within") && entry.boundingClientRect.top >= 0 &&
+            entry.boundingClientRect.height < window.innerHeight) {
+          entry.target.classList.add("arrived");
+        }
+      }
+    });
+    items.forEach(item => observer.observe(item));
+    document.addEventListener("focusin", (event) => {
+      event.target.closest(".arrived")?.classList.remove("arrived");
+    });
+    reduce.addEventListener("change", () => {
+      observer.disconnect();
+      items.forEach(item => item.classList.remove("arrived"));
+    }, { once: true });
+  }
+
+  setupEntrances();
+  setupAttraction();
 })();

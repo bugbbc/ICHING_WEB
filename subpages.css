@@ -1,4 +1,5 @@
 :root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ink: #12263a;
   --ink-soft: #20384f;
   --paper: #f5f4ef;
@@ -101,20 +102,21 @@ img {
   border-radius: 0.5rem;
   background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 10px 26px rgba(18, 38, 58, 0.06);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+  transition: border-color 200ms ease;
 }
 
-.brand:hover,
-.brand:focus-visible {
-  transform: translateY(-1px);
-  border-color: rgba(184, 137, 61, 0.36);
-  box-shadow: 0 14px 30px rgba(18, 38, 58, 0.09);
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover {
+    border-color: var(--accent-soft);
+  }
+
+  .brand:hover .brand-mark {
+    color: #996b25;
+  }
 }
 
 .brand-mark {
+  color: var(--ink);
   width: 3.2rem;
   height: 3.2rem;
   display: grid;
@@ -132,7 +134,7 @@ img {
 .brand-mark span {
   display: block;
   height: 0.22rem;
-  background: var(--ink);
+  background: currentColor;
 }
 
 .brand-mark .broken {
@@ -147,7 +149,7 @@ img {
   top: 0;
   width: 40%;
   height: 100%;
-  background: var(--ink);
+  background: currentColor;
 }
 
 .brand-mark .broken::after {
@@ -190,6 +192,7 @@ img {
 
 .nav-links > a,
 .nav-parent {
+  transition: color 160ms ease;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -217,25 +220,38 @@ img {
   width: 100%;
   height: 2px;
   background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s ease;
+  transform: scaleX(0.16);
+  opacity: 0;
+  transition: transform 250ms var(--ease-out), opacity 160ms ease;
 }
 
-.nav-links > a:hover::after,
 .nav-links > a:focus-visible::after,
-.nav-group:hover > .nav-parent::after,
-.nav-group:focus-within > .nav-parent::after,
+.nav-parent:focus-visible::after,
 .nav-group.open > .nav-parent::after,
 .nav-links > a.is-current::after,
 .nav-parent.is-current::after {
+  opacity: 1;
   transform: scaleX(1);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .nav-links > a:hover::after,
+  .nav-parent:hover::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .nav-links > a:hover,
+  .nav-parent:hover {
+    color: #875b1c;
+  }
+}
+
+.nav-group.open > .nav-parent,
 .nav-links > a.is-current,
 .nav-parent.is-current,
 .nav-submenu a.is-current {
-  color: var(--accent);
+  color: #906321;
 }
 
 .nav-group {
@@ -260,7 +276,7 @@ img {
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
   transform: rotate(45deg);
-  transition: transform 0.2s ease;
+  transition: transform 200ms var(--ease-out);
 }
 
 html:not(.nav-ready) .nav-group:hover .nav-caret,
@@ -286,11 +302,16 @@ html:not(.nav-ready) .nav-group:focus-within .nav-caret,
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(0.35rem);
+  transform-origin: 15% top;
+  transform: translateY(-5px) scale(0.98);
   transition:
-    opacity 0.2s ease,
-    transform 0.2s ease,
-    visibility 0.2s ease;
+    opacity 160ms ease,
+    transform 200ms var(--ease-out),
+    visibility 160ms;
+}
+
+.nav-group:last-of-type .nav-submenu {
+  transform-origin: 85% top;
 }
 
 /* Keep the final dropdown inside the viewport even while it is hidden. */
@@ -311,6 +332,7 @@ html:not(.nav-ready) .nav-group:focus-within .nav-caret,
 }
 
 .nav-submenu a {
+  transition: color 160ms ease, background-color 160ms ease;
   padding: 0.88rem 0.95rem;
   border-radius: 0.38rem;
   font-size: 0.86rem;
@@ -324,9 +346,16 @@ html:not(.nav-ready) .nav-group:focus-within .nav-caret,
   border-top: 1px solid rgba(17, 26, 32, 0.06);
 }
 
-.nav-submenu a:hover,
-.nav-submenu a:focus-visible {
-  background: rgba(17, 26, 32, 0.045);
+.nav-submenu a:is(:focus-visible, :active) {
+  color: #805719;
+  background: #f8f3e9;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-submenu a:hover {
+    color: #805719;
+    background: #f8f3e9;
+  }
 }
 
 html:not(.nav-ready) .nav-group:hover .nav-submenu,
@@ -338,95 +367,200 @@ html:not(.nav-ready) .nav-group:focus-within .nav-submenu,
   transform: translateY(0);
 }
 
+/* Motion shared by the home page and the eight section pages. */
 .lang-switch,
-.menu-toggle,
-.button {
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.lang-switch {
-  display: inline-grid;
-  grid-template-columns: 1.25rem 2.1em;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  min-height: 2.75rem;
-  padding: 0.45rem 0.95rem;
-  border-color: rgba(184, 137, 61, 0.42);
+.menu-toggle {
+  padding: 0;
+  background: transparent;
+  border: 0;
   border-radius: 2rem;
-  background: #fcfaf5;
   color: var(--ink);
   font: 600 0.94rem/1.25 var(--font-sans);
   letter-spacing: 0.04em;
   white-space: nowrap;
-}
-
-.lang-switch::before {
-  content: "";
-  width: 1.25rem;
-  height: 1.25rem;
-  background: url("images/language.svg") center / contain no-repeat;
-}
-
-.lang-switch:focus-visible {
-  outline: 2px solid var(--ink-soft);
-  outline-offset: 3px;
-}
-
-@media (hover: hover) {
-  .lang-switch:hover {
-    color: var(--surface);
-    background: var(--ink);
-    border-color: var(--ink);
-    box-shadow: 0 4px 12px rgba(18, 38, 58, 0.14);
-  }
-}
-
-.lang-switch:active {
-  background: var(--ink-soft);
-  color: var(--surface);
-  box-shadow: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .lang-switch::before {
-    transition: transform 0.36s ease;
-  }
-
-  .lang-switch:lang(zh)::before {
-    transform: rotate(-23.5deg);
-  }
-
-  .lang-switch:active {
-    transform: scale(0.96);
-    transition-duration: 0.08s;
-  }
-}
-
-.menu-toggle {
-  background: var(--surface);
-  color: var(--ink);
-  border-color: rgba(17, 26, 32, 0.12);
-  border-radius: 0.4rem;
-  padding: 0.68rem 1rem;
-  font-size: 0.92rem;
-  white-space: nowrap;
-}
-
-.menu-toggle:hover {
-  transform: translateY(-1px);
-  border-color: rgba(159, 106, 52, 0.36);
+  cursor: pointer;
 }
 
 .menu-toggle {
   display: none;
+  font: inherit;
+  font-size: 0.92rem;
+  letter-spacing: normal;
+  padding: 0.68rem 1rem;
+  border: 1px solid var(--line);
+}
+
+.menu-toggle[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* The outer link stays stationary, even during a press or near its edge. */
+.program-link,
+.event-link,
+.research-links a,
+.content-card a[href$=".pdf"] {
+  display: inline-flex;
+  border-radius: 2rem;
+  max-width: 100%;
+}
+
+.action-face {
+  display: inline-flex;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  min-height: 2.75rem;
+  padding: 0.58rem 1.3rem;
+  border: 1px solid #a4814b;
+  border-radius: inherit;
+  color: var(--ink);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  --wash: var(--ink);
+  --lit: white;
+}
+
+.action-face::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--wash);
+  opacity: 0;
+}
+
+.program-link,
+.content-card a[href$=".pdf"] {
+  min-width: min(9.75rem, 100%);
+}
+
+.program-link .action-face,
+.content-card a[href$=".pdf"] .action-face {
+  width: 100%;
+  border-color: transparent;
+  background: var(--ink);
+  color: white;
+  --wash: #795522;
+}
+
+/* A drawn northeast arrow for documents, forward for lectures, down for chapters. */
+.action-face::after {
+  content: "";
+  width: 1.02rem;
+  height: 1.02rem;
+  flex: none;
+  background: currentColor;
+  mask: url("images/action-arrow.svg") center / contain no-repeat;
+  rotate: -45deg;
+}
+
+.event-link .action-face::after {
+  rotate: 0deg;
+}
+
+.research-links .action-face {
+  background: rgb(255 255 255 / 4%);
+  border-color: rgb(240 217 178 / 65%);
+  color: #fff6e8;
+  padding-inline: 1.05rem;
+  --wash: #fff7e9;
+  --lit: var(--ink);
+}
+
+.research-links .action-face::after {
+  rotate: 90deg;
+}
+
+.lang-switch .action-face {
+  display: grid;
+  grid-template-columns: 1.25rem 2.1em;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-color: rgba(184, 137, 61, 0.42);
+  background: #fcfaf5;
+}
+
+/* The globe occupies the first column, before the language name. */
+.lang-switch .action-face::after {
+  grid-area: 1 / 1;
+  width: 1.25rem;
+  height: 1.25rem;
+  rotate: none;
+  background: url("images/language.svg") center / contain no-repeat;
+  mask: none;
+}
+
+:is(a, button):is(:focus-visible, :active) > .action-face {
+  color: var(--lit);
+  border-color: var(--wash);
+}
+
+:is(a, button):is(:focus-visible, :active) > .action-face::before {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(a, button):hover > .action-face {
+    color: var(--lit);
+    border-color: var(--wash);
+  }
+
+  :is(a, button):hover > .action-face::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .action-face,
+  .brand-mark {
+    transition: translate 250ms var(--ease-out), transform 160ms var(--ease-out),
+      color 160ms ease, border-color 180ms ease;
+  }
+
+  .action-face::before {
+    transform: translateX(-12%) scaleX(0.86);
+    transform-origin: left;
+    transition: transform 250ms var(--ease-out), opacity 180ms ease;
+  }
+
+  .action-face::after {
+    transition: transform 250ms var(--ease-out);
+  }
+
+  :is(a, button):active:not(:focus-visible) > .action-face {
+    transform: scale(0.97);
+    transition-duration: 100ms;
+  }
+
+  :is(a, button):is(:focus-visible, :active) > .action-face::before {
+    transform: none;
+  }
+
+  .lang-switch:lang(zh) .action-face::after {
+    transform: rotate(-23.5deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(a, button):hover > .action-face::before {
+      transform: none;
+    }
+
+    a:hover > .action-face::after {
+      transform: translateX(3px);
+    }
+
+    .lang-switch:hover .action-face::after {
+      transform: rotate(24deg);
+    }
+  }
 }
 
 .button {
@@ -610,6 +744,17 @@ html:not(.nav-ready) .nav-group:focus-within .nav-submenu,
 
 .content-card {
   padding: 1.35rem;
+}
+
+.card-grid .content-card:has(a[href$=".pdf"]) {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+
+.content-card > p:has(> a[href$=".pdf"]) {
+  margin-top: auto;
+  padding-top: 1rem;
 }
 
 /* Account for the sticky bilingual header when following a lecture link. */
@@ -942,33 +1087,20 @@ html:not(.nav-ready) .nav-group:focus-within .nav-submenu,
 .research-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem clamp(1rem, 2.6vw, 2.25rem);
+  gap: 0.65rem 0.8rem;
   margin-top: 1.4rem;
 }
 
-.research-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding-right: 0.2rem;
-  min-height: 2.65rem;
-  border-bottom: 1px solid rgba(213, 181, 127, 0.6);
-  font-weight: 600;
-  color: #f4d7a8;
-}
+/* The book and network illustrations share the header with the three chapter links. */
+@media (50em < width <= 58em) {
+  .research-links:lang(en) {
+    gap: 0.5rem;
+  }
 
-.research-links a::after {
-  content: "";
-  width: 0.42rem;
-  height: 0.42rem;
-  border-right: 1.5px solid;
-  border-bottom: 1.5px solid;
-  transform: translateY(-0.1rem) rotate(45deg);
-}
-
-.research-links a:is(:hover, :focus-visible) {
-  color: #fff;
-  border-color: currentColor;
+  .research-links:lang(en) .action-face {
+    padding-inline: 0.55rem;
+    gap: 0.45rem;
+  }
 }
 
 .research-section {
@@ -1350,20 +1482,38 @@ html:not(.nav-ready) .nav-group:focus-within .nav-submenu,
     border-top: 1px solid var(--line);
   }
 
-  .research-links {
-    gap: 0.45rem 0.75rem;
-    font-size: 0.94rem;
-  }
-
   .research-links:lang(en) {
     display: grid;
+    gap: 0.5rem;
     justify-items: start;
   }
 
-  .research-links:lang(en) a {
+  .research-links:lang(en) a,
+  .research-links:lang(en) .action-face {
     width: 100%;
     justify-content: space-between;
-    min-height: 2.45rem;
+  }
+}
+
+@media (max-width: 29em) {
+  .research-links:lang(zh) {
+    gap: 0.375rem;
+  }
+
+  .research-links:lang(zh) a {
+    flex: 1 1 auto;
+  }
+
+  .research-links:lang(zh) .action-face {
+    width: 100%;
+    font-size: 0.875rem;
+    padding-inline: 0.3rem;
+    gap: 0.2rem;
+  }
+
+  .research-links:lang(zh) .action-face::after {
+    width: 0.85rem;
+    height: 0.85rem;
   }
 }
 
@@ -1665,13 +1815,14 @@ html:not(.nav-ready) .nav-group:focus-within .nav-submenu,
     height: 0.5rem;
   }
 
-  .lang-switch {
+  .lang-switch .action-face {
     padding-inline: 0.75rem;
   }
 
   .nav-group:nth-of-type(2) .nav-submenu {
     left: 50%;
     translate: -50% 0;
+    transform-origin: center top;
   }
 }
 
@@ -1766,6 +1917,17 @@ html:not(.nav-ready) .nav-group:focus-within .nav-submenu,
     padding: 0.7rem 0;
   }
 
+  .nav-links > a::after,
+  .nav-parent::after {
+    bottom: 0;
+    width: 2rem;
+    transform-origin: left;
+  }
+
+  .lang-switch .action-face {
+    width: 100%;
+  }
+
   .nav-submenu {
     position: static;
     min-width: 0;
@@ -1786,12 +1948,6 @@ html:not(.nav-ready) .nav-group:focus-within .nav-submenu,
   .nav-submenu a {
     padding: 0.62rem 0;
     border-radius: 0;
-  }
-
-  .nav-submenu a:hover,
-  .nav-submenu a:focus-visible {
-    background: transparent;
-    color: var(--accent);
   }
 
   .nav-group.open .nav-submenu {
@@ -1835,14 +1991,356 @@ html:not(.nav-ready) .nav-group:focus-within .nav-submenu,
   }
 }
 
+/* Details that help readers follow a link or find their place. */
+:where(a, button):focus-visible {
+  outline: 2px solid #865819;
+  outline-offset: 3px;
+}
+
+:is(.page-hero, .footer) a:focus-visible {
+  outline-color: #f3dba8;
+}
+
+.breadcrumb a,
+.footer-nav a,
+.content-card a[href^="mailto:"] {
+  position: relative;
+  text-underline-offset: 0.3em;
+}
+
+.content-card a[href^="mailto:"] {
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-decoration: underline var(--accent-soft);
+  overflow-wrap: anywhere;
+}
+
+.footer-nav a::after,
+.breadcrumb a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.15rem;
+  height: 1px;
+  background: var(--accent-soft);
+  opacity: 0;
+}
+
+:is(.contact-row, .content-card) a[href^="mailto:"]:is(:active, :focus-visible) {
+  color: #805719;
+  text-decoration-color: currentColor;
+}
+
+/* Non-link cards keep text stationary. The hairline only marks the current item. */
+:is(.intro-card, .explorer-shell, .program-card, .hero-meta-card, .work-columns article,
+    .card-grid > .content-card, .field-card, .contact-panel, .callout-card, .research-plans) {
+  position: relative;
+}
+
+:is(.intro-card, .explorer-shell, .program-card, .hero-meta-card, .work-columns article,
+    .card-grid > .content-card, .field-card, .contact-panel, .callout-card, .research-plans)::after {
+  content: "";
+  position: absolute;
+  inset: 0 1.4rem auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), #ead2a7);
+  transform-origin: left;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:is(.contact-panel, .card-grid > .content-card, .program-card):focus-within::after {
+  opacity: 1;
+}
+
+/* Decorative rings appear around the original square-round diagram and title plates. */
+.explorer-static-figure,
+.program-visual {
+  position: relative;
+  isolation: isolate;
+}
+
+.program-visual {
+  overflow: hidden;
+}
+
+.explorer-static-figure::after,
+.program-visual::before,
+.program-visual::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 1px solid var(--accent-soft);
+  opacity: 0;
+}
+
+.explorer-static-figure::after {
+  width: 84%;
+  aspect-ratio: 1;
+  left: 8%;
+  top: 50%;
+  translate: 0 -50%;
+  outline: 1px dashed var(--accent-soft);
+  outline-offset: 5px;
+}
+
+.program-visual::before,
+.program-visual::after {
+  width: 12rem;
+  height: 12rem;
+  z-index: -1;
+  outline: 1px dashed var(--accent-soft);
+  outline-offset: 7px;
+}
+
+.program-visual::before {
+  top: -8rem;
+  right: -5rem;
+}
+
+.program-visual::after {
+  bottom: -8rem;
+  left: -5rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-nav a:hover,
+  .breadcrumb a:hover {
+    color: #ffe5b5;
+  }
+
+  .footer-nav a:hover::after,
+  .breadcrumb a:hover::after,
+  :is(.intro-card, .explorer-shell, .program-card, .hero-meta-card, .work-columns article,
+      .card-grid > .content-card, .field-card, .contact-panel, .callout-card, .research-plans):hover::after {
+    opacity: 1;
+  }
+
+  .content-card a[href^="mailto:"]:hover,
+  .contact-row:hover dt,
+  .event-row:hover .event-date-day,
+  .fellows-list > div:hover dt,
+  .network-list > div:hover dd,
+  .work-columns article:hover h3,
+  .field-card:hover h3,
+  .emerging-project:hover h4,
+  .current-project:hover h4,
+  .director:hover .director-profile strong {
+    color: #805719;
+  }
+
+  :is(.fellows-list > div, .emerging-project, .contact-row, .event-row):hover {
+    border-top-color: var(--accent-soft);
+  }
+
+  .program-card:hover .program-visual::before,
+  .program-card:hover .program-visual::after,
+  .explorer-shell:hover .explorer-static-figure::after {
+    opacity: 0.85;
+  }
+
+  .program-card:hover .program-logo-text {
+    color: #795522;
+  }
+
+  .about-hero:hover .about-emblem {
+    opacity: 0.94;
+  }
+
+  .page-hero:hover::before,
+  .page-hero:hover::after {
+    border-color: rgb(238 209 150 / 22%);
+  }
+
+  .detail-list li:hover::before {
+    background: var(--ink);
+  }
+
+  .dark .detail-list li:hover::before {
+    background: #ffe5b5;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Enter once, with a short offset between adjacent cards and no hidden resting state. */
+  @keyframes enter-page {
+    from { opacity: 0.18; transform: translateY(12px); }
+  }
+
+  @keyframes fade-figure {
+    from { opacity: 0; }
+  }
+
+  .arrived {
+    animation: enter-page 500ms var(--ease-out) backwards;
+  }
+
+  :is(.intro-stack, .home-hero-grid, .contact-offices, .hero-meta, .program-grid,
+      .fields-grid, .work-columns, .card-grid, .current-grid) > .arrived:nth-child(2) {
+    animation-delay: 50ms;
+  }
+
+  :is(.program-grid, .fields-grid, .work-columns, .hero-meta, .card-grid) > .arrived:nth-child(3) {
+    animation-delay: 90ms;
+  }
+
+  .about-emblem,
+  :is(.research-cover, .contact-hero) .container::after {
+    animation: fade-figure 600ms ease;
+    transition: opacity 250ms ease, scale 500ms var(--ease-out);
+  }
+
+  /* Use the browser scroll timeline. No scroll handlers or forced scrolling. */
+  @supports (animation-timeline: scroll()) {
+    @keyframes reading-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .site-header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      pointer-events: none;
+      background: linear-gradient(90deg, #a06b21, #dcbd85);
+      transform-origin: left;
+      transform: scaleX(0);
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @media (max-width: 26em) {
+    .nav-panel.open,
+    .nav-group.open .nav-submenu {
+      transform-origin: top;
+      transition: transform 180ms var(--ease-out), opacity 160ms ease;
+    }
+
+    @starting-style {
+      .nav-panel.open,
+      .nav-group.open .nav-submenu {
+        opacity: 0;
+        transform: translateY(-5px) scale(0.98);
+      }
+    }
+  }
+
+  :is(.menu-toggle, .nav-submenu a, .nav-parent, .nav-links > a):active:not(:focus-visible) {
+    scale: 0.97;
+  }
+
+  .menu-toggle,
+  .nav-submenu a,
+  .nav-parent,
+  .nav-links > a {
+    transition: scale 125ms var(--ease-out), color 160ms ease, background-color 160ms ease;
+  }
+
+  /* Keyboard navigation should not wait for the entrance or the popover. */
+  .nav-group:has(:focus-visible) .nav-submenu,
+  .nav-panel:has(:focus-visible),
+  .menu-toggle:focus-visible + .nav-panel,
+  :focus-visible > .action-face,
+  :focus-visible > .action-face::before {
+    transition: none;
+  }
+
+  :is(.footer-nav, .breadcrumb, .contact-row, .content-card) a,
+  .contact-row dt, .event-date-day, .fellows-list dt, .network-list dd, .work-heading h3,
+  .field-card h3, .emerging-project h4, .current-project h4, .director-profile strong {
+    transition: color 180ms ease, text-decoration-color 180ms ease;
+  }
+
+  .fellows-list > div, .emerging-project, .contact-row, .event-row {
+    transition: border-color 180ms ease;
+  }
+
+  :is(.intro-card, .explorer-shell, .program-card, .hero-meta-card, .work-columns article,
+      .card-grid > .content-card, .field-card, .contact-panel, .callout-card, .research-plans,
+      .breadcrumb a, .footer-nav a)::after {
+    transition: transform 360ms var(--ease-out), opacity 180ms ease;
+  }
+
+  .explorer-static-figure::after,
+  .program-visual::before,
+  .program-visual::after {
+    transition: opacity 360ms ease, transform 500ms var(--ease-out);
+  }
+
+  .work-heading svg, .field-mark svg, .contact-row svg, .detail-list li::before,
+  .chapter-index::after, .contact-city::before, .mission-card h2::before,
+  .about-mission, .page-hero::before, .page-hero::after, .program-logo-text, .program-emblem {
+    transition: transform 250ms var(--ease-out), color 180ms ease, border-color 250ms ease;
+  }
+
+  .mission-card h2::before, .contact-city::before, .chapter-index::after {
+    transform-origin: left;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.intro-card, .explorer-shell, .program-card, .hero-meta-card, .work-columns article,
+        .card-grid > .content-card, .field-card, .contact-panel, .callout-card, .research-plans,
+        .footer-nav a, .breadcrumb a):not(:hover, :focus-within)::after {
+      transform: scaleX(0.12);
+    }
+
+    .program-card:not(:hover) .program-visual::before,
+    .program-card:not(:hover) .program-visual::after {
+      transform: scale(0.92) rotate(-10deg);
+    }
+
+    .explorer-shell:not(:hover) .explorer-static-figure::after {
+      transform: scale(0.97);
+    }
+
+    :is(.research-cover, .contact-hero):hover .container::after,
+    .about-hero:hover .about-emblem {
+      scale: 1.035;
+    }
+
+    .page-hero:hover::before, .page-hero:hover::after {
+      transform: scale(1.04);
+    }
+
+    .program-card:hover :is(.program-logo-text, .program-emblem) {
+      transform: translateY(-2px);
+    }
+
+    .field-card:hover svg, .work-columns article:hover svg, .contact-row:hover dt svg {
+      transform: translateY(-2px) scale(1.06);
+      color: #865819;
+    }
+
+    .contact-row a:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    .detail-list li:hover::before {
+      transform: scale(1.25);
+    }
+
+    .mission-card:hover h2::before, .contact-panel:hover .contact-city::before,
+    .chapter-heading:hover .chapter-index::after {
+      transform: scaleX(1.3);
+    }
+
+    .about-mission:hover {
+      border-left-color: #805719;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .button,
-  .lang-switch,
-  .menu-toggle,
+  .brand,
+  .nav-links > a,
+  .nav-parent,
+  .nav-submenu a,
   .nav-links > a::after,
   .nav-parent::after,
   .nav-caret,
