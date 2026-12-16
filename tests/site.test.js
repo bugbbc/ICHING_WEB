@@ -41,6 +41,13 @@ test("all page menus keep the five bilingual sections without Community or Consu
     const nav = panel + footer;
     assert.doesNotMatch(nav, /社群|Community|咨询|CONSULT|js-consult-link|ichingciv\.(net|com)|student-associations\.html/i, slug);
     assert.equal((panel.match(/data-nav-toggle/g) || []).length, 3, slug);
+    const research = [...panel.matchAll(/<a\b[^>]*href="(research-(?:areas|team)\.html)"[^>]*>([\s\S]*?)<\/a\s*>/g)];
+    assert.deepEqual(research.map(([, href, text]) => [
+      href, text.match(/class="lang-zh">([^<]+)/)?.[1], text.match(/class="lang-en">([^<]+)/)?.[1],
+    ]), [
+      ["research-areas.html", "领域与项目", "Areas and Projects"],
+      ["research-team.html", "团队与网络", "Team and Networks"],
+    ], slug);
     const top = panel.replace(/<div class="nav-submenu">[\s\S]*?<\/div>/g, "");
     const labels = [...top.matchAll(/<span class="lang-(?:zh|en)">([^<]+)<\/span/g)];
     assert.deepEqual(labels.map(match => match[1]), [
