@@ -1680,6 +1680,42 @@
         font-size: 1.02rem;
       }
 
+      .mission-card h2 {
+        margin-top: 0;
+        line-height: 1.15;
+      }
+
+      .mission-card h2::before {
+        content: "";
+        display: block;
+        width: 3rem;
+        height: 2px;
+        margin-bottom: 1rem;
+        background: var(--accent);
+      }
+
+      .mission-card p {
+        max-width: 68ch;
+        line-height: 1.7;
+        text-wrap: pretty;
+      }
+
+      .mission-card p.lang-zh {
+        max-width: 38em;
+        line-height: 1.85;
+      }
+
+      .mission-card .mission-lead {
+        margin-top: 1rem;
+        color: var(--ink);
+        font-weight: 600;
+        text-wrap: balance;
+      }
+
+      .mission-card cite {
+        white-space: nowrap;
+      }
+
       .section-head-center {
         flex-direction: column;
         align-items: center;
@@ -2652,19 +2688,28 @@
               </p>
             </article>
 
-            <article class="intro-card reveal">
-              <span class="intro-kicker">
-                <span class="lang-zh">Our Mission</span>
-                <span class="lang-en">Our Mission</span>
-              </span>
+            <article class="intro-card mission-card reveal">
               <h2>
                 <span class="lang-zh">我们的使命</span>
                 <span class="lang-en">Our Mission</span>
               </h2>
-              <p class="lang-zh">本机构的使命是促进文化的复兴与制度的转型。</p>
+              <p class="lang-zh mission-lead">
+                易经文明研究院致力于促进文化的复兴和制度的转型。
+              </p>
+              <p class="lang-zh">
+                研究院以《周易》思想传统为基础，通过与世界文明中的哲学、宗教、法律和政治传统展开对话，探索人类文明的思想根基，为文化复兴与良好制度的发展作出贡献。
+              </p>
+              <p class="lang-en mission-lead">
+                The I Ching Civilization Institute is dedicated to promoting
+                cultural renewal and institutional transformation.
+              </p>
               <p class="lang-en">
-                Its mission is to advance cultural renewal and institutional
-                transformation.
+                Drawing on the intellectual heritage of the <cite>I Ching</cite>
+                and engaging in dialogue with the philosophical, religious, legal, and
+                political traditions of world civilizations, the Institute
+                seeks to explore the foundations of human civilization and
+                contribute to the renewal of culture and the development of
+                sound institutions.
               </p>
             </article>
           </div>
