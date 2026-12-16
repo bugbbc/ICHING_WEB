@@ -51,6 +51,23 @@ test("all page menus keep the five bilingual sections without Community or Consu
   }
 });
 
+test("About presents the bilingual Institute, work and mission sections without footer shortcuts", () => {
+  const html = fs.readFileSync(path.join(root, "about.html"), "utf8");
+  const main = html.match(/<main\b[\s\S]*?<\/main>/)[0];
+  const headings = [...main.matchAll(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]>/g)];
+  for (const [lang, expected] of Object.entries({
+    zh: ["关于我们", "易经文明研究院", "我们的工作", "研究", "活动", "出版", "我们的使命"],
+    en: ["About Us", "I Ching Civilization Institute", "Our Work", "Research", "Events", "Publications", "Our Mission"],
+  })) {
+    const label = new RegExp('<span class="lang-' + lang + '">([^<]+)</span>');
+    assert.deepEqual(headings.map(([, heading]) => heading.match(label)?.[1]), expected);
+  }
+  assert.match(main, /<cite>Journal of I Ching and Civilization<\/cite>/);
+  const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)[0];
+  assert.match(footer, /footer-copy/);
+  assert.doesNotMatch(footer, /<nav\b|<a\b/);
+});
+
 test("old HTML links retain query parameters and use canonical paths", async () => {
   for (const slug of pages) {
     const response = await get("/" + slug + ".html?lang=zh&src=home");
@@ -146,9 +163,11 @@ test("preview serves fresh assets while normal mode retains its static caching p
   const normal = createServer();
   await new Promise(resolve => normal.listen(0, "127.0.0.1", resolve));
   t.after(() => normal.close());
-  for (const asset of ["/site.js?v=local", "/subpages.css", "/images/image.png"]) {
+  for (const asset of ["/site.js?v=local", "/subpages.css", "/images/image.png", "/images/language.svg"]) {
     const preview = await get(asset, { method: "HEAD" });
     const live = await fetch("http://127.0.0.1:" + normal.address().port + asset, { method: "HEAD" });
+    assert.equal(preview.status, 200, asset);
+    assert.equal(live.status, 200, asset);
     assert.equal(preview.headers.get("cache-control"), "no-store", asset);
     assert.equal(live.headers.get("cache-control"), "public, max-age=3600", asset);
   }

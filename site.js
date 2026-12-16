@@ -188,6 +188,7 @@
 
     if (langSwitch) {
       langSwitch.textContent = lang === "zh" ? "EN" : "中文";
+      langSwitch.lang = lang === "zh" ? "en" : "zh-CN";
       langSwitch.setAttribute(
         "aria-label",
         lang === "zh" ? "Switch to English" : "切换到中文",
