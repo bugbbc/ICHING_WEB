@@ -112,6 +112,7 @@ test("the research pages keep paired translations and working section links", as
 
 test("six research areas lead to two directed projects and three emerging projects", () => {
   const page = fs.readFileSync(path.join(root, "research-areas.html"), "utf8");
+  assert.doesNotMatch(page, /class="project-no"|>\s*2\.[1-5]\s*</);
   assert.equal((page.match(/class="field-card"/g) || []).length, 6);
   const projects = [...page.matchAll(/<article class="current-project">([\s\S]*?)<\/article>/g)];
   assert.equal(projects.length, 2);

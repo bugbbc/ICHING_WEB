@@ -1194,15 +1194,11 @@ html:not(.nav-ready) .nav-group:focus-within .nav-submenu,
   box-shadow: 0 8px 28px rgba(18, 38, 58, 0.045);
 }
 
-.field-mark,
-.project-no {
+.field-mark {
   color: var(--research-gold);
   font: 600 1.3rem/1 var(--font-serif);
   font-variant-numeric: lining-nums;
   letter-spacing: 0.04em;
-}
-
-.field-mark {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1245,11 +1241,6 @@ html:not(.nav-ready) .nav-group:focus-within .nav-submenu,
 
 .research-section h4 {
   font-size: clamp(1.25rem, 2vw, 1.65rem);
-}
-
-.project-no {
-  display: block;
-  margin-bottom: 0.7rem;
 }
 
 .project-director {
