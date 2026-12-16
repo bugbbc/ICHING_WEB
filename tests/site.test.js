@@ -86,6 +86,46 @@ test("About presents the bilingual Institute, work and mission sections without 
   assert.doesNotMatch(footer, /<nav\b|<a\b/);
 });
 
+test("the research pages keep paired translations and working section links", async () => {
+  for (const slug of ["areas", "team"]) {
+    const response = await get("/research-" + slug);
+    const main = (await response.text()).match(/<main\b[\s\S]*?<\/main>/)[0];
+    const links = [...main.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(links, slug === "areas" ? ["areas", "projects", "emerging"] : ["team", "fellows", "networks"]);
+    for (const id of links) assert.equal(main.split('id="' + id + '"').length, 2, id);
+    const languages = [...main.matchAll(/class="lang-(zh|en)">[^<]+</g)].map(match => match[1]);
+    assert.match(languages.join(""), /^(zhen)+$/, slug);
+    const illustration = await get("/images/research-" + (slug === "areas" ? "book" : "network") + ".svg");
+    assert.equal(illustration.status, 200);
+    assert.match(illustration.headers.get("content-type"), /^image\/svg\+xml/);
+  }
+});
+
+test("six research areas lead to two directed projects and three emerging projects", () => {
+  const page = fs.readFileSync(path.join(root, "research-areas.html"), "utf8");
+  assert.equal((page.match(/class="field-card"/g) || []).length, 6);
+  const projects = [...page.matchAll(/<article class="current-project">([\s\S]*?)<\/article>/g)];
+  assert.equal(projects.length, 2);
+  assert.match(projects[0][1], /法治研究[\s\S]+Rule of Law[\s\S]+张远和博士[\s\S]+Dr\. Zhang Yuanhe/);
+  assert.match(projects[1][1], /心理学研究[\s\S]+Psychology[\s\S]+张文智教授[\s\S]+Professor Zhang Wenzhi/);
+  assert.deepEqual(projects.map(([, text]) => text.match(/<li>/g).length), [3, 4]);
+  assert.equal((page.match(/class="emerging-project"/g) || []).length, 3);
+  assert.match(page, /莱布尼茨—白晋[\s\S]+Leibniz–Bouvet/);
+});
+
+test("the team page distinguishes the director, fellows, academic contacts and exchange areas", () => {
+  const page = fs.readFileSync(path.join(root, "research-team.html"), "utf8");
+  const director = page.match(/<article class="director">([\s\S]*?)<\/article>/)[1];
+  assert.match(director, /张远和博士[\s\S]+Dr\. Zhang Yuanhe[\s\S]+北京大学公法学博士[\s\S]+PhD in Public Law, Peking University/);
+  assert.equal(director.match(/<li>/g).length, 4);
+  for (const [group, size] of [["fellows-list", 8], ["network-list", 4]]) {
+    const list = page.split('<dl class="' + group + '">')[1].split("</dl>")[0];
+    assert.equal(list.match(/<dt>/g).length, size);
+    assert.equal(list.match(/<dd>/g).length, size);
+  }
+  assert.equal(page.split('id="networks"')[1].match(/<li>/g).length, 6);
+});
+
 test("old HTML links retain query parameters and use canonical paths", async () => {
   for (const slug of pages) {
     const response = await get("/" + slug + ".html?lang=zh&src=home");

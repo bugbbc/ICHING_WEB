@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="#e7c791" stroke-linejoin="round">
+  <defs>
+    <g id="page">
+      <path d="M200 227V126Q167 86 96 90v100Q161 185 200 227Z" fill="#173149" stroke-width="1.5"/>
+      <path d="M96 102l-11-1v101q67-7 115 25M85 112l-11 1v100q74-9 126 14M74 129l-11 1v93q64-8 126 9l4 4h7" stroke-width="1.4"/>
+      <path d="M113 111q39 1 68 23M113 125q39 1 68 23M113 139q39 1 68 23M113 153q39 1 68 23M113 167q25 1 45 10" opacity=".57"/>
+    </g>
+    <path id="star" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="#f0d5a4" stroke="none"/>
+  </defs>
+  <g opacity=".42">
+    <circle cx="200" cy="150" r="137"/>
+    <circle cx="200" cy="150" r="125" stroke-dasharray="1 6.14" stroke-width="3"/>
+    <circle cx="200" cy="150" r="113"/>
+    <path d="M14 150h372M200 1v298M43 59l314 182M43 241 357 59" stroke-width=".7"/>
+    <ellipse cx="200" cy="150" rx="191" ry="84" transform="rotate(-17 200 150)"/>
+  </g>
+  <circle cx="200" cy="95" r="44" opacity=".5"/>
+  <circle cx="200" cy="95" r="52" opacity=".25"/>
+  <path d="M181 76h38m-38 10h15m8 0h15m-38 10h38" stroke-width="3"/>
+  <use href="#page"/>
+  <use href="#page" transform="translate(400 0) scale(-1 1)"/>
+  <use href="#star" x="200" y="13"/>
+  <use href="#star" x="350" y="68"/>
+  <use href="#star" x="48" y="239"/>
+  <circle cx="200" cy="287" r="3.5" fill="#e7c791"/>
+</svg>

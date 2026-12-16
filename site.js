@@ -220,10 +220,10 @@
 
   if (langSwitch) {
     langSwitch.addEventListener("click", () => {
-      // Translation changes the height of earlier cards. Restore the active
-      // lecture only if its heading is in view, never after the reader moved on.
-      const target = document.querySelector(".content-card:target");
-      const heading = target?.querySelector("h3")?.getBoundingClientRect();
+      // Keep a linked lecture or research section in view when earlier text
+      // changes height. Leave the reader alone if they have scrolled past it.
+      const target = document.querySelector(".content-card:target, .research-page :target");
+      const heading = (target?.querySelector("h2, h3") ?? target)?.getBoundingClientRect();
       const keepTarget = heading && heading.bottom > document.querySelector(".site-header").offsetHeight &&
         heading.top < window.innerHeight;
       const nextLang = body.dataset.lang === "zh" ? "en" : "zh";
