@@ -243,7 +243,7 @@
   });
 
   if (menuToggle && navPanel) {
-    const compact = window.matchMedia("(max-width: 1120px)");
+    const compact = window.matchMedia("(max-width: 26em)");
     const current = navPanel.querySelector("a.is-current");
     current?.setAttribute("aria-current", "page");
     let pinned = null;

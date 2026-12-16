@@ -294,7 +294,7 @@ html:not(.nav-ready) .nav-group:focus-within .nav-caret,
 }
 
 /* Keep the final dropdown inside the viewport even while it is hidden. */
-@media (min-width: 1121px) {
+@media (width > 26em) {
   .nav-group:last-of-type .nav-submenu {
     left: auto;
     right: -1rem;
@@ -911,7 +911,97 @@ html:not(.nav-ready) .nav-group:focus-within .nav-submenu,
   }
 }
 
-@media (max-width: 1120px) {
+/* Keep the five sections visible, with tighter spacing on smaller screens. */
+@media (26em < width <= 64em) {
+  .nav-wrap,
+  .nav-panel,
+  .nav-links {
+    gap: clamp(0.65rem, 1.45vw, 0.95rem);
+  }
+
+  .brand {
+    gap: 0.65rem;
+    padding: 0.45rem 0.75rem 0.45rem 0.45rem;
+  }
+
+  .brand-mark {
+    flex: none;
+    width: 2.625rem;
+    height: 2.625rem;
+    padding: 0.55rem;
+  }
+
+  .brand-title.lang-en {
+    letter-spacing: 0.1em;
+    text-wrap: balance;
+  }
+
+  .nav-panel {
+    flex: none;
+  }
+
+  .nav-links > a,
+  .nav-parent {
+    gap: 0.38rem;
+    min-height: 2.75rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .nav-caret {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  .lang-switch {
+    padding-inline: 0.75rem;
+  }
+
+  .nav-group:nth-of-type(2) .nav-submenu {
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+
+@media (26em < width <= 54em) {
+  .nav-links > a,
+  .nav-parent {
+    text-transform: none;
+    letter-spacing: normal;
+  }
+}
+
+/* On narrow screens put the sections below the brand and language switch. */
+@media (26em < width <= 46em) {
+  .nav-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 1rem;
+    padding-top: 0.5rem;
+  }
+
+  .brand {
+    justify-self: start;
+  }
+
+  .nav-panel {
+    display: contents;
+  }
+
+  .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    gap: 0.375rem;
+  }
+
+  .nav-links > a::after,
+  .nav-parent::after {
+    bottom: 0;
+  }
+}
+
+@media (max-width: 26em) {
   .menu-toggle {
     display: inline-flex;
   }
