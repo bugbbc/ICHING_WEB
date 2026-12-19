@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>关于 | 易經文明</title>
+    <title>关于我们 | 易經文明</title>
     <meta
       name="description"
-      content="易經文明網站关于页面，介绍易经文明研究院的学术定位、研究视野、基本立场、使命与学术实践。"
+      content="易经文明研究院是一家致力于《易经》与世界文明研究的国际性研究与教育机构。"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,13 +14,14 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="subpages.css" />
+    <link rel="stylesheet" href="subpages.css?v=20261220-1" />
   </head>
   <body
     data-lang="en"
-    data-title-zh="关于 | 易經文明"
-    data-title-en="About | I CHING CIVILIZATION"
+    data-title-zh="关于我们 | 易經文明"
+    data-title-en="About Us | I CHING CIVILIZATION"
   >
+    <a class="skip-link" href="#main-content"><span class="lang-zh">跳至正文</span><span class="lang-en">Skip to main content</span></a>
     <header class="site-header">
       <div class="topline">
         <div class="container">
@@ -29,7 +30,7 @@
         </div>
       </div>
       <div class="container nav-wrap">
-        <a class="brand" href="index.html" aria-label="Site Home">
+        <a class="brand" href="index.html">
           <span class="brand-mark" aria-hidden="true">
             <span></span>
             <span class="broken"></span>
@@ -38,6 +39,7 @@
           <span class="brand-copy">
             <span class="brand-title lang-zh">易經文明</span>
             <span class="brand-title lang-en">I CHING CIVILIZATION</span>
+            <span class="visually-hidden"><span class="lang-zh">网站首页</span><span class="lang-en">Site Home</span></span>
           </span>
         </a>
 
@@ -61,12 +63,12 @@
               </button>
               <div class="nav-submenu">
                 <a href="research-areas.html">
-                  <span class="lang-zh">研究领域</span>
-                  <span class="lang-en">Research Areas</span>
+                  <span class="lang-zh">领域与项目</span>
+                  <span class="lang-en">Areas and Projects</span>
                 </a>
                 <a href="research-team.html">
-                  <span class="lang-zh">研究团队</span>
-                  <span class="lang-en">Research Team</span>
+                  <span class="lang-zh">团队与网络</span>
+                  <span class="lang-en">Team and Networks</span>
                 </a>
               </div>
             </div>
@@ -78,14 +80,10 @@
                 <span class="nav-caret" aria-hidden="true"></span>
               </button>
               <div class="nav-submenu">
-                <a href="lectures.html">
-                  <span class="lang-zh">讲座</span>
-                  <span class="lang-en">Lectures</span>
-                </a>
-                <a href="conferences.html">
-                  <span class="lang-zh">会议</span>
-                  <span class="lang-en">Conferences</span>
-                </a>
+                <a href="lectures.html"><span class="lang-zh">讲座</span><span class="lang-en">Lectures</span></a>
+                <a href="conferences.html"><span class="lang-zh">会议</span><span class="lang-en">Conferences</span></a>
+                <a href="seminars.html"><span class="lang-zh">研讨会</span><span class="lang-en">Seminars</span></a>
+                <a href="divination.html"><span class="lang-zh">占筮体验</span><span class="lang-en">Divination Experiences</span></a>
               </div>
             </div>
 
@@ -96,7 +94,7 @@
                 <span class="nav-caret" aria-hidden="true"></span>
               </button>
               <div class="nav-submenu">
-                <a href="https://ichingandcivilization.org/">
+                <a href="journal.html">
                   <span class="lang-zh">期刊</span>
                   <span class="lang-en">Journal</span>
                 </a>
@@ -107,126 +105,133 @@
               </div>
             </div>
 
-            <div class="nav-group">
-              <button class="nav-parent" type="button" data-nav-toggle aria-expanded="false">
-                <span class="lang-zh">社群</span>
-                <span class="lang-en">Community</span>
-                <span class="nav-caret" aria-hidden="true"></span>
-              </button>
-              <div class="nav-submenu">
-                <a href="https://www.ichingciv.net/">
-                  <span class="lang-zh">关雎会</span>
-                  <span class="lang-en">Guanju Society</span>
-                </a>
-                <a href="student-associations.html">
-                  <span class="lang-zh">学生社团</span>
-                  <span class="lang-en">Student Associations</span>
-                </a>
-              </div>
-            </div>
-
             <a href="contact.html">
               <span class="lang-zh">联系</span>
               <span class="lang-en">Contact</span>
             </a>
           </nav>
 
-          <a class="button nav-cta js-consult-link" href="https://ichingciv.com/en/index.html"><span class="lang-zh">咨询</span><span class="lang-en">CONSULT</span></a>
-          <button class="lang-switch" id="lang-switch" type="button">中文</button>
+          <button class="lang-switch" id="lang-switch" type="button"><span class="action-face">中文</span></button>
         </div>
       </div>
     </header>
 
-    <main class="page-main">
-      <section class="page-hero">
+    <main class="page-main" id="main-content" tabindex="-1">
+      <section class="page-hero about-hero">
         <div class="container">
-          <div class="breadcrumb">
-            <a href="index.html">Home</a>
-            <span>/</span>
-            <span class="lang-zh">关于</span>
-            <span class="lang-en">About</span>
+          <div class="hero-summary">
+            <div class="breadcrumb">
+              <a href="index.html">Home</a>
+              <span aria-hidden="true">/</span>
+              <span class="lang-zh">关于</span>
+              <span class="lang-en">About</span>
+            </div>
+            <h1 class="page-title">
+              <span class="lang-zh">关于我们</span>
+              <span class="lang-en">About Us</span>
+            </h1>
           </div>
-          <div class="page-kicker">
-            <span class="lang-zh">About</span>
-            <span class="lang-en">About</span>
-          </div>
-          <h1 class="page-title">
-            <span class="lang-zh">关于</span>
-            <span class="lang-en">About</span>
-          </h1>
+          <svg class="hero-art about-emblem" aria-hidden="true" viewBox="-120 -120 240 240" fill="none" stroke="currentColor">
+            <g stroke-width=".7">
+              <circle r="116"/>
+              <circle r="109" stroke-dasharray="1 4.35" stroke-width="3"/>
+              <circle r="102"/>
+              <circle r="60"/>
+              <circle r="54"/>
+              <path d="M0-54 38-38 54 0 38 38 0 54-38 38-54 0-38-38Z"/>
+              <path d="M0-54 54 0 0 54-54 0ZM-38-38H38V38H-38Z"/>
+              <circle r="23"/>
+            </g>
+            <g stroke-width="5">
+              <path d="M-18-91H18M-18-81H18M-18-71H18"/>
+              <path transform="rotate(45)" d="M-18-91H18M-18-81H18M-18-71H-4M4-71H18"/>
+              <path transform="rotate(90)" d="M-18-91H-4M4-91H18M-18-81H18M-18-71H-4M4-71H18"/>
+              <path transform="rotate(135)" d="M-18-91H18M-18-81H-4M4-81H18M-18-71H-4M4-71H18"/>
+              <path transform="rotate(180)" d="M-18-91H-4M4-91H18M-18-81H-4M4-81H18M-18-71H-4M4-71H18"/>
+              <path transform="rotate(225)" d="M-18-91H-4M4-91H18M-18-81H-4M4-81H18M-18-71H18"/>
+              <path transform="rotate(270)" d="M-18-91H18M-18-81H-4M4-81H18M-18-71H18"/>
+              <path transform="rotate(315)" d="M-18-91H-4M4-91H18M-18-81H18M-18-71H18"/>
+            </g>
+            <path d="M0-8 8 0 0 8-8 0Z" fill="currentColor"/>
+          </svg>
         </div>
       </section>
 
-      <section class="page-section soft">
+      <div class="page-section about-body">
         <div class="container">
-          <article class="content-card">
+          <section class="about-intro">
             <h2>
-              <span class="lang-zh">我们是谁</span>
-              <span class="lang-en">Who We Are</span>
+              <span class="lang-zh">易经文明研究院</span>
+              <span class="lang-en">I Ching Civilization Institute</span>
             </h2>
-            <p class="lang-zh">易经文明研究院是一所专注于《周易》及其文明意义的独立学术研究机构。</p>
-            <p class="lang-zh">本机构致力于从经典思想出发，重新理解秩序、关系与变化的基本结构，并在此基础上展开对法律、制度与文明形态的系统性研究。</p>
-            <p class="lang-zh">我们并不将《周易》仅视为古代文本或文化遗产，而是将其作为一种具有解释力的思想框架，用以理解人类社会中持续存在的结构性问题。</p>
-            <p class="lang-en">The I Ching Civilization Institute is an independent academic research institution dedicated to the study of the I Ching and its significance for civilization.</p>
-            <p class="lang-en">The Institute seeks to reinterpret fundamental structures of order, relationships, and change through classical thought, and to develop systematic research on law, institutions, and civilizational forms.</p>
-            <p class="lang-en">Rather than treating the I Ching merely as an ancient text or cultural heritage, we regard it as an interpretive framework capable of illuminating enduring structural problems in human society.</p>
+            <p class="about-lead lang-zh">易经文明研究院是一家致力于《易经》与世界文明研究的国际性研究与教育机构。</p>
+            <p class="about-lead lang-en">The I Ching Civilization Institute is an international research and educational organization dedicated to the study of the I Ching and world civilization.</p>
+            <p class="lang-zh">研究院植根于《易经》（《周易》）的思想传统，致力于推动中国古典思想与其他文明的哲学、宗教、法律及政治传统之间的学术研究与对话。我们旨在探讨古典智慧对于当代社会、文化发展和制度转型的现实意义。</p>
+            <p class="lang-en">Rooted in the intellectual tradition of the I Ching (Yijing), the Institute promotes scholarly research and dialogue between Chinese classical thought and the philosophical, religious, legal, and political traditions of other civilizations. We seek to explore the relevance of classical wisdom to contemporary society, cultural development, and institutional transformation.</p>
+          </section>
 
+          <section class="about-work section-break">
             <h2>
-              <span class="lang-zh">我们的研究视野</span>
-              <span class="lang-en">Intellectual Scope</span>
+              <span class="lang-zh">我们的工作</span>
+              <span class="lang-en">Our Work</span>
             </h2>
-            <p class="lang-zh">本机构的研究建立在跨学科与跨文明的基础之上，主要关注以下维度：</p>
-            <p class="lang-en">The Institute’s research is grounded in an interdisciplinary and cross-civilizational perspective, focusing on the following areas:</p>
-            <ul class="detail-list">
-              <li><span class="lang-zh">经典文本的结构性分析与历史演变研究</span><span class="lang-en">Structural analysis and historical development of classical texts</span></li>
-              <li><span class="lang-zh">传统思想与现代制度之间的关系</span><span class="lang-en">The relationship between traditional thought and modern institutions</span></li>
-              <li><span class="lang-zh">法律、治理与社会秩序的理论基础</span><span class="lang-en">Theoretical foundations of law, governance, and social order</span></li>
-              <li><span class="lang-zh">文明之间的比较研究与相互理解</span><span class="lang-en">Comparative studies among civilizations and mutual understanding</span></li>
-              <li><span class="lang-zh">面向未来社会的不确定性与复杂性问题</span><span class="lang-en">Issues of uncertainty and complexity in future societies</span></li>
-            </ul>
-            <p class="lang-zh">我们关注的不仅是“文本本身”，更是文本背后的结构逻辑与思想机制。</p>
-            <p class="lang-en">Our concern extends beyond the text itself to the underlying logics of structure and thought.</p>
+            <p class="lang-zh">研究院的工作主要集中于以下三个领域：</p>
+            <p class="lang-en">The Institute's work focuses on three principal areas:</p>
+            <div class="work-columns">
+              <article>
+                <div class="work-heading">
+                  <svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 5c4-1 8-.5 11 2 3-2.5 7-3 11-2v17c-4-1-8-.5-11 2-3-2.5-7-3-11-2zM14 7v17M6.5 9a10 10 0 0 1 4 1M6.5 13a10 10 0 0 1 4 1"/>
+                  </svg>
+                  <h3>
+                    <span class="lang-zh">研究</span>
+                    <span class="lang-en">Research</span>
+                  </h3>
+                </div>
+                <p class="lang-zh">我们开展并推动《易经》与世界文明领域的跨学科研究。研究范围涵盖中国古典思想、西方哲学、宗教、心理学、法律、政治制度，以及传统智慧与现代科学之间的关系。我们还致力于促进不同学科背景和文化背景学者之间的国际学术合作与交流。</p>
+                <p class="lang-en">We conduct and promote interdisciplinary research on the I Ching and world civilization. Our research encompasses Chinese classical thought, Western philosophy, religion, psychology, law, political institutions, and the relationship between traditional wisdom and modern science. We also foster international academic collaboration and exchange among scholars from different disciplines and cultural backgrounds.</p>
+              </article>
+              <article>
+                <div class="work-heading">
+                  <svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="22" height="20" rx="2.5"/><path d="M9 3v5m10-5v5M3 11h22M8 16h2m3 0h2m3 0h2M8 20h2m3 0h2"/>
+                  </svg>
+                  <h3>
+                    <span class="lang-zh">活动</span>
+                    <span class="lang-en">Events</span>
+                  </h3>
+                </div>
+                <p class="lang-zh">我们组织国际会议、学术论坛、讲座、研讨会、专题工作坊及教育项目。通过这些活动，我们汇聚学者、专业人士和自主学习者，共同探讨《易经》的思想传统及其对当代文明的意义。我们的教育项目包括专题研修课程和国际暑期学校。</p>
+                <p class="lang-en">We organize international conferences, academic forums, lectures, seminars, workshops, and educational programs. Through these activities, we bring together scholars, professionals, and independent learners to explore the intellectual traditions of the I Ching and their significance for contemporary civilization. Our educational programs include specialized study courses and international summer schools.</p>
+              </article>
+              <article>
+                <div class="work-heading">
+                  <svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 3h16v18H8zM4 7v18h16M12 8h8m-8 4h8m-8 4h4"/>
+                  </svg>
+                  <h3>
+                    <span class="lang-zh">出版</span>
+                    <span class="lang-en">Publications</span>
+                  </h3>
+                </div>
+                <p class="lang-zh">我们出版国际学术期刊《易经与文明》，致力于《易经》与世界文明研究。我们还积极推动出版有助于促进跨文化理解与学术交流的学术著作、研究论文、译著及历史文献。</p>
+                <p class="lang-en">We publish the <cite>Journal of I Ching and Civilization</cite>, an international academic journal dedicated to research on the I Ching and world civilization. We also seek to promote scholarly books, research papers, translations, and historical documents that contribute to intercultural understanding and academic exchange.</p>
+              </article>
+            </div>
+          </section>
 
-            <h2>
-              <span class="lang-zh">我们的基本立场</span>
-              <span class="lang-en">Intellectual Position</span>
-            </h2>
-            <p class="lang-zh">本机构的研究方法具有以下特征：</p>
-            <p class="lang-en">The Institute’s methodology is characterized by the following principles:</p>
-            <ul class="detail-list">
-              <li><span class="lang-zh">以经典文本为起点，而非终点</span><span class="lang-en">Beginning with classical texts rather than ending with them</span></li>
-              <li><span class="lang-zh">以结构分析为方法，而非单纯解释</span><span class="lang-en">Employing structural analysis rather than purely interpretive reading</span></li>
-              <li><span class="lang-zh">以问题意识驱动研究，而非知识积累</span><span class="lang-en">Driven by problem-oriented inquiry rather than knowledge accumulation</span></li>
-              <li><span class="lang-zh">以跨文明对话为方向，而非单一传统内部阐释</span><span class="lang-en">Oriented toward cross-civilizational dialogue rather than intra-traditional interpretation</span></li>
-            </ul>
-            <p class="lang-zh">我们强调：经典思想的价值，不在于被保存，而在于被重新激活与再理解。</p>
-            <p class="lang-en">We emphasize that: The value of classical thought lies not in preservation, but in its reactivation and reinterpretation.</p>
-
+          <section class="about-mission">
             <h2>
               <span class="lang-zh">我们的使命</span>
               <span class="lang-en">Our Mission</span>
             </h2>
-            <p class="lang-zh">我们的使命是：促进文化的复兴与制度的转型。</p>
-            <p class="lang-en">Our mission is: to promote cultural renewal and institutional transformation.</p>
-            <p class="lang-zh">这一使命意味着，我们关注的不仅是思想史的延续，更是文化与制度在当代条件下的再组织与再生成。</p>
-            <p class="lang-en">This mission reflects our commitment not only to the continuity of intellectual traditions, but also to the reorganization and regeneration of culture and institutions under contemporary conditions.</p>
-
-            <h2>
-              <span class="lang-zh">我们的学术实践</span>
-              <span class="lang-en">Academic Practice</span>
-            </h2>
-            <p class="lang-zh">本机构通过多种形式推进研究与交流，包括：</p>
-            <p class="lang-en">The Institute advances its work through multiple forms of research and engagement, including:</p>
-            <ul class="detail-list">
-              <li><span class="lang-zh">学术研究与学术活动</span><span class="lang-en">Academic research and scholarly activities</span></li>
-              <li><span class="lang-zh">《易经与文明》学术期刊</span><span class="lang-en">The academic journal I Ching and Civilization</span></li>
-              <li><span class="lang-zh">面向青年的持续性研讨机制</span><span class="lang-en">Sustained seminar-based engagement among young scholars</span></li>
-            </ul>
-            <p class="lang-zh">这些实践共同构成一个以“持续讨论与结构研究”为核心的学术生态，而非一次性活动集合。</p>
-            <p class="lang-en">Together, these practices constitute an academic ecosystem centered on continuous dialogue and structural inquiry, rather than a collection of isolated activities.</p>
-          </article>
+            <p class="lang-zh">我们的总体使命是通过思想探索、跨文化对话与教育，促进文化的复兴和制度的转型。</p>
+            <p class="lang-en">Our broader mission is to contribute to the renewal of culture and the transformation of institutions through intellectual inquiry, intercultural dialogue, and education.</p>
+            <p class="lang-zh">我们欢迎世界各地的学者、学生、专业人士和自主学习者加入我们，共同探索《易经》的智慧及其对于人类文明的意义。</p>
+            <p class="lang-en">We welcome scholars, students, professionals, and independent learners from around the world to join us in exploring the wisdom of the I Ching and its significance for human civilization.</p>
+          </section>
         </div>
-      </section>
+      </div>
     </main>
 
     <footer class="footer">
@@ -237,22 +242,8 @@
           <p class="lang-zh">这里呈现研究院的定位、研究视野、方法立场与学术实践方式。</p>
           <p class="lang-en">This page presents the Institute’s institutional profile, intellectual scope, methodological position, and academic practice.</p>
         </div>
-        <nav class="footer-nav" aria-label="Footer Navigation">
-          <a href="research-areas.html">
-            <span class="lang-zh">研究领域</span>
-            <span class="lang-en">Research Areas</span>
-          </a>
-          <a href="research-team.html">
-            <span class="lang-zh">研究团队</span>
-            <span class="lang-en">Research Team</span>
-          </a>
-          <a href="contact.html">
-            <span class="lang-zh">联系</span>
-            <span class="lang-en">Contact</span>
-          </a>
-        </nav>
       </div>
     </footer>
-    <script src="site.js?v=20260418-4"></script>
+    <script src="site.js?v=20261219-4"></script>
   </body>
 </html>

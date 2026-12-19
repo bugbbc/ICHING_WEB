@@ -5,15 +5,17 @@
   const menuToggle = document.getElementById("menu-toggle");
   const navPanel = document.getElementById("nav-panel");
   const navGroups = Array.from(document.querySelectorAll(".nav-group"));
-  const consultLinks = Array.from(document.querySelectorAll(".js-consult-link"));
-  const revealItems = Array.from(document.querySelectorAll(".reveal"));
+  // Keep regular page links usable when opened in a separate tab without storage.
+  // Leave document fragments, downloads, mail links and other sites untouched.
+  const pageLinks = Array.from(document.links).filter((link) =>
+    link.origin === window.location.origin &&
+    link.pathname.endsWith(".html") &&
+    !link.getAttribute("href").startsWith("#") &&
+    !link.hasAttribute("download")
+  );
   const inquiryForms = Array.from(document.querySelectorAll(".js-inquiry-form"));
   const baguaModules = Array.from(document.querySelectorAll(".js-bagua"));
   const LANGUAGE_STORAGE_KEY = "center-language";
-  const CONSULT_URLS = {
-    zh: "https://ichingciv.com/zh/index.html",
-    en: "https://ichingciv.com/en/index.html",
-  };
   const titleText = {
     zh: body.dataset.titleZh || document.title,
     en: body.dataset.titleEn || document.title,
@@ -165,30 +167,32 @@
     });
   }
 
-  function clearLanguageParamInUrl() {
-    const url = new URL(window.location.href);
-    if (url.searchParams.has("lang")) {
-      url.searchParams.delete("lang");
-      window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
-    }
-  }
-
   function setLanguage(lang) {
     body.dataset.lang = lang;
     html.lang = lang === "zh" ? "zh-CN" : "en";
     document.title = titleText[lang];
+    const home = document.querySelector(".breadcrumb a");
+    if (home) home.textContent = lang === "zh" ? "首页" : "Home";
+    document.querySelectorAll("img[data-alt-zh][data-alt-en]").forEach((image) => {
+      image.alt = lang === "zh" ? image.dataset.altZh : image.dataset.altEn;
+    });
+    document.querySelector(".nav-links")?.setAttribute("aria-label", lang === "zh" ? "主导航" : "Main Navigation");
     updatePlaceholders(lang);
     updateTopicText(lang);
 
-    consultLinks.forEach((link) => {
-      link.href = lang === "zh" ? CONSULT_URLS.zh : CONSULT_URLS.en;
+    pageLinks.forEach((link) => {
+      const url = new URL(link.href);
+      url.searchParams.set("lang", lang);
+      link.href = url.href;
     });
 
     if (langSwitch) {
-      langSwitch.textContent = lang === "zh" ? "EN" : "中文";
+      const label = langSwitch.querySelector(".action-face") || langSwitch;
+      label.textContent = lang === "zh" ? "EN" : "中文";
+      langSwitch.lang = lang === "zh" ? "en" : "zh-CN";
       langSwitch.setAttribute(
         "aria-label",
-        lang === "zh" ? "Switch to English" : "切换到中文",
+        lang === "zh" ? "EN — Switch to English" : "中文 — 切换到中文",
       );
     }
 
@@ -200,7 +204,8 @@
   }
 
   function getInitialLanguage() {
-    clearLanguageParamInUrl();
+    const requested = new URLSearchParams(window.location.search).get("lang");
+    if (requested === "zh" || requested === "en") return requested;
 
     try {
       const savedLanguage = sessionStorage.getItem(LANGUAGE_STORAGE_KEY);
@@ -216,71 +221,184 @@
 
   if (langSwitch) {
     langSwitch.addEventListener("click", () => {
+      // Keep a linked event or research section in view when earlier text
+      // changes height. Leave the reader alone if they have scrolled past it.
+      const target = document.querySelector(".content-card:target, .research-page :target, .events-page :target");
+      const heading = (target?.querySelector("h2, h3") ?? target)?.getBoundingClientRect();
+      const keepTarget = heading && heading.bottom > document.querySelector(".site-header").offsetHeight &&
+        heading.top < window.innerHeight;
       const nextLang = body.dataset.lang === "zh" ? "en" : "zh";
       setLanguage(nextLang);
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", nextLang);
+        window.history.replaceState(window.history.state, "", url);
+      }
+      if (keepTarget) target.scrollIntoView({ block: "start", behavior: "instant" });
     });
   }
 
+  // Restore the current language when a page comes back from the history cache.
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) setLanguage(getInitialLanguage());
+  });
+
   if (menuToggle && navPanel) {
-    function closeNavGroups() {
+    const compact = window.matchMedia("(max-width: 26em)");
+    const current = navPanel.querySelector("a.is-current");
+    current?.setAttribute("aria-current", "page");
+    const hoverDelay = { open: 160, switch: 240, close: 340 };
+    const openGroup = () => navPanel.querySelector(".nav-group.open");
+    let pinned = null;
+    let hoverTimer;
+
+    function showGroup(active, pin = false) {
+      clearTimeout(hoverTimer);
+      pinned = pin ? active : null;
       navGroups.forEach((group) => {
-        group.classList.remove("open");
-        const toggle = group.querySelector("[data-nav-toggle]");
-        if (toggle) {
-          toggle.setAttribute("aria-expanded", "false");
-        }
+        const open = group === active;
+        group.classList.toggle("open", open);
+        group.querySelector("[data-nav-toggle]")?.setAttribute("aria-expanded", String(open));
+        // The closing panel may still be fading out. Its links are already inactive.
+        const submenu = group.querySelector(".nav-submenu");
+        if (submenu) submenu.inert = !open;
       });
     }
 
-    menuToggle.addEventListener("click", () => {
-      closeNavGroups();
-      const isOpen = navPanel.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    function setMenu(open) {
+      showGroup(null);
+      navPanel.classList.toggle("open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+    }
+
+    menuToggle.addEventListener("click", () => setMenu(!navPanel.classList.contains("open")));
+
+    function closeMenuAndFocusToggle() {
+      setMenu(false);
+      menuToggle.focus({ preventScroll: true });
+    }
+
+    langSwitch?.addEventListener("click", () => {
+      if (compact.matches) closeMenuAndFocusToggle();
     });
 
-    navGroups.forEach((group) => {
+    navGroups.forEach((group, index) => {
       const toggle = group.querySelector("[data-nav-toggle]");
+      const submenu = group.querySelector(".nav-submenu");
+      if (!toggle || !submenu) return;
+      submenu.id ||= "submenu-" + index;
+      toggle.setAttribute("aria-controls", submenu.id);
 
-      if (!toggle) {
-        return;
-      }
-
-      toggle.addEventListener("click", (event) => {
-        event.preventDefault();
-
-        const willOpen = !group.classList.contains("open");
-        closeNavGroups();
-        group.classList.toggle("open", willOpen);
-        toggle.setAttribute("aria-expanded", String(willOpen));
+      toggle.addEventListener("click", () => {
+        showGroup(pinned === group ? null : group, true);
       });
-    });
-
-    Array.from(
-      document.querySelectorAll(
-        ".nav-links a, .footer-nav a, .footer-links a, .nav-cta",
-      ),
-    ).forEach((link) => {
-      link.addEventListener("click", () => {
-        closeNavGroups();
-        navPanel.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
+      group.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse" || compact.matches || pinned) return;
+        clearTimeout(hoverTimer);
+        const open = openGroup();
+        if (open === group || navPanel.querySelector(".nav-submenu :focus-visible")) return;
+        // A diagonal path to a wide submenu can briefly cross another button.
+        hoverTimer = setTimeout(() => showGroup(group), open ? hoverDelay.switch : hoverDelay.open);
+      });
+      group.addEventListener("pointerleave", (event) => {
+        if (event.pointerType !== "mouse" || compact.matches || pinned) return;
+        clearTimeout(hoverTimer);
+        const open = openGroup();
+        if (!open) return;
+        hoverTimer = setTimeout(() => {
+          if (!open.querySelector(".nav-submenu").contains(document.activeElement)) showGroup(null);
+        }, hoverDelay.close);
+      });
+      group.addEventListener("focusout", (event) => {
+        // Collapsing a stacked submenu on pointer-down moves the next target
+        // before its click. Let the clicked button switch groups instead.
+        if (compact.matches) return;
+        if (group.classList.contains("open") && !group.contains(event.relatedTarget)) showGroup(null);
       });
     });
 
     document.addEventListener("click", (event) => {
-      if (!navPanel.contains(event.target) && event.target !== menuToggle) {
-        closeNavGroups();
-        navPanel.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
+      if (menuToggle.contains(event.target)) return;
+      if (!navPanel.contains(event.target) || event.target.closest("a")) {
+        setMenu(false);
+      } else if (!event.target.closest(".nav-group")) {
+        showGroup(null);
       }
     });
 
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 860) {
-        closeNavGroups();
-        navPanel.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
+    document.addEventListener("focusin", (event) => {
+      clearTimeout(hoverTimer);
+      if (!menuToggle.contains(event.target) && !navPanel.contains(event.target)) setMenu(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      clearTimeout(hoverTimer);
+      const open = openGroup();
+      if (open?.contains(document.activeElement)) {
+        showGroup(null);
+        open.querySelector("[data-nav-toggle]").focus();
+      } else if (navPanel.classList.contains("open")) {
+        closeMenuAndFocusToggle();
+      } else if (open) {
+        // A pointer-only hover must not steal keyboard focus on Escape.
+        showGroup(null);
       }
+    });
+
+    compact.addEventListener("change", () => setMenu(false));
+    window.addEventListener("pageshow", () => setMenu(false));
+    html.classList.add("nav-ready");
+  }
+
+  // Reloads can restore a scroll position without revealing the linked event.
+  if (window.location.hash) {
+    const target = document.getElementById(window.location.hash.slice(1));
+    const record = target?.closest("details.event-past");
+    if (record) record.open = true;
+  }
+
+  // Original image links remain usable without modal dialog support.
+  const imageViewer = document.querySelector("dialog.cover-viewer");
+  if (imageViewer?.showModal) {
+    const imageName = document.getElementById(imageViewer.getAttribute("aria-labelledby"));
+    const stage = imageViewer.querySelector(".photo-pan") ?? imageViewer;
+    const hint = imageViewer.querySelector(".photo-hint");
+    // Recheck the pan area after rotation or resizing. Keep the reader's pan
+    // position until a newly opened or previously fitting photo needs centering.
+    function fitPhoto(center) {
+      if (!hint || !imageViewer.open) return;
+      const overflow = stage.scrollWidth - stage.clientWidth;
+      if (overflow > 0 && (center || hint.hidden)) stage.scrollLeft = overflow / 2;
+      hint.hidden = overflow <= 0;
+      stage.tabIndex = overflow > 0 ? 0 : -1;
+    }
+    if (hint) window.addEventListener("resize", () => fitPhoto(false));
+
+    document.querySelectorAll(".book-covers a, .session-photo > a").forEach((link) => {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const caption = link.querySelector(".cover-caption")
+          ?? document.getElementById(link.getAttribute("aria-describedby"));
+        imageName.textContent = caption.innerText;
+        stage.querySelector("img")?.remove();
+        const image = link.querySelector("img").cloneNode();
+        image.loading = "eager";
+        stage.append(image);
+        imageViewer.showModal();
+        if (hint) {
+          // The cloned image may not have its intrinsic width until it loads.
+          if (image.complete) fitPhoto(true);
+          else image.addEventListener("load", () => {
+            if (image.isConnected) fitPhoto(true);
+          }, { once: true });
+        }
+      });
+    });
+    imageViewer.addEventListener("click", (event) => {
+      if (event.target === imageViewer) imageViewer.close();
     });
   }
 
@@ -666,6 +784,7 @@
     setActive(0);
   }
 
+  setLanguage(getInitialLanguage());
   renderFuxiExplorer();
 
   baguaModules.forEach((module) => {
@@ -804,20 +923,111 @@
     });
   });
 
-  if (revealItems.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-          }
-        });
-      },
-      { threshold: 0.12 },
-    );
+  // Only the inner face moves. The link's hit area and keyboard outline stay put.
+  function setupAttraction() {
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const headerFaces = document.querySelectorAll(".site-header .action-face, .brand-mark");
+    const pageFaces = document.querySelectorAll("main .action-face");
+    const radius = 28;
+    const maxPull = 4;
+    let active = null;
+    let frame = 0;
+    let point;
 
-    revealItems.forEach((item) => observer.observe(item));
+    function release() {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      active?.style.removeProperty("translate");
+      active = null;
+    }
+
+    function update() {
+      frame = 0;
+      const { x, y, inHeader } = point;
+      let closest = null;
+      let distance = radius;
+      let offset;
+      for (const face of inHeader ? headerFaces : pageFaces) {
+        const control = face.parentElement;
+        const rect = control.getBoundingClientRect();
+        if (!rect.width || !rect.height || rect.bottom < 0 || rect.top > innerHeight) continue;
+        const dx = x - rect.left - rect.width / 2;
+        const dy = y - rect.top - rect.height / 2;
+        const gap = Math.hypot(Math.max(0, Math.abs(dx) - rect.width / 2),
+          Math.max(0, Math.abs(dy) - rect.height / 2));
+        if (gap >= distance) continue;
+        // Fade the pull to zero at the edge of the approach zone.
+        const strength = (1 - gap / radius) * Math.min(0.13, maxPull / (Math.hypot(dx, dy) || 1));
+        distance = gap;
+        closest = face;
+        offset = (dx * strength).toFixed(2) + "px " + (dy * strength).toFixed(2) + "px";
+        if (!gap) break;
+      }
+      if (closest !== active) release();
+      active = closest;
+      if (active && active.style.translate !== offset) active.style.translate = offset;
+    }
+
+    function track(event) {
+      if (event.pointerType !== "mouse" || event.buttons || event.target.closest(".nav-links")) {
+        release();
+        return;
+      }
+      point = { x: event.clientX, y: event.clientY, inHeader: Boolean(event.target.closest(".site-header")) };
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    function sync() {
+      release();
+      if (fine.matches) {
+        document.addEventListener("pointermove", track, { passive: true });
+      } else {
+        document.removeEventListener("pointermove", track);
+      }
+    }
+
+    fine.addEventListener("change", sync);
+    sync();
+    for (const type of ["pointerleave", "pointercancel", "keydown", "visibilitychange", "click"]) {
+      document.addEventListener(type, release);
+    }
+    window.addEventListener("blur", release);
+    window.addEventListener("resize", release);
+    window.addEventListener("scroll", release, { passive: true, capture: true });
   }
 
-  setLanguage(getInitialLanguage());
+  // Default visibility is always readable, including in print, find-in-page and
+  // browsers without observers. Never animate a whole multi-screen article.
+  function setupEntrances() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduce.matches || !("IntersectionObserver" in window)) return;
+    const items = document.querySelectorAll([
+      ".reveal", ".page-title", ".hero-meta-card",
+      ".section-head", ".card-grid > .content-card", ".split-layout > *", ".contact-panel",
+      ".about-intro", ".work-columns article", ".about-mission", ".chapter-heading",
+      ".field-card", ".current-project", ".emerging-project", ".director",
+      ".fellows-list", ".network-list", ".exchange-grid", ".page-section > .container > .content-card > h2",
+    ].join(","));
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (!entry.target.matches(":target, :focus-within") && entry.boundingClientRect.top >= 0 &&
+            entry.boundingClientRect.height < window.innerHeight) {
+          entry.target.classList.add("arrived");
+        }
+      }
+    });
+    items.forEach(item => observer.observe(item));
+    document.addEventListener("focusin", (event) => {
+      event.target.closest(".arrived")?.classList.remove("arrived");
+    });
+    reduce.addEventListener("change", () => {
+      observer.disconnect();
+      items.forEach(item => item.classList.remove("arrived"));
+    }, { once: true });
+  }
+
+  setupEntrances();
+  setupAttraction();
 })();
