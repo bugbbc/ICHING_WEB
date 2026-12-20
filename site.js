@@ -185,24 +185,30 @@
 
   // Only a language-button click counts as a preference, even on old shared URLs.
   function getInitialLanguage() {
+    // Storage may allow reads even after it refused to save the last switch.
+    const fallback = window.history?.state?.[LANGUAGE_STORAGE_KEY];
+    if (fallback === "zh" || fallback === "en") return fallback;
     try {
       return sessionStorage.getItem(LANGUAGE_STORAGE_KEY) === "zh" ? "zh" : "en";
     } catch {
-      return window.history?.state?.[LANGUAGE_STORAGE_KEY] === "zh" ? "zh" : "en";
+      return "en";
     }
   }
 
   function rememberLanguage(lang) {
+    const state = { ...window.history?.state };
     try {
       sessionStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+      if (!(LANGUAGE_STORAGE_KEY in state)) return;
+      delete state[LANGUAGE_STORAGE_KEY];
     } catch {
-      // When storage is blocked, keep the choice for reloads of this entry.
-      try {
-        const state = { ...window.history.state, [LANGUAGE_STORAGE_KEY]: lang };
-        window.history.replaceState(state, "");
-      } catch {
-        // Switching the current page still works without browser persistence.
-      }
+      // Preserve this entry's choice on reload if the tab cannot save it.
+      state[LANGUAGE_STORAGE_KEY] = lang;
+    }
+    try {
+      window.history.replaceState(state, "");
+    } catch {
+      // Switching the current page still works without browser persistence.
     }
   }
 

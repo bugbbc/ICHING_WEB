@@ -91,6 +91,22 @@ test("without session storage a manual choice still works and survives a reload"
   assert.equal(reload.dataset.lang, "en");
 });
 
+test("read-only session storage falls back to the explicit choice in this history entry", () => {
+  const storage = new Map();
+  storage.set = () => { throw new Error("Storage quota exceeded"); };
+  const page = languagePage("books", "/books?lang=zh#zhouyi-tianyi", storage, { position: 9 });
+  assert.equal(page.dataset.lang, "en");
+  page.toggle.dispatchEvent(new Event("click"));
+  const reload = languagePage("books", page.location.href, storage, page.window.history.state);
+  assert.equal(reload.dataset.lang, "zh");
+  assert.equal(reload.window.history.state.position, 9);
+  assert.equal(languagePage("index", "/", storage).dataset.lang, "en");
+  delete storage.set;
+  reload.toggle.dispatchEvent(new Event("click"));
+  assert.equal(languagePage("books", reload.location.href, storage, reload.window.history.state).dataset.lang, "en");
+  assert.equal(reload.window.history.state.position, 9);
+});
+
 // Model two adjacent sections. Advance the shipped handlers' clock without
 // sleeping, so crossing a button and deliberately resting on it are distinct.
 function navigation(t, compact = false) {
