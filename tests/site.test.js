@@ -27,6 +27,8 @@ test("clean URLs serve all bilingual pages", async () => {
     assert.equal(response.status, 200, route);
     const source = fs.readFileSync(path.join(root, slug + ".html"), "utf8");
     assert.equal(await response.text(), source);
+    assert.match(source, /<html lang="en">[\s\S]*<body\b[^>]*data-lang="en"/, slug);
+    assert.equal(source.match(/<title>(.*?)<\/title>/)[1], source.match(/data-title-en="([^"]+)"/)[1], slug);
     for (const attr of ["data-title-zh", "data-title-en", "id=\"lang-switch\"", "id=\"menu-toggle\""]) {
       assert.ok(source.includes(attr), slug + ": " + attr);
     }

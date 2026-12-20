@@ -5,17 +5,9 @@
   const menuToggle = document.getElementById("menu-toggle");
   const navPanel = document.getElementById("nav-panel");
   const navGroups = Array.from(document.querySelectorAll(".nav-group"));
-  // Keep regular page links usable when opened in a separate tab without storage.
-  // Leave document fragments, downloads, mail links and other sites untouched.
-  const pageLinks = Array.from(document.links).filter((link) =>
-    link.origin === window.location.origin &&
-    link.pathname.endsWith(".html") &&
-    !link.getAttribute("href").startsWith("#") &&
-    !link.hasAttribute("download")
-  );
   const inquiryForms = Array.from(document.querySelectorAll(".js-inquiry-form"));
   const baguaModules = Array.from(document.querySelectorAll(".js-bagua"));
-  const LANGUAGE_STORAGE_KEY = "center-language";
+  const LANGUAGE_STORAGE_KEY = "iching-web:chosen-language";
   const titleText = {
     zh: body.dataset.titleZh || document.title,
     en: body.dataset.titleEn || document.title,
@@ -180,12 +172,6 @@
     updatePlaceholders(lang);
     updateTopicText(lang);
 
-    pageLinks.forEach((link) => {
-      const url = new URL(link.href);
-      url.searchParams.set("lang", lang);
-      link.href = url.href;
-    });
-
     if (langSwitch) {
       const label = langSwitch.querySelector(".action-face") || langSwitch;
       label.textContent = lang === "zh" ? "EN" : "中文";
@@ -195,30 +181,41 @@
         lang === "zh" ? "EN — Switch to English" : "中文 — 切换到中文",
       );
     }
+  }
 
+  // Only a language-button click counts as a preference, even on old shared URLs.
+  function getInitialLanguage() {
     try {
-      sessionStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
-    } catch (error) {
-      // Ignore storage failures.
+      return sessionStorage.getItem(LANGUAGE_STORAGE_KEY) === "zh" ? "zh" : "en";
+    } catch {
+      return window.history?.state?.[LANGUAGE_STORAGE_KEY] === "zh" ? "zh" : "en";
     }
   }
 
-  function getInitialLanguage() {
-    const requested = new URLSearchParams(window.location.search).get("lang");
-    if (requested === "zh" || requested === "en") return requested;
-    // The homepage is English-first. Navigation links carry the reader’s explicit choice.
-    if (body.dataset.page === "home") return "en";
-
+  function rememberLanguage(lang) {
     try {
-      const savedLanguage = sessionStorage.getItem(LANGUAGE_STORAGE_KEY);
-      if (savedLanguage === "zh" || savedLanguage === "en") {
-        return savedLanguage;
+      sessionStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+    } catch {
+      // When storage is blocked, keep the choice for reloads of this entry.
+      try {
+        const state = { ...window.history.state, [LANGUAGE_STORAGE_KEY]: lang };
+        window.history.replaceState(state, "");
+      } catch {
+        // Switching the current page still works without browser persistence.
       }
-    } catch (error) {
-      // Ignore storage failures.
     }
+  }
 
-    return "en";
+  function removeLegacyLanguageParam() {
+    if (!new URLSearchParams(window.location.search).has("lang")) return;
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("lang");
+    try {
+      window.history.replaceState(window.history.state, "", url);
+    } catch {
+      // A restricted browser can leave the old URL visible without applying it.
+    }
   }
 
   if (langSwitch) {
@@ -231,11 +228,7 @@
         heading.top < window.innerHeight;
       const nextLang = body.dataset.lang === "zh" ? "en" : "zh";
       setLanguage(nextLang);
-      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-        const url = new URL(window.location.href);
-        url.searchParams.set("lang", nextLang);
-        window.history.replaceState(window.history.state, "", url);
-      }
+      rememberLanguage(nextLang);
       if (keepTarget) target.scrollIntoView({ block: "start", behavior: "instant" });
     });
   }
@@ -786,6 +779,7 @@
     setActive(0);
   }
 
+  removeLegacyLanguageParam();
   setLanguage(getInitialLanguage());
   renderFuxiExplorer();
 
@@ -878,7 +872,7 @@
     form.addEventListener("submit", (event) => {
       event.preventDefault();
 
-      const lang = body.dataset.lang || "zh";
+      const lang = body.dataset.lang || "en";
       const formData = new FormData(form);
       const payload = Object.fromEntries(formData.entries());
       payload.lang = lang;

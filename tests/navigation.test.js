@@ -6,7 +6,7 @@ const vm = require("node:vm");
 
 const script = fs.readFileSync(path.join(__dirname, "../site.js"), "utf8");
 
-function languagePage(page, address, savedLanguage) {
+function languagePage(page, address, storage = new Map(), state = null) {
   const source = fs.readFileSync(path.join(__dirname, "../" + page + ".html"), "utf8");
   const body = source.match(/<body\b[^>]*>/)[0];
   const dataset = Object.fromEntries([...body.matchAll(/data-([\w-]+)="([^"]*)"/g)]
@@ -18,7 +18,13 @@ function languagePage(page, address, savedLanguage) {
   });
   const window = Object.assign(new EventTarget(), {
     location,
-    history: { replaceState(_state, _title, url) { location.href = url.href; } },
+    history: {
+      state,
+      replaceState(next, _title, url) {
+        this.state = next;
+        if (url) location.href = url.href;
+      },
+    },
     matchMedia: () => Object.assign(new EventTarget(), { matches: false }),
   });
   const document = Object.assign(new EventTarget(), {
@@ -26,35 +32,63 @@ function languagePage(page, address, savedLanguage) {
     getElementById: id => id === "lang-switch" ? toggle : null,
     querySelector: () => null, querySelectorAll: () => [],
   });
-  const sessionStorage = {
-    getItem: () => savedLanguage,
-    setItem: (_key, value) => { savedLanguage = value; },
+  const sessionStorage = storage && {
+    getItem: key => storage.get(key) ?? null,
+    setItem: (key, value) => storage.set(key, value),
   };
   vm.runInNewContext(script, { document, window, sessionStorage, URL, URLSearchParams });
-  return { dataset, location, link, document, toggle };
+  return { dataset, location, link, document, toggle, window };
 }
 
-test("direct home visits start in English even after a Chinese session", () => {
-  for (const address of ["/", "/index.html", "/ICHING_WEB/?ref=qr", "/?lang=invalid"]) {
-    const { dataset, link, document } = languagePage("index", address, "zh");
+test("all first visits use English regardless of old links and automatic session values", () => {
+  const storage = new Map([["center-language", "zh"]]);
+  for (const [page, address] of [
+    ["index", "/"], ["index", "/index.html"], ["index", "/ICHING_WEB/?ref=qr"],
+    ["index", "/?lang=zh"], ["about", "/about?lang=invalid"],
+    ["books", "/books"], ["divination", "/ICHING_WEB/divination.html?lang=zh"],
+  ]) {
+    const { dataset, document, link, location } = languagePage(page, address, storage);
     assert.equal(dataset.lang, "en", address);
     assert.equal(document.documentElement.lang, "en");
-    assert.equal(link.searchParams.get("lang"), "en");
+    assert.equal(document.title, dataset.titleEn);
+    assert.equal(location.searchParams.has("lang"), false);
+    assert.equal(link.searchParams.has("lang"), false);
   }
-  assert.equal(languagePage("about", "/about", "zh").dataset.lang, "zh");
+  assert.deepEqual([...storage], [["center-language", "zh"]]);
 });
 
-test("explicit Chinese links, switching and refreshing keep the selected language", () => {
-  const { dataset, location, link, toggle } = languagePage("index", "/?ref=qr#events", "zh");
-  toggle.dispatchEvent(new Event("click"));
-  assert.equal(dataset.lang, "zh");
-  assert.equal(location.search, "?ref=qr&lang=zh");
-  assert.equal(location.hash, "#events");
-  assert.equal(languagePage("index", location.href, "en").dataset.lang, "zh");
-  assert.equal(languagePage("about", link.href, "en").dataset.lang, "zh");
-  toggle.dispatchEvent(new Event("click"));
-  assert.equal(dataset.lang, "en");
-  assert.equal(location.searchParams.get("lang"), "en");
+test("manual switches stick across pages, reloads and history in this tab only", () => {
+  const storage = new Map();
+  const home = languagePage("index", "/?lang=zh&ref=qr#events", storage);
+  home.toggle.dispatchEvent(new Event("click"));
+  assert.equal(home.dataset.lang, "zh");
+  assert.equal(home.document.documentElement.lang, "zh-CN");
+  assert.equal(home.document.title, home.dataset.titleZh);
+  assert.equal(home.location.search, "?ref=qr");
+  assert.equal(home.location.hash, "#events");
+  assert.equal(home.link.search, "");
+  assert.equal(languagePage("index", home.location.href, storage).dataset.lang, "zh");
+  assert.equal(languagePage("index", home.location.href).dataset.lang, "en");
+  const about = languagePage("about", home.link.href, storage);
+  assert.equal(about.dataset.lang, "zh");
+  assert.equal(languagePage("index", "/?lang=en", storage).dataset.lang, "zh");
+  about.toggle.dispatchEvent(new Event("click"));
+  assert.equal(about.dataset.lang, "en");
+  home.window.dispatchEvent(Object.assign(new Event("pageshow"), { persisted: true }));
+  assert.equal(home.dataset.lang, "en");
+  assert.equal(languagePage("about", "/about?lang=zh", storage).dataset.lang, "en");
+});
+
+test("without session storage a manual choice still works and survives a reload", () => {
+  const page = languagePage("divination", "/divination?lang=zh#student-sessions-2026", null);
+  assert.equal(page.dataset.lang, "en");
+  page.toggle.dispatchEvent(new Event("click"));
+  assert.equal(page.dataset.lang, "zh");
+  assert.equal(page.location.hash, "#student-sessions-2026");
+  const reload = languagePage("divination", page.location.href, null, page.window.history.state);
+  assert.equal(reload.dataset.lang, "zh");
+  reload.toggle.dispatchEvent(new Event("click"));
+  assert.equal(reload.dataset.lang, "en");
 });
 
 // Model two adjacent sections. Advance the shipped handlers' clock without
