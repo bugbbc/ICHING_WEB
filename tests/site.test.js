@@ -59,6 +59,7 @@ test("all pages keep the five bilingual header sections and omit footer shortcut
     assert.doesNotMatch(footer, /<nav\b|<a\b/, slug);
     assert.doesNotMatch(panel + footer, /社群|Community|咨询|CONSULT|js-consult-link|ichingciv\.(net|com)|student-associations\.html/i, slug);
     assert.equal((panel.match(/data-nav-toggle/g) || []).length, 3, slug);
+    assert.doesNotMatch(panel, /nav-caret/, slug);
     assert.equal((panel.match(/href="journal\.html"/g) || []).length, 1, slug);
     assert.doesNotMatch(panel, /ichingandcivilization\.org/i, slug);
     const research = [...panel.matchAll(/<a\b[^>]*href="(research-(?:areas|team)\.html)"[^>]*>([\s\S]*?)<\/a\s*>/g)];

@@ -227,7 +227,6 @@ main[tabindex="-1"]:focus-visible {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
   padding: 0.55rem 0;
   color: var(--copy);
   font-size: 0.9rem;
@@ -274,21 +273,6 @@ main[tabindex="-1"]:focus-visible {
   position: relative;
   display: inline-flex;
   align-items: center;
-}
-
-.nav-caret {
-  width: 0.58rem;
-  height: 0.58rem;
-  margin-top: -0.12rem;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg);
-  transition: transform 300ms var(--ease-in-out);
-}
-
-html:not(.nav-ready) .nav-group:is(:hover, :focus-within) .nav-caret,
-.nav-group.open .nav-caret {
-  transform: rotate(225deg);
 }
 
 .nav-submenu {
@@ -3140,15 +3124,9 @@ html:has(.cover-viewer[open]) {
 
   .nav-links > a,
   .nav-parent {
-    gap: 0.38rem;
     min-height: 2.75rem;
     letter-spacing: 0.04em;
     white-space: nowrap;
-  }
-
-  .nav-caret {
-    width: 0.5rem;
-    height: 0.5rem;
   }
 
   .lang-switch .action-face {
@@ -3673,7 +3651,6 @@ html:has(.cover-viewer[open]) {
   .nav-submenu a,
   .nav-links > a::after,
   .nav-parent::after,
-  .nav-caret,
   .nav-submenu {
     transition: none;
   }
