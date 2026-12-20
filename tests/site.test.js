@@ -268,7 +268,7 @@ test("Books features only The Heavenly Principles of the Zhouyi and its excerpt 
   assert.ok(feature);
   assert.match(feature, /<time datetime="2027">/);
   for (const [lang, fields] of Object.entries({
-    zh: ["即将出版", "《周易天義》", "張遠和", "上海人民出版社", "2027年"],
+    zh: ["即将出版", "《周易天义》", "张远和", "上海人民出版社", "2027年"],
     en: ["Forthcoming", "The Heavenly Principles of the Zhouyi", "Zhang Yuanhe", "Shanghai People's Publishing House", "2027"],
   })) {
     for (const field of fields) assert.ok(feature.includes(`class="lang-${lang}">${field}`), field);
@@ -278,7 +278,9 @@ test("Books features only The Heavenly Principles of the Zhouyi and its excerpt 
     assert.deepEqual(prose.map(block => block[1].match(/<p>/g).length), [5, 2]);
   }
   assert.match(feature, /href="publications\/zhouyi-tianyi-excerpt\.pdf"/);
-  const covers = [...feature.matchAll(/<a class="lang-(zh|en)" href="(images\/[^"]+\.webp)"[^>]*>[\s\S]*?<\/a>/g)];
+  assert.match(feature, /<small lang="zh-Hans">周易天义<\/small>/);
+  assert.doesNotMatch(html, /zh-Hant|天義|張遠和/);
+  const covers = [...feature.matchAll(/<a class="lang-(zh|en)" href="(images\/[^"]+\.webp(?:\?v=\d+)?)"[^>]*>[\s\S]*?<\/a>/g)];
   assert.equal(covers.length, 4);
   for (const lang of ["zh", "en"]) {
     const pair = covers.filter(([, locale]) => locale === lang);
@@ -286,11 +288,11 @@ test("Books features only The Heavenly Principles of the Zhouyi and its excerpt 
     for (const [i, side] of ["front", "back"].entries()) {
       const [markup, , url] = pair[i];
       const caption = (lang === "zh" ? ["封面", "封底"] : ["Front cover", "Back cover"])[i];
-      assert.equal(url, `images/zhouyi-tianyi-${side}-${lang}.webp`);
+      assert.equal(url.split("?")[0], `images/zhouyi-tianyi-${side}-${lang}.webp`);
       assert.ok(markup.includes(`src="${url}"`));
       assert.ok(markup.includes(`aria-labelledby="book-title ${side}-caption-${lang}"`));
       assert.ok(markup.includes(`id="${side}-caption-${lang}">${caption}</span>`));
-      assert.ok(markup.includes(lang === "zh" ? `alt="《周易天義》${caption}` : `alt="${caption} of The Heavenly Principles of the Zhouyi`));
+      assert.ok(markup.includes(lang === "zh" ? `alt="《周易天义》${caption}` : `alt="${caption} of The Heavenly Principles of the Zhouyi`));
       assert.doesNotMatch(markup, /Journal of I Ching|ichingandcivilization\.org|Vol\. 1|孤舟|lone boat/);
     }
   }

@@ -2231,9 +2231,9 @@ main {
   display: block;
 }
 
-.book-title h2 :lang(zh-Hant),
-.book-imprint dd :lang(zh-Hant) {
-  font-family: "STKaiti", "KaiTi", "Kaiti TC", "BiauKai", "Noto Serif TC", var(--font-serif);
+.book-title h2 :lang(zh-Hans),
+.book-imprint dd :lang(zh-Hans) {
+  font-family: "STKaiti", "KaiTi", "Kaiti SC", "Noto Serif SC", var(--font-serif);
   font-style: normal;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -2260,7 +2260,7 @@ main {
   color: #475d70;
 }
 
-.book-imprint dd :lang(zh-Hant) {
+.book-imprint dd :lang(zh-Hans) {
   font-size: 1.18em;
   letter-spacing: 0.05em;
   line-height: 1.2;
