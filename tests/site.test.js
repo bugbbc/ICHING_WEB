@@ -481,8 +481,20 @@ test("each past event pairs its summary and bilingual inline preview with the co
     assert.ok(photo.includes('href="images/' + file + '"') && photo.includes(src), id);
     assert.match(photo, /查看大图[\s\S]+Enlarge photo/);
     const caption = photo.match(/aria-describedby="([^"]+)"/)?.[1];
-    assert.ok(caption && photo.includes('<figcaption id="' + caption + '">'), id);
-    assert.match(photo, /<figcaption[^>]*>[\s\S]+lang-zh[\s\S]+lang-en[\s\S]+<\/figcaption>/);
+    const note = photo.match(/<figcaption\b[\s\S]*?<\/figcaption>/)?.[0];
+    assert.equal(caption, id + "-caption", id);
+    assert.ok(note?.includes('id="' + caption + '"'), id);
+    assert.match(note, /lang-zh[\s\S]+lang-en/);
+    if (page === "divination") {
+      assert.match(note, /<strong id="student-sessions-2026-caption">/);
+      const text = note.replace(/<[^>]+>/g, "");
+      assert.ok(text.includes("一对一《周易》占筮与交流反思活动"));
+      assert.ok(text.includes("2026年活动期间，张远和与一名大学生在上海海洋大学进行面对面交流。"));
+      assert.ok(text.includes("借助《周易》智慧，探索个人问题与人生困惑。"));
+      assert.ok(text.includes("Individual I Ching Divination and Reflective Dialogue Session"));
+      assert.ok(text.includes("A face-to-face session between Zhang Yuanhe and a university student during the 2026 activities at Shanghai Ocean University."));
+      assert.ok(text.includes("Exploring personal questions through the wisdom of the I Ching."));
+    }
     assert.match(html, /<dialog class="cover-viewer"[\s\S]*class="photo-pan"/);
   }
 });

@@ -1659,12 +1659,14 @@ main {
     align-self: start;
   }
 
-  /* The seminar has a taller classroom image and a long participant list. */
-  #summer-2026 .event-story {
+  /* Put facts below both columns when the photograph and text are similar in height. */
+  #summer-2026 .event-story,
+  #student-sessions-2026:lang(zh) .event-story {
     grid-row: 1;
   }
 
-  #summer-2026 .session-photo {
+  #summer-2026 .session-photo,
+  #student-sessions-2026:lang(zh) .session-photo {
     align-self: center;
   }
 
@@ -1674,7 +1676,14 @@ main {
     gap: 1.5rem;
   }
 
-  #summer-2026 .event-facts > div {
+  #student-sessions-2026:lang(zh) .event-facts {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 1rem 1.5rem;
+  }
+
+  #summer-2026 .event-facts > div,
+  #student-sessions-2026:lang(zh) .event-facts > div {
     display: block;
   }
 }
@@ -1958,7 +1967,7 @@ main {
   text-wrap: balance;
 }
 
-.session-photo .forum-caption {
+.session-photo .session-caption {
   display: grid;
   gap: 0.35rem;
   margin-top: 1.15rem;
@@ -1969,27 +1978,30 @@ main {
   text-align: start;
 }
 
-.forum-caption strong {
+.session-caption strong {
   font: 700 clamp(1.08rem, 1.48 * var(--page-vw), 1.2rem)/1.4 var(--font-serif);
   color: var(--ink);
 }
 
-.forum-caption time,
-.forum-caption .lang-en > span {
+.session-caption time,
+.session-caption :is(.lang-zh, .lang-en) > span {
   display: inline-block;
   max-width: 100%;
 }
 
-.forum-caption b {
+.session-caption b {
   color: var(--ink-soft);
   font-weight: 600;
 }
 
-.forum-caption b:lang(zh) {
+.session-caption b:lang(zh) {
   font-family: var(--font-serif);
-  text-indent: -0.5em;
   word-break: keep-all;
   overflow-wrap: anywhere;
+}
+
+.forum-overview .session-caption b:lang(zh) {
+  text-indent: -0.5em;
 }
 
 .session-photo > a {
