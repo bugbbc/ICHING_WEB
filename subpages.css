@@ -938,7 +938,6 @@ main {
   margin-top: 0.42rem;
 }
 
-/* The conference programme and call for papers have several chapters per card. */
 .page-section > .container > .content-card:only-child {
   padding: clamp(1.3rem, 3.5 * var(--page-vw), 3rem);
 }
@@ -1465,12 +1464,12 @@ main {
   }
 }
 
-/* The report, program notes and archived documents share the existing section rules. */
+/* Event reports and program notes. */
 .events-page .page-lead {
   text-wrap: balance;
 }
 
-.events-page :is(.event-welcome, .event-chapter, .event-archive, #call-for-papers) {
+.events-page :is(.event-welcome, .event-chapter) {
   scroll-margin-top: 2.5rem;
   overflow-wrap: anywhere;
 }
@@ -1506,15 +1505,7 @@ main {
   background: var(--section-tint);
 }
 
-.event-archive {
-  padding-top: var(--section-space);
-}
-
-.event-archive + .page-section {
-  padding-top: 1.6rem;
-}
-
-:where(.event-welcome, .event-chapter, .event-archive) :is(h2, h3, h4, h5) {
+:where(.event-welcome, .event-chapter) :is(h2, h3, h4, h5) {
   font-family: var(--font-serif);
   color: var(--ink);
   line-height: 1.35;
@@ -1522,7 +1513,7 @@ main {
   margin: 0;
 }
 
-:where(.event-welcome, .event-chapter, .event-archive) h2 {
+:where(.event-welcome, .event-chapter) h2 {
   margin-bottom: 1.35rem;
   font-size: clamp(1.65rem, 2.85 * var(--page-vw), 2.45rem);
 }
@@ -1540,7 +1531,7 @@ main {
   font-size: 1.1rem;
 }
 
-:where(.event-welcome, .event-chapter, .event-archive) p,
+:where(.event-welcome, .event-chapter) p,
 .event-points {
   max-width: 59rem;
   line-height: 1.9;
@@ -1549,7 +1540,7 @@ main {
   text-wrap: pretty;
 }
 
-:where(.event-welcome, .event-chapter, .event-archive) p:lang(en),
+:where(.event-welcome, .event-chapter) p:lang(en),
 .event-points:lang(en) {
   line-height: 1.72;
   font-size: 1.125rem;
@@ -1582,14 +1573,6 @@ main {
   border-left: 2px solid var(--accent);
   padding-left: 1rem;
   color: var(--ink-soft);
-}
-
-.event-text-link {
-  display: inline-block;
-  margin-top: 1rem;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
 }
 
 .event-past {
@@ -1859,65 +1842,21 @@ main {
   list-style: none;
 }
 
-.forum-document {
-  overflow-wrap: anywhere;
-  line-height: 1.85;
-}
-
-.forum-document h2 {
-  font-size: clamp(1.65rem, 3 * var(--page-vw), 2.45rem);
-  text-wrap: balance;
-}
-
-.forum-document h3 {
-  font-size: clamp(1.35rem, 2.3 * var(--page-vw), 1.75rem);
-}
-
-.forum-columns {
-  display: grid;
-  gap: 1.5rem clamp(1.75rem, 3 * var(--page-vw), 3rem);
-  margin-top: 1.55rem;
-}
-
-.forum-columns h4,
 .event-curriculum h4 {
   padding-left: 0.75rem;
   border-left: 2px solid #486379;
 }
 
-.forum-columns h4 {
-  font: 700 1.23rem/1.4 var(--font-serif);
-  margin: 0;
-  letter-spacing: normal;
-  text-transform: none;
-  color: var(--ink);
-  text-wrap: balance;
-}
-
-@media (width > 50em) {
-  #forum-archive + .page-section .forum-columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (width > 60em) {
-  #call-for-papers .forum-columns {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 /* Align the copy beneath multi-line bilingual headings. */
 @supports (grid-template-rows: subgrid) {
-  .event-curriculum > div,
-  #call-for-papers .forum-columns > div {
+  .event-curriculum > div {
     display: grid;
     grid-row: span 2;
     grid-template-rows: subgrid;
     row-gap: 0;
   }
 
-  .event-curriculum h4,
-  .forum-columns h4 {
+  .event-curriculum h4 {
     align-self: start;
   }
 }
@@ -2106,7 +2045,7 @@ main {
 }
 
 @media (max-width: 60em) {
-  .events-page :is(.event-welcome, .event-chapter, .event-archive, #call-for-papers) {
+  .events-page :is(.event-welcome, .event-chapter) {
     scroll-margin-top: 5.5rem;
   }
 

@@ -205,16 +205,12 @@ test("contact details distinguish official channels from the Shanghai Base addre
   assert.match(skyline.headers.get("content-type"), /^image\/svg\+xml/);
 });
 
-test("the institute and both conference translations link to the official mailbox", async () => {
-  for (const [path, count] of [["/contact", 1], ["/conferences", 2]]) {
-    const html = await (await get(path)).text();
-    const links = [...html.matchAll(/<a\b[^>]*href="mailto:([^"]+)"[^>]*>([^<]+)<\/a>/g)];
-    assert.equal(links.length, count, path);
-    for (const [, recipient, label] of links) {
-      assert.equal(recipient, "info@ichingciv.org");
-      assert.equal(label, recipient);
-    }
-  }
+test("the contact page links to the official mailbox", async () => {
+  const html = await (await get("/contact")).text();
+  const links = [...html.matchAll(/<a\b[^>]*href="mailto:([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+  assert.equal(links.length, 1);
+  assert.equal(links[0][1], "info@ichingciv.org");
+  assert.equal(links[0][2], links[0][1]);
 });
 
 test("old HTML links retain query parameters and use canonical paths", async () => {
@@ -427,14 +423,17 @@ test("the forum overview contains the only group photo and its bilingual zoom li
   assert.match(overview, /<figcaption[^>]*>.*特邀学者与参会人员合影.*Group Photograph.*<\/figcaption>/);
 });
 
-test("the two forum sessions precede the original concept note and archived call for papers", () => {
+test("the forum report retains both sessions without the archived concept note or call for papers", () => {
   const html = fs.readFileSync(path.join(root, "conferences.html"), "utf8");
   const talks = [...html.matchAll(/<ol class="forum-talks" start="(\d+)">([\s\S]*?)<\/ol>/g)];
   assert.deepEqual(talks.map(([, start, content]) => [
     Number(start), (content.match(/<li>/g) || []).length,
     (content.match(/class="lang-zh"/g) || []).length, (content.match(/class="lang-en"/g) || []).length,
   ]), [[1, 7, 7, 7], [8, 2, 2, 2]]);
-  assert.match(html, /id="presentations"[\s\S]*id="forum-archive"[\s\S]*Concept Note[\s\S]*id="call-for-papers"/);
+  const jumps = html.match(/<div class="research-links event-jumps">([\s\S]*?)<\/div>/)[1];
+  assert.deepEqual([...jumps.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ["annual-forum-2026", "presentations"]);
+  assert.match(html, /id="presentations"[\s\S]*id="forum-significance"/);
+  assert.doesNotMatch(html, /forum-archive|call-for-papers|forum-document|会议存档|征稿启事|Conference archive|Concept Note|Call for Papers|CFP 2026/i);
 });
 
 test("the 2027 programs keep their date status and expandable 2026 records in both languages", () => {
