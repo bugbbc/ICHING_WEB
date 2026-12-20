@@ -6,6 +6,57 @@ const vm = require("node:vm");
 
 const script = fs.readFileSync(path.join(__dirname, "../site.js"), "utf8");
 
+function languagePage(page, address, savedLanguage) {
+  const source = fs.readFileSync(path.join(__dirname, "../" + page + ".html"), "utf8");
+  const body = source.match(/<body\b[^>]*>/)[0];
+  const dataset = Object.fromEntries([...body.matchAll(/data-([\w-]+)="([^"]*)"/g)]
+    .map(([, key, value]) => [key.replace(/-([a-z])/g, (_, c) => c.toUpperCase()), value]));
+  const toggle = Object.assign(new EventTarget(), { querySelector: () => null, setAttribute() {} });
+  const location = new URL(address, "https://example.org");
+  const link = Object.assign(new URL("about.html", location), {
+    getAttribute: () => "about.html", hasAttribute: () => false,
+  });
+  const window = Object.assign(new EventTarget(), {
+    location,
+    history: { replaceState(_state, _title, url) { location.href = url.href; } },
+    matchMedia: () => Object.assign(new EventTarget(), { matches: false }),
+  });
+  const document = Object.assign(new EventTarget(), {
+    body: { dataset }, documentElement: {}, links: [link],
+    getElementById: id => id === "lang-switch" ? toggle : null,
+    querySelector: () => null, querySelectorAll: () => [],
+  });
+  const sessionStorage = {
+    getItem: () => savedLanguage,
+    setItem: (_key, value) => { savedLanguage = value; },
+  };
+  vm.runInNewContext(script, { document, window, sessionStorage, URL, URLSearchParams });
+  return { dataset, location, link, document, toggle };
+}
+
+test("direct home visits start in English even after a Chinese session", () => {
+  for (const address of ["/", "/index.html", "/ICHING_WEB/?ref=qr", "/?lang=invalid"]) {
+    const { dataset, link, document } = languagePage("index", address, "zh");
+    assert.equal(dataset.lang, "en", address);
+    assert.equal(document.documentElement.lang, "en");
+    assert.equal(link.searchParams.get("lang"), "en");
+  }
+  assert.equal(languagePage("about", "/about", "zh").dataset.lang, "zh");
+});
+
+test("explicit Chinese links, switching and refreshing keep the selected language", () => {
+  const { dataset, location, link, toggle } = languagePage("index", "/?ref=qr#events", "zh");
+  toggle.dispatchEvent(new Event("click"));
+  assert.equal(dataset.lang, "zh");
+  assert.equal(location.search, "?ref=qr&lang=zh");
+  assert.equal(location.hash, "#events");
+  assert.equal(languagePage("index", location.href, "en").dataset.lang, "zh");
+  assert.equal(languagePage("about", link.href, "en").dataset.lang, "zh");
+  toggle.dispatchEvent(new Event("click"));
+  assert.equal(dataset.lang, "en");
+  assert.equal(location.searchParams.get("lang"), "en");
+});
+
 // Model two adjacent sections. Advance the shipped handlers' clock without
 // sleeping, so crossing a button and deliberately resting on it are distinct.
 function navigation(t, compact = false) {

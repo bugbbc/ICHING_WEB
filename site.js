@@ -206,6 +206,8 @@
   function getInitialLanguage() {
     const requested = new URLSearchParams(window.location.search).get("lang");
     if (requested === "zh" || requested === "en") return requested;
+    // The homepage is English-first. Navigation links carry the reader’s explicit choice.
+    if (body.dataset.page === "home") return "en";
 
     try {
       const savedLanguage = sessionStorage.getItem(LANGUAGE_STORAGE_KEY);
