@@ -420,7 +420,14 @@ test("the forum overview contains the only group photo and its bilingual zoom li
   assert.doesNotMatch(html, /(?:id="forum-photo"|href="#forum-photo"|论坛照片|Photo Gallery)/);
   assert.equal((html.match(/src="images\/annual-forum-2026\.jpg"/g) || []).length, 1);
   assert.match(overview, /<a href="images\/annual-forum-2026\.jpg"[^>]*>[\s\S]*?<img src="images\/annual-forum-2026\.jpg"[\s\S]*?查看大图[\s\S]*?Enlarge photo[\s\S]*?<\/a>/);
-  assert.match(overview, /<figcaption[^>]*>.*特邀学者与参会人员合影.*Group Photograph.*<\/figcaption>/);
+  const caption = overview.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/)[1];
+  assert.match(overview, /aria-describedby="forum-photo-caption"/);
+  assert.match(caption, /<strong id="forum-photo-caption">.*特邀学者与参会人员合影.*Group Photograph.*<\/strong>/);
+  const text = caption.replace(/<[^>]+>/g, "");
+  assert.ok(text.includes("2026年10月28日，《易经与文明》年度论坛于上海海洋大学举行。"));
+  assert.ok(text.includes("《易经与文明》——跨学科、跨文明的学术交流。"));
+  assert.ok(text.includes("The 2026 Annual Forum of the I Ching and Civilization, held at Shanghai Ocean University on October 28, 2026."));
+  assert.ok(text.includes("I Ching and Civilization — Academic Exchange Across Disciplines and Civilizations."));
 });
 
 test("the forum report retains both sessions without the archived concept note or call for papers", () => {
