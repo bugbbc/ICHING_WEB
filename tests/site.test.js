@@ -298,18 +298,19 @@ test("Books features only The Heavenly Principles of the Zhouyi and its excerpt 
     ["zhouyi-tianyi-excerpt.pdf"]);
 });
 
-test("home links to the featured book and lists the venue study as research material", () => {
+test("home omits the publications grid and the four retired article PDFs are unavailable", async () => {
   const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  assert.ok(home.includes("周易天義（部分）"));
-  assert.ok(home.includes("The Heavenly Principles of the Zhouyi (Excerpt)"));
-  assert.equal(home.match(/href="books\.html#zhouyi-tianyi"/g)?.length, 2);
-  const cards = [...home.matchAll(/<article class="program-card reveal">([\s\S]*?)<\/article>/g)].map(m => m[1]);
-  const monographs = cards.filter(card => /专著|monograph|book excerpt/i.test(card));
-  assert.equal(monographs.length, 1);
-  assert.match(monographs[0], /zhouyi-tianyi-excerpt\.pdf/);
-  const venue = cards.find(card => card.includes("cultural-venue-law-excerpt.pdf"));
-  assert.match(venue, /Research Material/);
-  assert.match(venue, /研究资料/);
+  assert.doesNotMatch(home, /id="publications"|program-card|最新出版|New Publications|阅读论文/);
+  for (const file of ["kun-hexagram.pdf", "kan-and-li-hexagrams.pdf", "sun-and-yi-new.pdf", "tai-and-pi-new.pdf"]) {
+    assert.equal(fs.existsSync(path.join(root, "publications", file)), false, file);
+    const response = await get("/publications/" + file);
+    assert.equal(response.status, 404, file);
+  }
+  for (const file of ["zhouyi-tianyi-excerpt.pdf", "cultural-venue-law-excerpt.pdf"]) {
+    const response = await get("/publications/" + file, { method: "HEAD" });
+    assert.equal(response.status, 200, file);
+    assert.equal(response.headers.get("content-type"), "application/pdf", file);
+  }
 });
 
 test("all internal links and resources resolve to the intended file type", async () => {
@@ -351,7 +352,7 @@ test("in-page links and accessibility references all point to unique elements", 
 });
 
 test("PDF reads support the first and last bytes, HEAD, and unsatisfiable ranges", async () => {
-  const file = "publications/kun-hexagram.pdf";
+  const file = "publications/zhouyi-tianyi-excerpt.pdf";
   const bytes = fs.readFileSync(path.join(root, file));
   const head = await get("/" + file, { method: "HEAD" });
   assert.equal(head.headers.get("content-length"), String(bytes.length));

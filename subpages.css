@@ -3328,12 +3328,12 @@ html:has(.cover-viewer[open]) {
 }
 
 /* Non-link cards keep text stationary. The hairline only marks the current item. */
-:is(.intro-card, .explorer-shell, .program-card, .hero-meta-card, .work-columns article,
+:is(.intro-card, .explorer-shell, .hero-meta-card, .work-columns article,
     .card-grid > .content-card, .field-card, .contact-panel, .callout-card, .research-plans) {
   position: relative;
 }
 
-:is(.intro-card, .explorer-shell, .program-card, .hero-meta-card, .work-columns article,
+:is(.intro-card, .explorer-shell, .hero-meta-card, .work-columns article,
     .card-grid > .content-card, .field-card, .contact-panel, .callout-card, .research-plans)::after {
   content: "";
   position: absolute;
@@ -3345,33 +3345,23 @@ html:has(.cover-viewer[open]) {
   pointer-events: none;
 }
 
-:is(.contact-panel, .card-grid > .content-card, .program-card):focus-within::after {
+:is(.contact-panel, .card-grid > .content-card):focus-within::after {
   opacity: 1;
 }
 
-/* Decorative rings appear around the original square-round diagram and title plates. */
-.explorer-static-figure,
-.program-visual {
+/* Decorative rings frame the square-round diagram. */
+.explorer-static-figure {
   position: relative;
   isolation: isolate;
 }
 
-.program-visual {
-  overflow: hidden;
-}
-
-.explorer-static-figure::after,
-.program-visual::before,
-.program-visual::after {
+.explorer-static-figure::after {
   content: "";
   position: absolute;
   pointer-events: none;
   border-radius: 50%;
   border: 1px solid var(--accent-soft);
   opacity: 0;
-}
-
-.explorer-static-figure::after {
   width: 84%;
   aspect-ratio: 1;
   left: 8%;
@@ -3379,25 +3369,6 @@ html:has(.cover-viewer[open]) {
   translate: 0 -50%;
   outline: 1px dashed var(--accent-soft);
   outline-offset: 5px;
-}
-
-.program-visual::before,
-.program-visual::after {
-  width: 12rem;
-  height: 12rem;
-  z-index: -1;
-  outline: 1px dashed var(--accent-soft);
-  outline-offset: 7px;
-}
-
-.program-visual::before {
-  top: -8rem;
-  right: -5rem;
-}
-
-.program-visual::after {
-  bottom: -8rem;
-  left: -5rem;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -3412,7 +3383,7 @@ html:has(.cover-viewer[open]) {
     color: var(--link-hover);
   }
 
-  :is(.intro-card, .explorer-shell, .program-card, .hero-meta-card, .work-columns article,
+  :is(.intro-card, .explorer-shell, .hero-meta-card, .work-columns article,
       .card-grid > .content-card, .field-card, .contact-panel, .callout-card, .research-plans):hover::after {
     opacity: 1;
   }
@@ -3435,14 +3406,8 @@ html:has(.cover-viewer[open]) {
     border-top-color: var(--accent-soft);
   }
 
-  .program-card:hover .program-visual::before,
-  .program-card:hover .program-visual::after,
   .explorer-shell:hover .explorer-static-figure::after {
     opacity: 0.85;
-  }
-
-  .program-card:hover .program-logo-text {
-    color: #795522;
   }
 
   .about-hero:hover .about-emblem {
@@ -3472,12 +3437,12 @@ html:has(.cover-viewer[open]) {
     animation: enter-page 560ms cubic-bezier(0.22, 0.65, 0.3, 1) backwards;
   }
 
-  :is(.intro-stack, .home-hero-grid, .contact-offices, .hero-meta, .program-grid,
+  :is(.intro-stack, .home-hero-grid, .contact-offices, .hero-meta,
       .fields-grid, .work-columns, .card-grid, .current-grid) > .arrived:nth-child(2) {
     animation-delay: 50ms;
   }
 
-  :is(.program-grid, .fields-grid, .work-columns, .hero-meta, .card-grid) > .arrived:nth-child(3) {
+  :is(.fields-grid, .work-columns, .hero-meta, .card-grid) > .arrived:nth-child(3) {
     animation-delay: 90ms;
   }
 
@@ -3564,20 +3529,18 @@ html:has(.cover-viewer[open]) {
     transition: border-color 180ms ease;
   }
 
-  :is(.intro-card, .explorer-shell, .program-card, .hero-meta-card, .work-columns article,
+  :is(.intro-card, .explorer-shell, .hero-meta-card, .work-columns article,
       .card-grid > .content-card, .field-card, .contact-panel, .callout-card, .research-plans)::after {
     transition: transform 360ms var(--ease-out), opacity 180ms ease;
   }
 
-  .explorer-static-figure::after,
-  .program-visual::before,
-  .program-visual::after {
+  .explorer-static-figure::after {
     transition: opacity 480ms ease, transform 720ms var(--ease-in-out);
   }
 
   .work-heading svg, .field-mark svg, .contact-row svg, .detail-list li::before,
   .chapter-index::after, .contact-city::before, .mission-card h2::before,
-  .about-mission, .program-logo-text, .program-emblem {
+  .about-mission {
     transition: transform 250ms var(--ease-out), color 180ms ease, border-color 250ms ease;
   }
 
@@ -3586,14 +3549,9 @@ html:has(.cover-viewer[open]) {
   }
 
   @media (hover: hover) and (pointer: fine) {
-    :is(.intro-card, .explorer-shell, .program-card, .hero-meta-card, .work-columns article,
+    :is(.intro-card, .explorer-shell, .hero-meta-card, .work-columns article,
         .card-grid > .content-card, .field-card, .contact-panel, .callout-card, .research-plans):not(:hover, :focus-within)::after {
       transform: scaleX(0.12);
-    }
-
-    .program-card:not(:hover) .program-visual::before,
-    .program-card:not(:hover) .program-visual::after {
-      transform: scale(0.92) rotate(-10deg);
     }
 
     .explorer-shell:not(:hover) .explorer-static-figure::after {
@@ -3602,18 +3560,12 @@ html:has(.cover-viewer[open]) {
 
     /* Wait for a deliberate hover, but start settling back immediately on exit. */
     .explorer-shell:hover .explorer-static-figure::after,
-    .program-card:hover .program-visual::before,
-    .program-card:hover .program-visual::after,
     .page-hero:hover .hero-art {
       transition-delay: 160ms;
     }
 
     .page-hero:hover .hero-art {
       scale: 1.02;
-    }
-
-    .program-card:hover :is(.program-logo-text, .program-emblem) {
-      transform: translateY(-2px);
     }
 
     .field-card:hover svg, .work-columns article:hover svg, .contact-row:hover dt svg {
