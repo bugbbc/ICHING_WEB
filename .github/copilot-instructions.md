@@ -23,7 +23,7 @@ npm start  # Starts server on http://localhost:3000 (or $HOST:$PORT)
 
 - `HOST` (default: `127.0.0.1`)
 - `PORT` (default: `3000`)
-- `INQUIRY_EMAIL` (default: `htxia0413@gmail.com`) – recipient for form submissions
+- `INQUIRY_EMAIL` (default: `info@ichingciv.org`) – recipient for form submissions
 - `SENDMAIL_PATH` (default: `sendmail`) – system sendmail binary path
 
 ---

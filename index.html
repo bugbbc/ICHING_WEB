@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>易經文明 | I CHING CIVILIZATION</title>
+    <title>I CHING CIVILIZATION</title>
     <meta
       name="description"
       content="易經文明是一个独立运营的学术与咨询网站，围绕《周易》开展文本研究、经典互证、文明比较、出版传播与咨询合作。"
@@ -11,364 +11,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;600;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;600;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="subpages.css?v=20261220-8" />
     <style>
       :root {
-        --ink: #12263a;
-        --ink-soft: #20384f;
-        --paper: #f5f4ef;
-        --paper-deep: #ece8df;
-        --surface: #ffffff;
-        --line: rgba(18, 38, 58, 0.12);
         --line-strong: rgba(255, 255, 255, 0.16);
-        --accent: #b8893d;
-        --accent-soft: #d5b57f;
         --olive: #4d5f63;
-        --copy: #314456;
-        --muted: #6b7b89;
-        --shadow: 0 22px 48px rgba(18, 38, 58, 0.08);
-        --font-sans: "Source Sans 3", "Noto Sans SC", sans-serif;
-        --font-serif: "Cormorant Garamond", "Noto Serif SC", serif;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 6.5rem;
-      }
-
-      body {
-        margin: 0;
-        font-family: var(--font-sans);
-        background: linear-gradient(
-          180deg,
-          #fbfaf6 0%,
-          var(--paper) 22%,
-          #f7f5ef 100%
-        );
-        color: var(--copy);
-        line-height: 1.65;
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
-      }
-
-      body[data-lang="zh"] .lang-en,
-      body[data-lang="en"] .lang-zh {
-        display: none !important;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      button,
-      input,
-      textarea,
-      select {
-        font: inherit;
-      }
-
-      img {
-        display: block;
-        max-width: 100%;
-      }
-
-      .container {
-        width: min(1180px, calc(100% - 2rem));
-        margin: 0 auto;
-      }
-
-      .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 30;
-        backdrop-filter: blur(14px);
-        background: rgba(255, 255, 255, 0.94);
-        border-bottom: 1px solid var(--line);
-        box-shadow: 0 10px 28px rgba(18, 38, 58, 0.05);
-      }
-
-      .topline {
-        border-bottom: 1px solid var(--line);
-        background: linear-gradient(90deg, #11283d, #1a3045 60%, #24384a 100%);
-        font-size: 0.85rem;
-        color: rgba(255, 255, 255, 0.8);
-      }
-
-      .topline .container {
-        padding: 0.65rem 0;
-      }
-
-      .nav-wrap {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        min-height: 5.25rem;
-      }
-
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.9rem;
-        min-width: 0;
-        padding: 0.6rem 0.95rem 0.6rem 0.6rem;
-        border: 1px solid rgba(18, 38, 58, 0.12);
-        border-radius: 0.5rem;
-        background: rgba(255, 255, 255, 0.96);
-        box-shadow: 0 10px 26px rgba(18, 38, 58, 0.06);
-        transition: transform 0.2s ease, box-shadow 0.2s ease,
-          border-color 0.2s ease;
-      }
-
-      .brand:hover,
-      .brand:focus-visible {
-        transform: translateY(-1px);
-        border-color: rgba(184, 137, 61, 0.36);
-        box-shadow: 0 14px 30px rgba(18, 38, 58, 0.09);
-      }
-
-      .brand-mark {
-        width: 3.2rem;
-        height: 3.2rem;
-        display: grid;
-        align-content: center;
-        gap: 0.28rem;
-        padding: 0.7rem;
-        border-radius: 0.35rem;
-        background: linear-gradient(
-            180deg,
-            rgba(184, 137, 61, 0.12),
-            rgba(18, 38, 58, 0.04)
-          ),
-          #f7f3eb;
-        border: 1px solid rgba(18, 38, 58, 0.12);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
-      }
-
-      .brand-mark span {
-        display: block;
-        height: 0.22rem;
-        background: var(--ink);
-      }
-
-      .brand-mark .broken {
-        position: relative;
-        background: transparent;
-      }
-
-      .brand-mark .broken::before,
-      .brand-mark .broken::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        width: 40%;
-        height: 100%;
-        background: var(--ink);
-      }
-
-      .brand-mark .broken::after {
-        right: 0;
-      }
-
-      .brand-copy {
-        min-width: 0;
-      }
-
-      .brand-title {
-        display: block;
-        font-family: var(--font-serif);
-        line-height: 1.05;
-        color: var(--ink);
-      }
-
-      .brand-title.lang-zh {
-        font-size: clamp(1.35rem, 2vw, 1.72rem);
-        letter-spacing: 0.12em;
-      }
-
-      .brand-title.lang-en {
-        font-size: clamp(0.94rem, 1.22vw, 1.12rem);
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
-      .nav-panel {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 1.15rem;
-      }
-
-      .nav-links > a,
-      .nav-parent {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.55rem;
-        padding: 0.55rem 0;
-        color: var(--copy);
-        font-size: 0.9rem;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .nav-parent {
-        background: transparent;
-        border: 0;
-        cursor: pointer;
-      }
-
-      .nav-group {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-      }
-
-      .nav-group::after {
-        content: "";
-        position: absolute;
-        left: -1rem;
-        right: -1rem;
-        top: 100%;
-        height: 1rem;
-      }
-
-      .nav-links > a::after,
-      .nav-parent::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: -0.2rem;
-        width: 100%;
-        height: 2px;
-        background: var(--accent);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.25s ease;
-      }
-
-      .nav-links > a:hover::after,
-      .nav-links > a:focus-visible::after,
-      .nav-group:hover > .nav-parent::after,
-      .nav-group:focus-within > .nav-parent::after,
-      .nav-group.open > .nav-parent::after {
-        transform: scaleX(1);
-      }
-
-      .nav-caret {
-        width: 0.58rem;
-        height: 0.58rem;
-        margin-top: -0.12rem;
-        border-right: 1.5px solid currentColor;
-        border-bottom: 1.5px solid currentColor;
-        transform: rotate(45deg);
-        transition: transform 0.2s ease;
-      }
-
-      .nav-group:hover .nav-caret,
-      .nav-group:focus-within .nav-caret,
-      .nav-group.open .nav-caret {
-        transform: rotate(225deg);
-      }
-
-      .nav-submenu {
-        position: absolute;
-        top: calc(100% + 0.32rem);
-        left: -1rem;
-        min-width: 17.5rem;
-        padding: 0.75rem;
-        display: grid;
-        gap: 0.15rem;
-        border-radius: 0.55rem;
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.99);
-        box-shadow: 0 22px 44px rgba(18, 38, 58, 0.1),
-          0 0 0 1px rgba(18, 38, 58, 0.02);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transform: translateY(0.35rem);
-        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
-      }
-
-      .nav-submenu::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: -0.75rem;
-        height: 0.75rem;
-      }
-
-      .nav-submenu a {
-        padding: 0.88rem 0.95rem;
-        border-radius: 0.38rem;
-        font-size: 0.86rem;
-        line-height: 1.3;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        text-transform: none;
-      }
-
-      .nav-submenu a + a {
-        border-top: 1px solid rgba(17, 26, 32, 0.06);
-      }
-
-      .nav-submenu a:hover,
-      .nav-submenu a:focus-visible {
-        background: rgba(17, 26, 32, 0.045);
-      }
-
-      .nav-group:hover .nav-submenu,
-      .nav-group:focus-within .nav-submenu,
-      .nav-group.open .nav-submenu {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0);
-      }
-
-      .lang-switch,
-      .menu-toggle,
-      .button {
-        border: 1px solid transparent;
-        cursor: pointer;
-        transition: transform 0.2s ease, background-color 0.2s ease,
-          border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-      }
-
-      .lang-switch,
-      .menu-toggle {
-        background: var(--surface);
-        color: var(--ink);
-        border-color: rgba(17, 26, 32, 0.12);
-        border-radius: 0.4rem;
-        padding: 0.68rem 1rem;
-        font-size: 0.92rem;
-      }
-
-      .lang-switch:hover,
-      .menu-toggle:hover {
-        transform: translateY(-1px);
-        border-color: rgba(159, 106, 52, 0.36);
-      }
-
-      .menu-toggle {
-        display: none;
       }
 
       .hero {
@@ -455,7 +105,7 @@
       .hero h1 {
         margin: 0;
         font-family: var(--font-serif);
-        font-size: clamp(3rem, 7vw, 5.65rem);
+        font-size: clamp(3rem, 7 * var(--page-vw), 5.65rem);
         line-height: 0.96;
         letter-spacing: -0.03em;
         color: #fffaf2;
@@ -468,7 +118,7 @@
       .hero-deck {
         max-width: 40rem;
         margin: 1.35rem 0 1rem;
-        font-size: clamp(1.15rem, 2vw, 1.48rem);
+        font-size: clamp(1.15rem, 2 * var(--page-vw), 1.48rem);
         color: rgba(255, 250, 242, 0.82);
       }
 
@@ -519,21 +169,6 @@
       .button-secondary:focus-visible {
         transform: translateY(-2px);
         border-color: rgba(255, 250, 242, 0.45);
-      }
-
-      .nav-cta {
-        padding: 0.82rem 1.2rem;
-        border-radius: 0.42rem;
-        background: var(--accent);
-        color: #fffdfa;
-        box-shadow: 0 12px 26px rgba(184, 137, 61, 0.18);
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-
-      .nav-cta:hover,
-      .nav-cta:focus-visible {
-        transform: translateY(-1px);
       }
 
       .hero-stats {
@@ -617,8 +252,7 @@
       .card-title,
       .publication-feature h3,
       .advisory-card h3,
-      .contact-card h3,
-      .footer-title {
+      .contact-card h3 {
         margin: 0;
         font-family: var(--font-serif);
         color: var(--ink);
@@ -782,13 +416,13 @@
 
       .image-card img {
         width: 100%;
-        height: clamp(240px, 28vw, 380px);
+        height: clamp(240px, 28 * var(--page-vw), 380px);
         object-fit: cover;
         background: #d8cbbb;
       }
 
       .image-card.tall img {
-        height: clamp(320px, 42vw, 560px);
+        height: clamp(320px, 42 * var(--page-vw), 560px);
       }
 
       .image-card.diagram img {
@@ -987,8 +621,8 @@
         position: absolute;
         left: 50%;
         top: 50%;
-        width: clamp(5.4rem, 15vw, 7rem);
-        min-height: clamp(6rem, 16vw, 7.6rem);
+        width: clamp(5.4rem, 15 * var(--page-vw), 7rem);
+        min-height: clamp(6rem, 16 * var(--page-vw), 7.6rem);
         padding: 0.6rem 0.45rem 0.7rem;
         display: block;
         border: 1px solid rgba(17, 26, 32, 0.14);
@@ -1172,16 +806,16 @@
         color: var(--ink);
       }
 
+      #top {
+        background: #fcfbf8;
+      }
+
       .section {
-        padding: 7rem 0;
+        padding-block: clamp(3rem, 6 * var(--page-vw), 5.4rem);
       }
 
       .section-light {
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.95),
-          rgba(255, 255, 255, 0.98)
-        );
+        background: linear-gradient(transparent, #fff var(--blend), #fff calc(100% - var(--blend)), transparent);
       }
 
       .section-soft {
@@ -1215,7 +849,7 @@
         align-items: center;
         gap: 0.7rem;
         margin-bottom: 0.7rem;
-        color: var(--accent);
+        color: #865e28;
         font-size: 0.78rem;
         letter-spacing: 0.16em;
         text-transform: uppercase;
@@ -1229,15 +863,15 @@
       }
 
       .section-title {
-        font-size: clamp(2.45rem, 4vw, 4.1rem);
-        line-height: 0.94;
+        font-size: clamp(2.45rem, 4 * var(--page-vw), 4.1rem);
+        line-height: 1.12;
       }
 
       .section-copy {
         max-width: 40rem;
         margin: 0;
         font-size: 1.06rem;
-        color: var(--muted);
+        color: #536373;
       }
 
       .section-dark .section-copy,
@@ -1453,7 +1087,7 @@
       }
 
       .home-hero {
-        padding-top: 4.6rem;
+        padding-top: clamp(1.65rem, 4.75 * var(--page-vw), 4.6rem);
       }
 
       .home-hero-grid {
@@ -1464,8 +1098,7 @@
       }
 
       .explorer-shell,
-      .intro-card,
-      .program-card {
+      .intro-card {
         border-radius: 0.55rem;
         border: 1px solid var(--line);
         background: rgba(255, 255, 255, 0.96);
@@ -1486,7 +1119,7 @@
         margin: 0.7rem 0 0;
         color: var(--ink);
         font-family: var(--font-serif);
-        font-size: clamp(2.4rem, 4vw, 4.2rem);
+        font-size: clamp(2.4rem, 4 * var(--page-vw), 4.2rem);
         line-height: 0.93;
       }
 
@@ -1571,7 +1204,7 @@
         margin: 0.45rem 0 0;
         color: var(--ink);
         font-family: var(--font-serif);
-        font-size: clamp(1.7rem, 3vw, 2.4rem);
+        font-size: clamp(1.7rem, 3 * var(--page-vw), 2.4rem);
         line-height: 0.96;
       }
 
@@ -1610,7 +1243,7 @@
 
       .intro-kicker {
         display: inline-flex;
-        color: var(--accent);
+        color: #865e28;
         font-size: 0.8rem;
         letter-spacing: 0.16em;
         text-transform: uppercase;
@@ -1620,7 +1253,7 @@
         margin: 0.65rem 0 0;
         color: var(--ink);
         font-family: var(--font-serif);
-        font-size: clamp(2rem, 3.2vw, 3.1rem);
+        font-size: clamp(2rem, 3.2 * var(--page-vw), 3.1rem);
         line-height: 0.95;
       }
 
@@ -1629,218 +1262,40 @@
         font-size: 1.02rem;
       }
 
-      .section-head-center {
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 0.85rem;
-        text-align: center;
+      .mission-card h2 {
+        margin-top: 0;
+        line-height: 1.15;
       }
 
-      .section-head-center .section-copy {
-        max-width: 48rem;
-      }
-
-      .programs-section {
-        background: #e8e5df;
-      }
-
-      .program-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.25rem;
-      }
-
-      .program-card {
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .program-visual {
-        min-height: 9.5rem;
-        display: grid;
-        place-items: center;
-        padding: 1rem;
-        border-bottom: 1px solid var(--line);
-        background: radial-gradient(
-            circle at top,
-            rgba(184, 137, 61, 0.08),
-            transparent 42%
-          ),
-          linear-gradient(180deg, #fffdfa 0%, #f8f5ef 100%);
-      }
-
-      .program-emblem {
-        display: grid;
-        gap: 0.38rem;
-        width: 7.8rem;
-      }
-
-      .program-emblem span {
-        display: block;
-        height: 0.44rem;
-        background: #11283d;
-      }
-
-      .program-emblem span.broken {
-        position: relative;
-        background: transparent;
-      }
-
-      .program-emblem span.broken::before,
-      .program-emblem span.broken::after {
+      .mission-card h2::before {
         content: "";
-        position: absolute;
-        top: 0;
-        width: 43%;
-        height: 100%;
-        background: #11283d;
-      }
-
-      .program-emblem span.broken::after {
-        right: 0;
-      }
-
-      .program-body {
-        padding: 1.45rem 1.35rem 1.55rem;
-        text-align: center;
-      }
-
-      .program-logo-text {
-        color: var(--ink);
-        font-family: var(--font-serif);
-        font-size: clamp(1.9rem, 3vw, 2.7rem);
-        line-height: 0.92;
-        text-align: center;
-      }
-
-      .program-logo-text small {
         display: block;
-        margin-top: 0.7rem;
-        color: var(--muted);
-        font-family: var(--font-sans);
-        font-size: 0.74rem;
-        font-weight: 700;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-      }
-
-      .program-body h3 {
-        margin: 0.8rem 0 0;
-        color: var(--ink);
-        font-size: 1.42rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
-
-      .program-body p {
-        margin: 0.85rem 0 0;
-      }
-
-      .program-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 2.85rem;
-        margin-top: 1.15rem;
-        padding: 0.75rem 1.3rem;
-        border-radius: 999px;
-        background: #111a20;
-        color: #fffaf2;
-        font-size: 0.84rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-
-      .program-link:hover {
+        width: 3rem;
+        height: 2px;
+        margin-bottom: 1rem;
         background: var(--accent);
       }
 
-      .event-ledger {
-        padding-top: 0.6rem;
+      .mission-card p {
+        max-width: 68ch;
+        line-height: 1.7;
+        text-wrap: pretty;
       }
 
-      .event-month-bar {
-        display: grid;
-        grid-template-columns: 10rem 1fr;
-        gap: 1rem;
-        align-items: center;
-        margin-bottom: 1rem;
+      .mission-card p.lang-zh {
+        max-width: 38em;
+        line-height: 1.85;
       }
 
-      .event-month-label {
-        color: var(--muted);
-        font-size: 0.98rem;
-      }
-
-      .event-month-rule {
-        height: 1px;
-        background: var(--line);
-      }
-
-      .event-rows {
-        display: grid;
-      }
-
-      .event-row {
-        display: grid;
-        grid-template-columns: 11rem minmax(0, 1fr);
-        gap: 1.4rem;
-        padding: 1.15rem 0;
-        border-top: 1px solid var(--line);
-      }
-
-      .event-date-block {
-        display: grid;
-        align-content: start;
-        gap: 0.15rem;
-      }
-
-      .event-date-month {
-        color: var(--muted);
-        font-size: 0.8rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .event-date-day {
+      .mission-card .mission-lead {
+        margin-top: 1rem;
         color: var(--ink);
-        font-size: 2rem;
-        font-weight: 700;
-        line-height: 1;
+        font-weight: 600;
+        text-wrap: balance;
       }
 
-      .event-date-year {
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .event-body-new time {
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-
-      .event-body-new h3 {
-        margin: 0.32rem 0 0;
-        color: var(--ink);
-        font-family: var(--font-serif);
-        font-size: 1.8rem;
-        line-height: 1.05;
-      }
-
-      .event-body-new p {
-        margin: 0.7rem 0 0;
-        max-width: 48rem;
-      }
-
-      .event-body-new .event-link {
-        display: inline-flex;
-        margin-top: 0.75rem;
-        color: var(--accent);
-        font-weight: 700;
+      .mission-card cite {
+        white-space: nowrap;
       }
 
       .fuxi-frame-circle,
@@ -2093,52 +1548,11 @@
         color: var(--muted);
       }
 
-      .footer {
-        padding: 2.2rem 0;
-        color: rgba(255, 250, 242, 0.7);
-        background: #11283d;
-        border-top: 1px solid rgba(255, 250, 242, 0.08);
-      }
-
-      .footer-grid {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1.2rem;
-      }
-
-      .footer-title {
-        color: #fffaf2;
-        font-size: 1.6rem;
-      }
-
-      .footer-copy p {
-        margin: 0.28rem 0 0;
-      }
-
-      .footer-nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.9rem 1.2rem;
-      }
-
-      .reveal {
-        opacity: 0;
-        transform: translateY(22px);
-        transition: opacity 0.7s ease, transform 0.7s ease;
-      }
-
-      .reveal.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
       @media (max-width: 1080px) {
         .quick-links {
           grid-template-columns: repeat(3, minmax(0, 1fr));
         }
 
-        .home-hero-grid,
         .hero-grid,
         .about-grid,
         .event-layout,
@@ -2150,10 +1564,6 @@
 
         .publication-grid {
           grid-template-columns: 1fr 1fr;
-        }
-
-        .program-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .visual-atlas {
@@ -2168,84 +1578,18 @@
         }
       }
 
+      @media (max-width: 60em) {
+        .home-hero-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .home-hero-grid .explorer-shell {
+          width: min(100%, 40rem);
+          justify-self: center;
+        }
+      }
+
       @media (max-width: 860px) {
-        .menu-toggle {
-          display: inline-flex;
-        }
-
-        .nav-panel {
-          position: absolute;
-          top: calc(100% + 0.8rem);
-          left: 0;
-          right: 0;
-          z-index: 20;
-          display: none;
-          flex-direction: column;
-          align-items: stretch;
-          padding: 1rem;
-          border-radius: 0.7rem;
-          border: 1px solid var(--line);
-          background: rgba(255, 255, 255, 0.99);
-          box-shadow: var(--shadow);
-        }
-
-        .nav-panel.open {
-          display: flex;
-        }
-
-        .nav-links {
-          flex-direction: column;
-          align-items: stretch;
-          gap: 0.2rem;
-        }
-
-        .nav-group {
-          width: 100%;
-        }
-
-        .nav-group::after,
-        .nav-submenu::before {
-          display: none;
-        }
-
-        .nav-links > a,
-        .nav-parent {
-          width: 100%;
-          justify-content: space-between;
-          padding: 0.7rem 0;
-        }
-
-        .nav-submenu {
-          position: static;
-          min-width: 0;
-          margin: 0 0 0.35rem;
-          padding: 0.2rem 0 0.2rem 0.9rem;
-          border: 0;
-          border-left: 1px solid rgba(17, 26, 32, 0.1);
-          border-radius: 0;
-          background: transparent;
-          box-shadow: none;
-          opacity: 1;
-          visibility: visible;
-          pointer-events: auto;
-          transform: none;
-          display: none;
-        }
-
-        .nav-submenu a {
-          padding: 0.62rem 0;
-          border-radius: 0;
-        }
-
-        .nav-submenu a:hover,
-        .nav-submenu a:focus-visible {
-          background: transparent;
-          color: var(--accent);
-        }
-
-        .nav-group.open .nav-submenu {
-          display: grid;
-        }
 
         .hero {
           padding-top: 3.5rem;
@@ -2255,7 +1599,6 @@
         .quick-links,
         .info-grid,
         .publication-grid,
-        .program-grid,
         .form-grid {
           grid-template-columns: 1fr;
         }
@@ -2264,9 +1607,7 @@
           grid-template-columns: 1fr;
         }
 
-        .explorer-meta,
-        .event-month-bar,
-        .event-row {
+        .explorer-meta {
           grid-template-columns: 1fr;
         }
 
@@ -2290,7 +1631,7 @@
         }
 
         .bagua-trigger {
-          width: min(5.9rem, 22vw);
+          width: min(5.9rem, 22 * var(--page-vw));
           min-height: 6.4rem;
           padding: 0.58rem 0.42rem 0.65rem;
         }
@@ -2302,8 +1643,7 @@
         }
 
         .section-head,
-        .form-foot,
-        .footer-grid {
+        .form-foot {
           align-items: start;
           flex-direction: column;
         }
@@ -2320,16 +1660,6 @@
       }
 
       @media (max-width: 640px) {
-        .topline {
-          font-size: 0.78rem;
-        }
-
-        .brand {
-          gap: 0.72rem;
-          padding: 0.45rem 0.72rem 0.45rem 0.45rem;
-          border-radius: 1.1rem;
-        }
-
         .section,
         .hero-grid {
           padding-bottom: 3rem;
@@ -2346,10 +1676,6 @@
 
         .hero h1 {
           font-size: 2.7rem;
-        }
-
-        .event-date-day {
-          font-size: 1.6rem;
         }
 
         .event-card h3 {
@@ -2396,29 +1722,15 @@
         }
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        .reveal,
-        .button,
-        .lang-switch,
-        .menu-toggle,
-        .nav-links > a::after,
-        .nav-parent::after,
-        .nav-caret,
-        .nav-submenu {
-          transition: none;
-        }
-      }
     </style>
   </head>
   <body
+    data-page="home"
     data-lang="en"
     data-title-zh="易經文明 | I CHING CIVILIZATION"
     data-title-en="I CHING CIVILIZATION"
   >
+    <a class="skip-link" href="#top"><span class="lang-zh">跳至正文</span><span class="lang-en">Skip to main content</span></a>
     <header class="site-header">
       <div class="topline">
         <div class="container">
@@ -2430,7 +1742,7 @@
         </div>
       </div>
       <div class="container nav-wrap">
-        <a class="brand" href="#top" aria-label="Site Home">
+        <a class="brand" href="#top">
           <span class="brand-mark" aria-hidden="true">
             <span></span>
             <span class="broken"></span>
@@ -2439,6 +1751,7 @@
           <span class="brand-copy">
             <span class="brand-title lang-zh">易經文明</span>
             <span class="brand-title lang-en">I CHING CIVILIZATION</span>
+            <span class="visually-hidden"><span class="lang-zh">网站首页</span><span class="lang-en">Site Home</span></span>
           </span>
         </a>
 
@@ -2469,16 +1782,15 @@
               >
                 <span class="lang-zh">研究</span>
                 <span class="lang-en">Research</span>
-                <span class="nav-caret" aria-hidden="true"></span>
               </button>
               <div class="nav-submenu">
                 <a href="research-areas.html">
-                  <span class="lang-zh">研究领域</span>
-                  <span class="lang-en">Research Areas</span>
+                  <span class="lang-zh">领域与项目</span>
+                  <span class="lang-en">Areas and Projects</span>
                 </a>
                 <a href="research-team.html">
-                  <span class="lang-zh">研究团队</span>
-                  <span class="lang-en">Research Team</span>
+                  <span class="lang-zh">团队与网络</span>
+                  <span class="lang-en">Team and Networks</span>
                 </a>
               </div>
             </div>
@@ -2492,17 +1804,12 @@
               >
                 <span class="lang-zh">活动</span>
                 <span class="lang-en">Events</span>
-                <span class="nav-caret" aria-hidden="true"></span>
               </button>
               <div class="nav-submenu">
-                <a href="lectures.html">
-                  <span class="lang-zh">讲座</span>
-                  <span class="lang-en">Lectures</span>
-                </a>
-                <a href="conferences.html">
-                  <span class="lang-zh">会议</span>
-                  <span class="lang-en">Conferences</span>
-                </a>
+                <a href="lectures.html"><span class="lang-zh">讲座</span><span class="lang-en">Lectures</span></a>
+                <a href="conferences.html"><span class="lang-zh">会议</span><span class="lang-en">Conferences</span></a>
+                <a href="seminars.html"><span class="lang-zh">研讨会</span><span class="lang-en">Seminars</span></a>
+                <a href="divination.html"><span class="lang-zh">占筮体验</span><span class="lang-en">Divination Experiences</span></a>
               </div>
             </div>
 
@@ -2515,10 +1822,9 @@
               >
                 <span class="lang-zh">出版</span>
                 <span class="lang-en">Publications</span>
-                <span class="nav-caret" aria-hidden="true"></span>
               </button>
               <div class="nav-submenu">
-                <a href="https://ichingandcivilization.org/">
+                <a href="journal.html">
                   <span class="lang-zh">期刊</span>
                   <span class="lang-en">Journal</span>
                 </a>
@@ -2529,57 +1835,30 @@
               </div>
             </div>
 
-            <div class="nav-group">
-              <button
-                class="nav-parent"
-                type="button"
-                data-nav-toggle
-                aria-expanded="false"
-              >
-                <span class="lang-zh">社群</span>
-                <span class="lang-en">Community</span>
-                <span class="nav-caret" aria-hidden="true"></span>
-              </button>
-              <div class="nav-submenu">
-                <a href="https://www.ichingciv.net/">
-                  <span class="lang-zh">关雎会</span>
-                  <span class="lang-en">Guanju Society</span>
-                </a>
-                <a href="student-associations.html">
-                  <span class="lang-zh">学生社团</span>
-                  <span class="lang-en">Student Associations</span>
-                </a>
-              </div>
-            </div>
-
             <a href="contact.html">
               <span class="lang-zh">联系</span>
               <span class="lang-en">Contact</span>
             </a>
           </nav>
 
-          <a
-            class="button nav-cta js-consult-link"
-            href="https://ichingciv.com/en/index.html"
-          >
-            <span class="lang-zh">咨询</span>
-            <span class="lang-en">CONSULT</span>
-          </a>
-
-          <button class="lang-switch" id="lang-switch" type="button">
-            中文
-          </button>
+          <button class="lang-switch" id="lang-switch" type="button"><span class="action-face">中文</span></button>
         </div>
       </div>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
+      <h1 class="visually-hidden"><span class="lang-zh">易经文明研究院</span><span class="lang-en">I Ching Civilization Institute</span></h1>
       <section class="section section-light home-hero" id="about">
         <div class="container home-hero-grid">
           <article class="explorer-shell reveal">
             <figure class="explorer-canvas explorer-static-figure">
               <img
                 src="images/image.png"
+                width="4192"
+                height="4000"
+                fetchpriority="high"
+                data-alt-zh="伏羲六十四卦方圆图"
+                data-alt-en="Fu Xi 64-Hexagram square-round diagram"
                 alt="Fu Xi 64-Hexagram square-round diagram"
               />
             </figure>
@@ -2613,375 +1892,63 @@
               </p>
             </article>
 
-            <article class="intro-card reveal">
-              <span class="intro-kicker">
-                <span class="lang-zh">Our Mission</span>
-                <span class="lang-en">Our Mission</span>
-              </span>
+            <article class="intro-card mission-card reveal">
               <h2>
                 <span class="lang-zh">我们的使命</span>
                 <span class="lang-en">Our Mission</span>
               </h2>
-              <p class="lang-zh">本机构的使命是促进文化的复兴与制度的转型。</p>
+              <p class="lang-zh mission-lead">
+                易经文明研究院致力于促进文化的复兴和制度的转型。
+              </p>
+              <p class="lang-zh">
+                研究院以《周易》思想传统为基础，通过与世界文明中的哲学、宗教、法律和政治传统展开对话，探索人类文明的思想根基，为文化复兴与良好制度的发展作出贡献。
+              </p>
+              <p class="lang-en mission-lead">
+                The I Ching Civilization Institute is dedicated to promoting
+                cultural renewal and institutional transformation.
+              </p>
               <p class="lang-en">
-                Its mission is to advance cultural renewal and institutional
-                transformation.
+                Drawing on the intellectual heritage of the <cite>I Ching</cite>
+                and engaging in dialogue with the philosophical, religious, legal, and
+                political traditions of world civilizations, the Institute
+                seeks to explore the foundations of human civilization and
+                contribute to the renewal of culture and the development of
+                sound institutions.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section programs-section" id="publications">
+      <section class="section section-light section-break" id="events">
         <div class="container">
-          <div class="section-head section-head-center reveal">
-            <div class="section-tag">
-              <span class="lang-zh">最新出版</span>
-              <span class="lang-en">New Publications</span>
-            </div>
-            <h2 class="section-title">
-              <span class="lang-zh">最新出版</span>
-              <span class="lang-en">New Publications</span>
-            </h2>
-            <p class="section-copy">
-              <span class="lang-zh"
-                >首页以出版矩阵方式展示最新期刊、专书、工作论文与译介成果，布局参照机构型出版站的栏目首页。</span
-              >
-              <span class="lang-en"
-                >The homepage presents recent journals, books, working papers,
-                and translation projects in a publication matrix modeled on
-                editorial institutional sites.</span
-              >
-            </p>
-          </div>
-
-          <div class="program-grid">
-            <article class="program-card reveal">
-              <div class="program-visual">
-                <div class="program-logo-text">
-                  KUN
-                  <small>Article PDF</small>
-                </div>
-              </div>
-              <div class="program-body">
-                <h3>
-                  <span class="lang-zh">坤卦</span>
-                  <span class="lang-en">Kun Hexagram</span>
-                </h3>
-                <p class="lang-zh">论文 PDF。</p>
-                <p class="lang-en">Article PDF.</p>
-                <a
-                  class="program-link"
-                  href="publications/kun-hexagram.pdf"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <span class="lang-zh">阅读论文</span>
-                  <span class="lang-en">Read PDF</span>
-                </a>
-              </div>
-            </article>
-
-            <article class="program-card reveal">
-              <div class="program-visual">
-                <div class="program-logo-text">
-                  KAN &amp; LI
-                  <small>Article PDF</small>
-                </div>
-              </div>
-              <div class="program-body">
-                <h3>
-                  <span class="lang-zh">坎离两卦</span>
-                  <span class="lang-en">Kan and Li Hexagrams</span>
-                </h3>
-                <p class="lang-zh">论文 PDF。</p>
-                <p class="lang-en">Article PDF.</p>
-                <a
-                  class="program-link"
-                  href="publications/kan-and-li-hexagrams.pdf"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <span class="lang-zh">阅读论文</span>
-                  <span class="lang-en">Read PDF</span>
-                </a>
-              </div>
-            </article>
-
-            <article class="program-card reveal">
-              <div class="program-visual">
-                <div class="program-logo-text">
-                  SUN &amp; YI
-                  <small>Article PDF</small>
-                </div>
-              </div>
-              <div class="program-body">
-                <h3>
-                  <span class="lang-zh">损益</span>
-                  <span class="lang-en">Sun and Yi</span>
-                </h3>
-                <p class="lang-zh">论文 PDF。</p>
-                <p class="lang-en">Article PDF.</p>
-                <a
-                  class="program-link"
-                  href="publications/sun-and-yi-new.pdf"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <span class="lang-zh">阅读论文</span>
-                  <span class="lang-en">Read PDF</span>
-                </a>
-              </div>
-            </article>
-
-            <article class="program-card reveal">
-              <div class="program-visual">
-                <div class="program-logo-text">
-                  TAI & PI
-                  <small>Article PDF</small>
-                </div>
-              </div>
-              <div class="program-body">
-                <h3>
-                  <span class="lang-zh">泰否</span>
-                  <span class="lang-en">Tai and Pi</span>
-                </h3>
-                <p class="lang-zh">论文 PDF。</p>
-                <p class="lang-en">Article PDF.</p>
-                <a
-                  class="program-link"
-                  href="publications/tai-and-pi-new.pdf"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <span class="lang-zh">阅读论文</span>
-                  <span class="lang-en">Read PDF</span>
-                </a>
-              </div>
-            </article>
-
-            <article class="program-card reveal">
-              <div class="program-visual">
-                <div class="program-emblem" aria-hidden="true">
-                  <span class="broken"></span>
-                  <span></span>
-                  <span class="broken"></span>
-                  <span></span>
-                  <span class="broken"></span>
-                  <span></span>
-                </div>
-              </div>
-              <div class="program-body">
-                <h3>
-                  <span class="lang-zh">周易天义（部分）</span>
-                  <span class="lang-en"
-                    >Heavenly Principles of the I Ching (Excerpt)</span
-                  >
-                </h3>
-                <p class="lang-zh">专著节选 PDF。</p>
-                <p class="lang-en">
-                  Excerpt PDF from the monograph Heavenly Principles of the I
-                  Ching.
-                </p>
-                <a
-                  class="program-link"
-                  href="publications/zhouyi-tianyi-excerpt.pdf"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <span class="lang-zh">阅读专著</span>
-                  <span class="lang-en">Read PDF</span>
-                </a>
-              </div>
-            </article>
-
-            <article class="program-card reveal">
-              <div class="program-visual">
-                <div class="program-logo-text">
-                  CULTURAL VENUES
-                  <small>Book Excerpt</small>
-                </div>
-              </div>
-              <div class="program-body">
-                <h3>
-                  <span class="lang-zh">文化场所管理的比较法研究（部分）</span>
-                  <span class="lang-en"
-                    >A Comparative Law Study of Cultural Venue Management
-                    (Excerpt)</span
-                  >
-                </h3>
-                <p class="lang-zh">专著节选 PDF。</p>
-                <p class="lang-en">
-                  Excerpt PDF from a comparative-law study of cultural venue
-                  management.
-                </p>
-                <a
-                  class="program-link"
-                  href="publications/cultural-venue-law-excerpt.pdf"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <span class="lang-zh">阅读专著</span>
-                  <span class="lang-en">Read PDF</span>
-                </a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-light" id="events">
-        <div class="container">
-          <div class="section-head section-head-center reveal">
-            <div class="section-tag">
-              <span class="lang-zh">即将举行</span>
-              <span class="lang-en">Upcoming Events</span>
-            </div>
-            <h2 class="section-title">
-              <span class="lang-zh">近期活动</span>
-              <span class="lang-en">Upcoming Events</span>
-            </h2>
-            <p class="section-copy">
-              <span class="lang-zh"
-                >2026 年 5
-                月将举办连续三场学术讲座，围绕《周易》文本形成、身心结构与文明秩序展开系统讨论。</span
-              >
-              <span class="lang-en"
-                >In June 2026, the Institute will host a three-part seminar
-                series on textual formation, psycho-structural interpretation,
-                and civilizational order in the I Ching.</span
-              >
-            </p>
-          </div>
-
-          <div class="event-ledger reveal">
-            <div class="event-month-bar">
-              <div class="event-month-label">
-                <span class="lang-zh">2026年6月</span>
-                <span class="lang-en">June 2026</span>
-              </div>
-              <div class="event-month-rule" aria-hidden="true"></div>
-            </div>
-
-            <div class="event-rows">
-              <article class="event-row">
-                <div class="event-date-block">
-                  <span class="event-date-month">JUN</span>
-                  <span class="event-date-day">10</span>
-                  <span class="event-date-year">2026</span>
-                </div>
-                <div class="event-body-new">
-                  <time datetime="2026-06-10T15:00"
-                    ><span class="lang-zh"
-                      >6月10日（周三）15:00–16:00 ｜ 丁四新（清华大学）</span
-                    ><span class="lang-en"
-                      >June 10 (Wed), 15:00–16:00 | Ding Sixin (Tsinghua
-                      University)</span
-                    ></time
-                  >
-                  <h3>
-                    <span class="lang-zh"
-                      >出土文献视野下的《周易》文本形成与结构演变</span
-                    >
-                    <span class="lang-en"
-                      >The Formation and Structural Evolution of the I Ching in
-                      Light of Excavated Texts</span
-                    >
-                  </h3>
-                  <p class="lang-zh">
-                    从战国简帛与汉代出土文献出发，重新审视《周易》文本的形成机制与结构演变过程。
-                  </p>
-                  <p class="lang-en">
-                    A re-examination of the formation of the I Ching through
-                    Warring States and Han excavated manuscripts, with emphasis
-                    on textual layering and structural development.
-                  </p>
-                  <a class="event-link" href="lectures.html">
-                    <span class="lang-zh">查看讲座详情</span>
-                    <span class="lang-en">View Lecture Details</span>
-                  </a>
-                </div>
-              </article>
-
-              <article class="event-row">
-                <div class="event-date-block">
-                  <span class="event-date-month">JUN</span>
-                  <span class="event-date-day">17</span>
-                  <span class="event-date-year">2026</span>
-                </div>
-                <div class="event-body-new">
-                  <time datetime="2026-06-17T15:00"
-                    ><span class="lang-zh"
-                      >6月17日（周三）15:00–16:00 ｜ 张文智（山东大学）</span
-                    ><span class="lang-en"
-                      >June 17 (Wed), 15:00–16:00 | Zhang Wenzhi (Shandong
-                      University)</span
-                    ></time
-                  >
-                  <h3>
-                    <span class="lang-zh"
-                      >从《黄帝内经》到荣格心理学：《周易》的身心结构与跨文化解释</span
-                    >
-                    <span class="lang-en"
-                      >From the Huangdi Neijing to Jungian Psychology: The
-                      Psycho-Structural Interpretation of the I Ching</span
-                    >
-                  </h3>
-                  <p class="lang-zh">
-                    结合《黄帝内经》的系统思维与荣格分析心理学，讨论《周易》如何进入身心结构分析与跨文化解释框架。
-                  </p>
-                  <p class="lang-en">
-                    An exploration of the I Ching through the system-oriented
-                    worldview of the Huangdi Neijing and Jungian analytical
-                    psychology.
-                  </p>
-                  <a class="event-link" href="lectures.html">
-                    <span class="lang-zh">查看讲座详情</span>
-                    <span class="lang-en">View Lecture Details</span>
-                  </a>
-                </div>
-              </article>
-
-              <article class="event-row">
-                <div class="event-date-block">
-                  <span class="event-date-month">JUN</span>
-                  <span class="event-date-day">24</span>
-                  <span class="event-date-year">2026</span>
-                </div>
-                <div class="event-body-new">
-                  <time datetime="2026-06-24T15:00"
-                    ><span class="lang-zh"
-                      >6月24日（周三）15:00–16:00 ｜
-                      冯象（清华大学法学院）</span
-                    ><span class="lang-en"
-                      >June 24 (Wed), 15:00–16:00 | Feng Xiang (Tsinghua
-                      University Law School)</span
-                    ></time
-                  >
-                  <h3>
-                    <span class="lang-zh"
-                      >经典解释、法律思想与文明秩序：从《圣经》到《周易》的比较研究</span
-                    >
-                    <span class="lang-en"
-                      >Classical Interpretation, Legal Thought, and
-                      Civilizational Order: A Comparative Study from the Bible
-                      to the I Ching</span
-                    >
-                  </h3>
-                  <p class="lang-zh">
-                    比较《圣经》传统与《周易》解释体系在文明秩序建构中的不同路径，讨论经典文本如何参与法律与伦理秩序生成。
-                  </p>
-                  <p class="lang-en">
-                    A comparative study of biblical and I Ching interpretive
-                    traditions, focusing on their roles in legal, ethical, and
-                    civilizational order.
-                  </p>
-                  <a class="event-link" href="lectures.html">
-                    <span class="lang-zh">查看讲座详情</span>
-                    <span class="lang-en">View Lecture Details</span>
-                  </a>
-                </div>
-              </article>
+          <div class="latest-events">
+            <h2 class="section-tag"><span class="lang-zh">活动近讯</span><span class="lang-en">Event highlights</span></h2>
+            <div class="notice-grid">
+              <a class="event-notice" href="lectures.html#lecture-2027-04-15">
+                <span class="notice-type"><span class="lang-zh">讲座预告</span><span class="lang-en">Upcoming lecture</span></span>
+                <time datetime="2027-04-15"><span class="lang-zh">2027.04.15</span><span class="lang-en">2027.04.15</span></time>
+                <strong><span class="lang-zh">《周易》学与<span>中国传统经典研究</span></span><span class="lang-en">The Study of the I Ching and Traditional Chinese Classics</span></strong>
+                <span class="notice-meta"><span class="lang-zh">赖贵三教授 · 上海海洋大学</span><span class="lang-en">Professor Lai Guisan · Shanghai Ocean University</span></span>
+              </a>
+              <a class="event-notice" href="seminars.html#summer-2027">
+                <span class="notice-type"><span class="lang-zh">研修计划</span><span class="lang-en">Planned seminar</span></span>
+                <time datetime="2027"><span class="lang-zh">2027 年暑期</span><span class="lang-en">Summer 2027</span></time>
+                <strong><span class="lang-zh">《周易》哲理与<span>占筮</span>——<span>2027年暑期研修班</span></span><span class="lang-en">I Ching Philosophy and Divination — Summer Study Program 2027</span></strong>
+                <span class="notice-meta"><span class="lang-zh">张远和博士、张文智教授 · 具体安排另行公布</span><span class="lang-en">Dr. Zhang Yuanhe and Professor Zhang Wenzhi · Details to be announced</span></span>
+              </a>
+              <a class="event-notice" href="divination.html#student-sessions-2027">
+                <span class="notice-type"><span class="lang-zh">活动计划</span><span class="lang-en">Planned sessions</span></span>
+                <time datetime="2027"><span class="lang-zh">2027 年</span><span class="lang-en">2027</span></time>
+                <strong><span class="lang-zh">面向高校学生的《周易》<span>占筮</span>与<span>交流反思活动</span>——2027年</span><span class="lang-en">I Ching Divination and Reflective Dialogue for University Students — 2027</span></strong>
+                <span class="notice-meta"><span class="lang-zh">免费参加 · 具体时间另行公布</span><span class="lang-en">Free of charge · Dates to be announced</span></span>
+              </a>
+              <a class="event-notice" href="conferences.html#annual-forum-2026">
+                <span class="notice-type"><span class="lang-zh">论坛回顾</span><span class="lang-en">Forum report</span></span>
+                <time datetime="2026-10-28"><span class="lang-zh">2026.10.28</span><span class="lang-en">2026.10.28</span></time>
+                <strong><span class="lang-zh">2026年<span>《易经与文明》</span><span>年度论坛</span></span><span class="lang-en">2026 Annual Forum of the I Ching and Civilization</span></strong>
+                <span class="notice-meta"><span class="lang-zh">上海海洋大学 · 九场学术报告</span><span class="lang-en">Shanghai Ocean University · Nine presentations</span></span>
+              </a>
             </div>
           </div>
         </div>
@@ -2995,6 +1962,6 @@
         </div>
       </div>
     </footer>
-    <script src="site.js?v=20260418-4"></script>
+    <script src="site.js?v=20261220-3"></script>
   </body>
 </html>
