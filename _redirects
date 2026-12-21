@@ -1,13 +1,14 @@
 /index.html / 301
-/guanju /guanju/index.html 302
-/guanju/ /guanju/index.html 302
+/guanju https://www.ichingciv.net/ 302
+/guanju/ https://www.ichingciv.net/ 302
+/guanju/index.html https://www.ichingciv.net/ 302
 /main / 301
 /main/index.html / 301
 /main/books.html /books.html 301
 /main/conferences.html /conferences.html 301
 /main/guanju-society.html https://www.ichingciv.net/ 301
 /guanju-society.html https://www.ichingciv.net/ 301
-/main/journal.html https://ichingandcivilization.org/ 301
+/main/journal.html /journal 301
 /main/lectures.html /lectures.html 301
 /main/research-areas.html /research-areas.html 301
 /main/research-team.html /research-team.html 301
@@ -15,6 +16,7 @@
 /main/site.js /site.js 301
 /main/subpages.css /subpages.css 301
 /consult https://ichingciv.com/ 302
+/consult/en https://ichingciv.com/en/index.html 302
+/consult/zh https://ichingciv.com/zh/index.html 302
 /consulting https://ichingciv.com/ 302
 /consulting.html https://ichingciv.com/ 302
-/journal.html https://ichingandcivilization.org/ 302
