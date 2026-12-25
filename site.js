@@ -347,7 +347,11 @@
     });
 
     compact.addEventListener("change", () => setMenu(false));
-    window.addEventListener("pageshow", () => setMenu(false));
+    // Initialize before readers can interact, even if images are still loading.
+    setMenu(false);
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) setMenu(false);
+    });
     html.classList.add("nav-ready");
   }
 
