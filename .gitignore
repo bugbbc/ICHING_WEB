@@ -3,3 +3,10 @@
 .env
 .env.local
 *.log
+
+# Local caches and desktop metadata
+/.cache/
+/coverage/
+.DS_Store
+Thumbs.db
+Desktop.ini

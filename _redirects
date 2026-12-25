@@ -8,7 +8,7 @@
 /main/conferences.html /conferences.html 301
 /main/guanju-society.html https://www.ichingciv.net/ 301
 /guanju-society.html https://www.ichingciv.net/ 301
-/main/journal.html https://ichingandcivilization.org/ 301
+/main/journal.html /journal 301
 /main/lectures.html /lectures.html 301
 /main/research-areas.html /research-areas.html 301
 /main/research-team.html /research-team.html 301
@@ -20,4 +20,3 @@
 /consult/zh https://ichingciv.com/zh/index.html 302
 /consulting https://ichingciv.com/ 302
 /consulting.html https://ichingciv.com/ 302
-/journal.html https://ichingandcivilization.org/ 302

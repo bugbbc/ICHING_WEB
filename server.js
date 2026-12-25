@@ -28,8 +28,8 @@ const MIME_TYPES = {
 };
 
 const PAGES = new Set([
-  "/about", "/books", "/conferences", "/contact", "/lectures",
-  "/research-areas", "/research-team", "/student-associations",
+  "/about", "/books", "/conferences", "/contact", "/journal", "/lectures",
+  "/research-areas", "/research-team", "/student-associations", "/seminars", "/divination",
 ]);
 
 // Read the same exact-path rules as the static hosting configuration.
@@ -181,6 +181,14 @@ function buildMailMessage(record) {
     `Subject: ${sanitizeHeader(subject)}`,
     "Content-Type: text/plain; charset=UTF-8",
     "",
+    inquiryBody(record),
+    "",
+  ];
+  return lines.join("\n");
+}
+
+function inquiryBody(record) {
+  return [
     "New inquiry from the website",
     "",
     `Name: ${record.name}`,
@@ -196,9 +204,7 @@ function buildMailMessage(record) {
     "",
     "Message:",
     record.message,
-    "",
-  ];
-  return lines.join("\n");
+  ].join("\n");
 }
 
 function deliverMail(record) {
@@ -255,7 +261,7 @@ function readJsonBody(req) {
 function publicFile(pathname) {
   if (pathname === "/") return path.join(ROOT, "index.html");
   if (PAGES.has(pathname)) return path.join(ROOT, pathname.slice(1) + ".html");
-  if (["/site.js", "/subpages.css", "/d3.min.js"].includes(pathname) ||
+  if (["/site.js", "/subpages.css"].includes(pathname) ||
       /^\/images\/[\w-]+\.(?:png|jpe?g|webp|svg|ico)$/.test(pathname) ||
       /^\/publications\/[\w-]+\.pdf$/.test(pathname)) {
     return path.join(ROOT, pathname.slice(1));
@@ -320,17 +326,7 @@ function buildMailFallbackUrl(record) {
   const subject = encodeURIComponent(
     `[Website Inquiry] ${record.topicLabel} ${record.name}`,
   );
-  const body = encodeURIComponent(
-    [
-      `Name: ${record.name}`,
-      `Email: ${record.email}`,
-      `Organization: ${record.organization || "-"}`,
-      `Phone: ${record.phone || "-"}`,
-      `Topic: ${record.topicLabel}`,
-      "",
-      record.message,
-    ].join("\n"),
-  );
+  const body = encodeURIComponent(inquiryBody(record));
   return `mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
 }
 

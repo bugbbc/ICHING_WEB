@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>关于我们 | 易經文明</title>
+    <title>About Us | I CHING CIVILIZATION</title>
     <meta
       name="description"
       content="易经文明研究院是一家致力于《易经》与世界文明研究的国际性研究与教育机构。"
@@ -14,22 +14,17 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="subpages.css?v=20261217-13" />
+    <link rel="stylesheet" href="subpages.css?v=20261225-10" />
   </head>
   <body
     data-lang="en"
     data-title-zh="关于我们 | 易經文明"
     data-title-en="About Us | I CHING CIVILIZATION"
   >
+    <a class="skip-link" href="#main-content"><span class="lang-zh">跳至正文</span><span class="lang-en">Skip to main content</span></a>
     <header class="site-header">
-      <div class="topline">
-        <div class="container">
-          <span class="lang-zh">关于栏目 · 机构定位、研究视野与学术实践</span>
-          <span class="lang-en">About section · Institutional profile, intellectual scope, and academic practice</span>
-        </div>
-      </div>
       <div class="container nav-wrap">
-        <a class="brand" href="index.html" aria-label="Site Home">
+        <a class="brand" href="index.html">
           <span class="brand-mark" aria-hidden="true">
             <span></span>
             <span class="broken"></span>
@@ -38,6 +33,7 @@
           <span class="brand-copy">
             <span class="brand-title lang-zh">易經文明</span>
             <span class="brand-title lang-en">I CHING CIVILIZATION</span>
+            <span class="visually-hidden"><span class="lang-zh">网站首页</span><span class="lang-en">Site Home</span></span>
           </span>
         </a>
 
@@ -57,7 +53,6 @@
               <button class="nav-parent" type="button" data-nav-toggle aria-expanded="false">
                 <span class="lang-zh">研究</span>
                 <span class="lang-en">Research</span>
-                <span class="nav-caret" aria-hidden="true"></span>
               </button>
               <div class="nav-submenu">
                 <a href="research-areas.html">
@@ -75,17 +70,12 @@
               <button class="nav-parent" type="button" data-nav-toggle aria-expanded="false">
                 <span class="lang-zh">活动</span>
                 <span class="lang-en">Events</span>
-                <span class="nav-caret" aria-hidden="true"></span>
               </button>
               <div class="nav-submenu">
-                <a href="lectures.html">
-                  <span class="lang-zh">讲座</span>
-                  <span class="lang-en">Lectures</span>
-                </a>
-                <a href="conferences.html">
-                  <span class="lang-zh">会议</span>
-                  <span class="lang-en">Conferences</span>
-                </a>
+                <a href="lectures.html"><span class="lang-zh">讲座</span><span class="lang-en">Lectures</span></a>
+                <a href="conferences.html"><span class="lang-zh">会议</span><span class="lang-en">Conferences</span></a>
+                <a href="seminars.html"><span class="lang-zh">研修班</span><span class="lang-en">Seminars</span></a>
+                <a href="divination.html"><span class="lang-zh">占筮体验</span><span class="lang-en">Divination Experiences</span></a>
               </div>
             </div>
 
@@ -93,10 +83,9 @@
               <button class="nav-parent" type="button" data-nav-toggle aria-expanded="false">
                 <span class="lang-zh">出版</span>
                 <span class="lang-en">Publications</span>
-                <span class="nav-caret" aria-hidden="true"></span>
               </button>
               <div class="nav-submenu">
-                <a href="https://ichingandcivilization.org/">
+                <a href="journal.html">
                   <span class="lang-zh">期刊</span>
                   <span class="lang-en">Journal</span>
                 </a>
@@ -118,20 +107,22 @@
       </div>
     </header>
 
-    <main class="page-main">
+    <main class="page-main" id="main-content" tabindex="-1">
       <section class="page-hero about-hero">
         <div class="container">
-          <div class="breadcrumb">
-            <a href="index.html">Home</a>
-            <span>/</span>
-            <span class="lang-zh">关于</span>
-            <span class="lang-en">About</span>
+          <div class="hero-summary">
+            <div class="breadcrumb">
+              <a href="index.html">Home</a>
+              <span aria-hidden="true">/</span>
+              <span class="lang-zh">关于</span>
+              <span class="lang-en">About</span>
+            </div>
+            <h1 class="page-title">
+              <span class="lang-zh">关于我们</span>
+              <span class="lang-en">About Us</span>
+            </h1>
           </div>
-          <h1 class="page-title">
-            <span class="lang-zh">关于我们</span>
-            <span class="lang-en">About Us</span>
-          </h1>
-          <svg class="about-emblem" aria-hidden="true" viewBox="-120 -120 240 240" fill="none" stroke="currentColor">
+          <svg class="hero-art about-emblem" aria-hidden="true" viewBox="-120 -120 240 240" fill="none" stroke="currentColor">
             <g stroke-width=".7">
               <circle r="116"/>
               <circle r="109" stroke-dasharray="1 4.35" stroke-width="3"/>
@@ -165,12 +156,12 @@
               <span class="lang-en">I Ching Civilization Institute</span>
             </h2>
             <p class="about-lead lang-zh">易经文明研究院是一家致力于《易经》与世界文明研究的国际性研究与教育机构。</p>
-            <p class="about-lead lang-en">The I Ching Civilization Institute is an international research and educational organization dedicated to the study of the I Ching and world civilization.</p>
+            <p class="about-lead lang-en">The I Ching Civilization Institute is an international research and educational organization dedicated to the study of the I Ching and world civilizations.</p>
             <p class="lang-zh">研究院植根于《易经》（《周易》）的思想传统，致力于推动中国古典思想与其他文明的哲学、宗教、法律及政治传统之间的学术研究与对话。我们旨在探讨古典智慧对于当代社会、文化发展和制度转型的现实意义。</p>
             <p class="lang-en">Rooted in the intellectual tradition of the I Ching (Yijing), the Institute promotes scholarly research and dialogue between Chinese classical thought and the philosophical, religious, legal, and political traditions of other civilizations. We seek to explore the relevance of classical wisdom to contemporary society, cultural development, and institutional transformation.</p>
           </section>
 
-          <section class="about-work">
+          <section class="about-work section-break">
             <h2>
               <span class="lang-zh">我们的工作</span>
               <span class="lang-en">Our Work</span>
@@ -234,16 +225,6 @@
       </div>
     </main>
 
-    <footer class="footer">
-      <div class="container footer-grid">
-        <div class="footer-copy">
-          <div class="footer-title lang-zh">关于</div>
-          <div class="footer-title lang-en">About</div>
-          <p class="lang-zh">这里呈现研究院的定位、研究视野、方法立场与学术实践方式。</p>
-          <p class="lang-en">This page presents the Institute’s institutional profile, intellectual scope, methodological position, and academic practice.</p>
-        </div>
-      </div>
-    </footer>
-    <script src="site.js?v=20261217-13"></script>
+    <script src="site.js?v=20261225-1"></script>
   </body>
 </html>

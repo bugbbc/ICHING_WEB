@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="#e7c791" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="leaf" x2="1" y2=".35">
+      <stop stop-color="#23455e"/>
+      <stop offset=".8" stop-color="#1d394f"/>
+      <stop offset="1" stop-color="#142d43"/>
+    </linearGradient>
+    <radialGradient id="sphere" cx=".32" cy=".26" r=".8">
+      <stop stop-color="#375266"/>
+      <stop offset="1" stop-color="#142e45"/>
+    </radialGradient>
+    <path id="star" d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9" fill="#ffe2ae" stroke="none"/>
+    <g id="folio">
+      <path d="M200 246Q137 224 43 238l20-71 137 33" fill="#122c42" stroke-width="2"/>
+      <path d="M200 242Q150 218 50 232l18-72q76-15 132 33" fill="#2a4253" stroke-width="1.4"/>
+      <path d="M54 229Q148 213 200 242M59 225Q149 207 200 242" opacity=".72"/>
+      <path d="M200 242Q148 202 62 221l16-69q74-13 122 41" fill="#18344c" stroke-width="1.4"/>
+      <path d="M200 242Q151 197 76 214l14-73q70-8 110 52Z" fill="url(#leaf)" stroke-width="1.9"/>
+      <path d="M90 141q42-3 77 33M76 214q36-13 77-2" opacity=".35"/>
+      <path d="M94 195q48-4 88 22m-90-14q47-6 88 19" opacity=".72"/>
+    </g>
+  </defs>
+
+  <!-- The outer frame follows the other section illustrations. -->
+  <g opacity=".43">
+    <circle cx="200" cy="150" r="137"/>
+    <circle cx="200" cy="150" r="125" stroke-dasharray="1 6.14" stroke-width="3"/>
+    <circle cx="200" cy="150" r="111"/>
+    <path d="M9 150h382M200 1v298M43 59l314 182M43 241 357 59" stroke-width=".75"/>
+    <ellipse cx="200" cy="150" rx="191" ry="70" transform="rotate(-14 200 150)"/>
+  </g>
+  <use href="#star" x="200" y="13"/>
+  <use href="#star" x="350" y="63"/>
+  <use href="#star" x="72" y="103"/>
+  <use href="#star" x="120" y="55"/>
+  <g transform="rotate(16 200 114)">
+    <path d="M200 38v153M124 114h152" stroke-width="1.25"/>
+    <circle cx="200" cy="114" r="63" fill="url(#sphere)" stroke-width="2"/>
+    <g opacity=".86" stroke-width="1.1">
+      <ellipse cx="200" cy="114" rx="27" ry="63"/>
+      <ellipse cx="200" cy="114" rx="49" ry="63"/>
+      <path d="M200 51v126M137 114h126M142 89q58 15 116 0M156 69q44 14 88 0M142 139q58-15 116 0M156 159q44-14 88 0"/>
+    </g>
+    <circle cx="200" cy="51" r="3" fill="#f4d99e"/>
+  </g>
+  <g transform="rotate(-23 200 114)">
+    <path d="M137 99C67 116 105 144 200 144S333 116 263 99" stroke="#18364e" stroke-width="5"/>
+    <path d="M137 99C67 116 105 144 200 144S333 116 263 99" stroke="#ffdfa2" stroke-width="1.8"/>
+    <circle cx="283" cy="130" r="3.3" fill="#ffe2ae"/>
+  </g>
+  <use href="#folio"/>
+  <use href="#folio" transform="translate(400 0) scale(-1 1)"/>
+  <path d="M187 242q13 17 26 0" fill="#142c42" stroke-width="1.8"/>
+  <path d="M113 158q17 0 38 8m-39 0 15 2m9 2 14 4m-39 0q19 1 38 8" stroke-width="3"/>
+  <path d="M302 156q-43 0-79 31m80-23q-44 0-81 30m82-22q-45-1-83 30m85-22q-46-1-86 29m55-19q-29 5-55 24" opacity=".8"/>
+  <path d="M265 210q-6 8-3 18l3 29 10-9 11 7-5-32q-2-9 3-15Z" fill="#c09d60" stroke-width="1.3"/>
+  <path d="m269 229 2 16m4-17 2 15" stroke="#745127" opacity=".6"/>
+  <path d="M162 268h28m20 0h28" opacity=".72"/>
+  <path d="m200 264 5 4-5 4-5-4z" fill="#f1d29e"/>
+  <circle cx="200" cy="287" r="3" fill="#efd49d"/>
+</svg>

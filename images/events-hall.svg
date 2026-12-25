@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="#e7c791" stroke-linejoin="round">
+  <defs>
+    <path id="spark" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="#f0d5a4" stroke="none"/>
+    <g id="column" fill="#173149" stroke-width="1.6">
+      <path d="M-5 140h10v65H-5zM-9 205H9v6H-9zM-8 142H8v6H-8z"/>
+      <path d="M-14 131h28v5H9v5H-9v-5h-5z"/>
+    </g>
+    <g id="wing">
+      <path d="M103 154h52v46h-52zM108 159h42v36h-42zM129 159v36M108 177h42" stroke-width="1.4"/>
+      <path d="M115 159v36m7-36v36m14-36v36m7-36v36M108 168h42m-42 18h42" opacity=".6"/>
+      <use href="#column" x="99"/>
+      <use href="#column" x="158"/>
+      <path d="M200 74h-64q-35 34-87 24 20 24 53 25h98" fill="#173149" stroke-width="2"/>
+      <path d="M200 115h-87q-36 0-64-17M200 120h-93q-29-2-47-13" stroke-width="1.3"/>
+      <path d="M136 74q-24 31-58 35M141 74q-18 26-44 39M149 74q-12 22-36 41M157 74q-9 19-27 41M166 74q-7 17-20 41M176 74l-13 41M187 74l-7 41" opacity=".7"/>
+      <path d="M200 74h-68l-10-8 15 2h63M132 67l-7-11q13 10 19 12m-85 32-10-10 2 9" fill="#173149" stroke-width="1.8"/>
+    </g>
+  </defs>
+  <g opacity=".42">
+    <circle cx="200" cy="150" r="137"/>
+    <circle cx="200" cy="150" r="125" stroke-dasharray="1 6.14" stroke-width="3"/>
+    <circle cx="200" cy="150" r="111"/>
+    <path d="M10 150h380M200 1v298M43 59l314 182M43 241 357 59" stroke-width=".7"/>
+    <ellipse cx="200" cy="150" rx="190" ry="77" transform="rotate(12 200 150)"/>
+  </g>
+  <use href="#spark" x="200" y="13"/>
+  <use href="#spark" x="61" y="61"/>
+  <use href="#spark" x="339" y="239"/>
+  <g fill="#183249" stroke-width="1.8">
+    <path d="M90 132h220v79H90zM77 123h246v8H77z"/>
+    <path d="M78 211h244v10H78zM69 221h262v7H69z"/>
+    <path d="M153 211h94l25 32H128z"/>
+    <path d="M148 217h104m-109 6h114m-119 7h124m-129 6h134M161 211l-22 32m100-32 22 32" stroke-width="1.15"/>
+    <path d="M171 211v-56h58v56" />
+    <circle cx="200" cy="182" r="20" stroke-width="1.1"/>
+  </g>
+  <use href="#wing"/>
+  <use href="#wing" transform="translate(400 0) scale(-1 1)"/>
+  <path d="M187 175h26m-26 7h10m6 0h10m-26 7h26" stroke-width="2.8"/>
+  <path d="M47 228h54m198 0h54M99 243h202" opacity=".55"/>
+  <path d="M181 122h38v20h-38z" fill="#19344a" stroke-width="1.5"/>
+  <path d="M188 132h24" stroke-width="2"/>
+  <g fill="#e7c791"><circle cx="63" cy="150" r="3"/><circle cx="337" cy="150" r="3"/><circle cx="200" cy="287" r="3"/></g>
+</svg>

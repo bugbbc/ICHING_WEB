@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="#e7c791" stroke-linejoin="round">
+  <defs>
+    <path id="spark" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="#f0d5a4" stroke="none"/>
+    <g id="microphone" stroke-width="1.9" stroke-linecap="round">
+      <path d="M119 132v-20c0-22 8-34 25-42"/>
+      <path d="M141 67l15-7c9-4 13 7 5 11l-15 7z" fill="#19334a"/>
+      <path d="M151 63l5 10" stroke-width="1.2"/>
+      <path d="M172 56q6 4 5 12m1-20q11 7 9 23" opacity=".75" stroke-width="1.5"/>
+    </g>
+    <g id="page" fill="#183149">
+      <path d="M200 129Q174 111 132 115l5-24q40-6 63 15z"/>
+      <path d="M200 129q-28-14-70-10l-4 5h65" stroke-width="1.3"/>
+      <path d="M147 98q25-1 43 9m-45-3q24-1 45 9" stroke-width="1" opacity=".65"/>
+    </g>
+  </defs>
+  <g opacity=".42">
+    <circle cx="200" cy="150" r="137"/>
+    <circle cx="200" cy="150" r="125" stroke-dasharray="1 6.14" stroke-width="3"/>
+    <circle cx="200" cy="150" r="111"/>
+    <path d="M10 150h380M200 1v298M43 59l314 182M43 241 357 59" stroke-width=".7"/>
+    <ellipse cx="200" cy="150" rx="188" ry="72" transform="rotate(-14 200 150)"/>
+  </g>
+  <use href="#spark" x="200" y="13"/>
+  <use href="#spark" x="344" y="88"/>
+  <use href="#spark" x="56" y="212"/>
+  <g stroke-width="1.9" fill="#173149">
+    <use href="#microphone"/>
+    <use href="#microphone" transform="translate(400 0) scale(-1 1)"/>
+    <use href="#page"/>
+    <use href="#page" transform="translate(400 0) scale(-1 1)"/>
+    <path d="M122 143h156l-17 91H139z"/>
+    <path d="M100 129h200v9H100zM109 138h182l-6 8H115z"/>
+    <path d="M134 234h132l6 8H128zM119 242h162v8H119z"/>
+    <path d="M133 146l15 88m119-88-15 88M143 146l13 79h88l13-79" stroke-width="1.2" opacity=".75"/>
+    <circle cx="200" cy="185" r="30" stroke-width="1.2"/>
+    <circle cx="200" cy="185" r="25" fill="#e7c791" fill-opacity=".07" stroke-width="1.1"/>
+  </g>
+  <path d="M183 175h34m-34 10h13m8 0h13m-34 10h34" stroke-width="3.5"/>
+  <path d="M91 250h218M164 258h72" opacity=".55"/>
+  <g fill="#e7c791"><circle cx="63" cy="150" r="3"/><circle cx="337" cy="150" r="3"/><circle cx="200" cy="287" r="3"/></g>
+</svg>

@@ -35,21 +35,20 @@ npm start  # Starts server on http://localhost:3000 (or $HOST:$PORT)
 - **Routing:** Custom HTTP server (no framework)
 - **Entry points:**
   - `GET /` → index.html
-  - `GET /consulting.html` → consulting.html
+  - `GET /consulting.html` → external consulting site (redirect)
   - `POST /api/inquiry` → form submission handler
   - Static file serving for `.css`, `.js`, `.png`, `.svg`, `.webp`, etc.
 - **Data storage:** `data/inquiries.ndjson` – line-delimited JSON log of submissions
 - **Email:** Sends via `sendmail` binary; validates email and message fields
 - **Error handling:** Custom `ValidationError` class for request validation
 
-### Frontend (index.html, consulting.html, site.js)
+### Frontend (index.html, subpages.css, site.js)
 
 - **DOM elements:**
   - `#lang-switch` – language toggle button
   - `#menu-toggle` / `#nav-panel` – mobile navigation
   - `.reveal` – elements with scroll-triggered animations
   - `.js-inquiry-form` – form submission handlers
-  - `.js-bagua` – I Ching bagua diagram interactive elements
 - **Event handling:** IIFE pattern encapsulates DOM interactions
 - **Localization:** `titleText` and `fieldPlaceholders` objects manage i18n strings
 
@@ -62,7 +61,7 @@ npm start  # Starts server on http://localhost:3000 (or $HOST:$PORT)
 - **JavaScript:** camelCase for variables/functions; UPPER_CASE for constants
 - **HTML:** Kebab-case for IDs and data attributes
 - **CSS:** CSS custom properties for design tokens; `:root` defines color palette
-  - `--ink`, `--paper`, `--surface`, `--accent`, `--olive` → maintain consistent theming
+  - `--ink`, `--paper`, `--surface`, `--accent` → maintain consistent theming
 - **Bilingual content:** Store both zh/en versions; toggle via `body.dataset.lang`
 
 ### File Organization
@@ -70,7 +69,7 @@ npm start  # Starts server on http://localhost:3000 (or $HOST:$PORT)
 ```
 iching_web/
 ├── index.html          # Main homepage
-├── consulting.html     # Consulting/collaboration page
+├── subpages.css       # Shared layout and component styles
 ├── site.js             # Shared frontend logic
 ├── server.js           # Backend server
 ├── package.json        # Dependencies metadata
@@ -82,7 +81,7 @@ iching_web/
 
 1. Create `.html` file following existing structure
 2. Include same Google Fonts and CSS custom properties
-3. Reference `/site.js` for shared DOM utilities
+3. Reference `site.js` for shared DOM utilities
 4. Add i18n strings to `site.js` if new forms/labels needed
 5. Update server.js routing if new endpoints required
 
@@ -98,8 +97,8 @@ iching_web/
 
 ### Update Color Scheme
 
-- Edit `:root` CSS variables in the `<style>` block
-- Colors: `--ink`, `--paper`, `--surface`, `--accent`, `--olive` cascade throughout
+- Edit `:root` CSS variables in `subpages.css`
+- Colors: `--ink`, `--paper`, `--surface`, `--accent` cascade throughout
 
 ### Deploy
 
@@ -132,4 +131,4 @@ iching_web/
 - See [package.json](package.json) for full dependency list
 - Form validation logic in [server.js](server.js) (~line 40–100)
 - DOM utilities and i18n strings in [site.js](site.js)
-- Design tokens in [index.html](index.html#L20–L30) `:root` CSS
+- Design tokens in [subpages.css](subpages.css) `:root` CSS
