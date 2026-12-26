@@ -544,6 +544,15 @@ main {
     rgb(222 221 211 / 44%) calc(100% - var(--blend)), transparent);
 }
 
+.copyright {
+  padding-block: clamp(1.15rem, 2.5 * var(--page-vw), 1.75rem);
+  border-top: 1px solid rgb(33 60 81 / 23%);
+  font: 600 clamp(1rem, 1.4 * var(--page-vw), 1.1rem)/1.5 var(--font-serif);
+  font-variant-numeric: lining-nums;
+  text-align: center;
+  text-wrap: balance;
+}
+
 /* Echo the three strokes of the site mark only between major sections. */
 .section-break {
   position: relative;

@@ -59,12 +59,15 @@ test("the navigation starts each page and only the homepage footer contains cont
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "";
     assert.doesNotMatch(html, /class="topline"/, slug);
     assert.match(html, /<header class="site-header">\s*<div class="container nav-wrap">/, slug);
-    assert.doesNotMatch(footer, /<nav\b|©|2026/, slug);
+    assert.equal((html.match(/<footer\b/g) || []).length, 1, slug);
+    assert.doesNotMatch(footer, /<nav\b|2026/, slug);
+    assert.equal((html.match(/©/g) || []).length, 2, slug);
+    assert.match(footer, /<p class="container copyright">\s*<span class="lang-zh">©2027 易经文明研究院<\/span>\s*<span class="lang-en">©2027 I Ching Civilization Institute<\/span>\s*<\/p>\s*<\/footer>$/, slug);
     if (slug === "index") {
       assert.deepEqual(Array.from(footer.matchAll(/<a\b[^>]*href="([^"]+)"/g), m => m[1]),
         ["https://ichingciv.org", "mailto:ichingciv@gmail.com"]);
     } else {
-      assert.doesNotMatch(html, /<footer\b/, slug);
+      assert.doesNotMatch(footer, /<a\b|<address\b|contact-city/, slug);
     }
     assert.doesNotMatch(panel + footer, /社群|Community|咨询|CONSULT|js-consult-link|ichingciv\.(net|com)|student-associations\.html/i, slug);
     assert.equal((panel.match(/data-nav-toggle/g) || []).length, 3, slug);
@@ -224,11 +227,11 @@ test("both cards place their bilingual introductions between the institution nam
     ["en", "The I Ching Civilization Institute is the principal institution dedicated to research, academic activities, publications, and international cooperation on the I Ching and world civilizations."],
   ]);
   assert.deepEqual(intro(shanghai), [
-    ["zh", "上海基地是研究院设于上海的学术中心，主要开展和支持研究项目、学术讲座、专题研讨、学术交流及教育活动。"],
-    ["en", "The Shanghai Base serves as the Institute's academic center in Shanghai, supporting research programs, academic lectures, seminars, scholarly exchanges, and educational activities."],
+    ["zh", "易学与世界文明研究中心是研究院设于上海的学术基地，主要开展和支持研究项目、学术讲座、专题研讨、学术交流及教育活动。"],
+    ["en", "The Center for I Ching and World Civilizations is the Institute's academic base in Shanghai. It organizes and supports research projects, academic lectures, seminars, scholarly exchanges, and educational activities."],
   ]);
-  assert.deepEqual(page.match(/上海基地|Shanghai Base/g), ["上海基地", "Shanghai Base"]);
-  assert.match(shanghai, /中国上海市浦东新区沪城环路999号/);
+  assert.doesNotMatch(page, /上海基地|Shanghai Base/);
+  assert.match(shanghai, /<dd>\s*上海市浦东新区沪城环路999号\s+999 Hucheng Ring Road/);
   assert.match(shanghai, /999 Hucheng Ring Road, Pudong, Shanghai, China\s*<\/dd>/);
   assert.equal(institute.match(/<dd>/g).length, 2);
   assert.equal(shanghai.match(/<dd>/g).length, 2);
@@ -245,7 +248,7 @@ test("Hong Kong links to the website and Shanghai links to the mailbox", async (
   assert.match(sh, /地址[\s\S]*Address[\s\S]*电子邮箱[\s\S]*Email[\s\S]*href="mailto:ichingciv@gmail\.com">ichingciv@gmail\.com<\/a>/);
 });
 
-test("the bilingual institute introduction appears once in the Hong Kong card and once at the end of the homepage", () => {
+test("the bilingual institute introduction appears once in the Hong Kong card and once just above the homepage copyright", () => {
   for (const slug of pages) {
     const html = fs.readFileSync(path.join(root, slug + ".html"), "utf8");
     const text = html.replace(/<[^>]*>/g, "").replaceAll("&#160;", " ");
@@ -255,7 +258,7 @@ test("the bilingual institute introduction appears once in the Hong Kong card an
     assert.equal((text.match(/The I Ching Civilization Institute is the principal institution dedicated to research, academic activities, publications, and international cooperation on the I Ching and world civilizations\./g) || []).length, expected, slug);
     if (slug === "index") {
       const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)[1];
-      const note = footer.match(/<p class="container institute-note">([\s\S]*?)<\/p>\s*$/);
+      const note = footer.match(/<p class="container institute-note">([\s\S]*?)<\/p>\s*<p class="container copyright">/);
       assert.ok(note && note.index > footer.lastIndexOf("</section>"));
       assert.match(note[1], /class="lang-zh">易经文明研究院是致力于/);
       assert.match(note[1], /class="lang-en">The I Ching Civilization Institute is the principal institution/);
@@ -287,6 +290,11 @@ test("the lecture and homepage notices identify the speaker’s university separ
   const preview = lectures.match(/<a class="event-notice" href="#lecture-2027-04-15">([\s\S]*?)<\/a>/)[1];
   const byline = home.match(/<span class="notice-meta">.*赖贵三教授.*<\/span>/)[0];
   assert.ok(preview.includes(byline));
+  for (const [html, count] of [[home, 1], [lectures, 2]]) {
+    const text = html.replace(/<[^>]*>/g, "");
+    assert.equal((text.match(/《周易》与中国传统经典研究/g) || []).length, count);
+    assert.equal((text.match(/中国传统经典研究/g) || []).length, count);
+  }
   assert.match(preview, /2027年4月15日.*April 15, 2027[\s\S]*The Study of the I Ching and Traditional Chinese Classics/);
   assert.match(byline, /赖贵三教授 · 台湾师范大学.*Professor Lai Kueisan · National Taiwan Normal University/);
   const facts = lectures.split('id="lecture-2027-04-15"')[1].split("</dl>")[0];
