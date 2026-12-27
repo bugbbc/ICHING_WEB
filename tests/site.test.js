@@ -223,7 +223,7 @@ test("both cards place their bilingual introductions between the institution nam
   const intro = card => [...card.split("</h2>")[1].split("<dl")[0]
     .matchAll(/<p class="lang-(zh|en)">([^<]+)<\/p>/g)].map(m => m.slice(1));
   assert.deepEqual(intro(institute), [
-    ["zh", "研究院是致力于《周易》与世界文明研究、学术活动、出版事业及国际合作的主要机构。"],
+    ["zh", "易经文明研究院是致力于《周易》与世界文明研究、学术活动、出版事业及国际合作的主要机构。"],
     ["en", "The Institute is the principal institution dedicated to research, academic activities, publications, and international cooperation on the I Ching and world civilizations."],
   ]);
   assert.deepEqual(intro(shanghai), [
@@ -232,7 +232,7 @@ test("both cards place their bilingual introductions between the institution nam
   ]);
   assert.doesNotMatch(page, /上海基地|Shanghai Base/);
   assert.match(shanghai, /<dd>\s*上海市浦东新区沪城环路999号\s+999 Hucheng Ring Road/);
-  assert.match(shanghai, /999 Hucheng Ring Road, Pudong, Shanghai, China\s*<\/dd>/);
+  assert.match(shanghai, /999 Hucheng Ring Road, Pudong, Shanghai\s*<\/dd>/);
   assert.equal(institute.match(/<dd>/g).length, 2);
   assert.equal(shanghai.match(/<dd>/g).length, 2);
   const skyline = await get("/images/contact-cities.svg", { method: "HEAD" });
@@ -254,8 +254,8 @@ test("the bilingual institute introduction appears only on the contact page", ()
     const text = html.replace(/<[^>]*>/g, "").replaceAll("&#160;", " ");
     assert.doesNotMatch(text, /中[国國]香港/, slug);
     const expected = slug === "contact" ? 1 : 0;
-    assert.doesNotMatch(text, /易经文明研究院是致力于|The I Ching Civilization Institute is the principal institution/, slug);
-    assert.equal((text.match(/研究院是致力于《周易》与世界文明研究、学术活动、出版事业及国际合作的主要机构。/g) || []).length, expected, slug);
+    assert.doesNotMatch(text, /(?<!易经文明)研究院是致力于|The I Ching Civilization Institute is the principal institution/, slug);
+    assert.equal((text.match(/易经文明研究院是致力于《周易》与世界文明研究、学术活动、出版事业及国际合作的主要机构。/g) || []).length, expected, slug);
     assert.equal((text.match(/The Institute is the principal institution dedicated to research, academic activities, publications, and international cooperation on the I Ching and world civilizations\./g) || []).length, expected, slug);
   }
 });
@@ -497,6 +497,18 @@ test("each bilingual upcoming event links to its chapter, and every local jump r
     }
     assert.ok(html.includes('href="#' + id + '"'), slug);
   }
+});
+
+test("both notices and the upcoming seminar heading use the same bilingual title without the date", () => {
+  const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const seminars = fs.readFileSync(path.join(root, "seminars.html"), "utf8");
+  const title = '<span class="lang-zh">《周易》哲理与占筮研修班</span><span class="lang-en">Study Program on I Ching Philosophy and Divination</span>';
+  for (const page of [home, seminars]) {
+    const notice = page.split('#summer-2027">')[1].split("</a>")[0];
+    assert.ok(notice.includes("<strong>" + title + "</strong>"));
+    assert.match(notice, /<time datetime="2027">.*2027\s*年暑期.*Summer 2027.*<\/time>/);
+  }
+  assert.ok(seminars.split('id="summer-2027"')[1].includes("<h3>" + title + "</h3>"));
 });
 
 test("bilingual event headings and disclosure titles omit outline numbering", () => {
