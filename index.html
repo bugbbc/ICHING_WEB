@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;600;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="subpages.css?v=20261227-1" />
+    <link rel="stylesheet" href="subpages.css?v=20261227-2" />
     <style>
       #top,
       .footer {
@@ -104,20 +104,12 @@
         padding: 1.45rem 1.5rem;
       }
 
-      .intro-kicker {
-        display: inline-flex;
-        color: #865e28;
-        font-size: 0.8rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
       .intro-card h2 {
-        margin: 0.65rem 0 0;
+        margin: 0;
         color: var(--ink);
         font-family: var(--font-serif);
         font-size: clamp(2rem, 3.2 * var(--page-vw), 3.1rem);
-        line-height: 0.95;
+        line-height: 1.15;
       }
 
       .intro-card p {
@@ -125,12 +117,7 @@
         font-size: 1.02rem;
       }
 
-      .mission-card h2 {
-        margin-top: 0;
-        line-height: 1.15;
-      }
-
-      .mission-card h2::before {
+      .intro-card h2::before {
         content: "";
         display: block;
         width: 3rem;
@@ -167,33 +154,10 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         padding-block: clamp(1.75rem, 3 * var(--page-vw), 2.5rem);
-        border-bottom: var(--office-rule);
       }
 
       .footer.section-break {
         --rule: rgb(33 60 81 / 29%);
-      }
-
-      .institute-note {
-        padding-block: clamp(1.5rem, 3 * var(--page-vw), 2.25rem);
-        color: var(--ink-soft);
-        font-size: clamp(1rem, 1.45 * var(--page-vw), 1.15rem);
-        line-height: 1.8;
-        text-align: center;
-        text-wrap: balance;
-      }
-
-      .institute-note > .lang-en {
-        display: block;
-        max-width: 88ch;
-        margin-inline: auto;
-      }
-
-      @media (max-width: 40em) {
-        .institute-note {
-          text-align: start;
-          text-wrap: pretty;
-        }
       }
 
       .home-offices .contact-city {
@@ -426,10 +390,6 @@
 
           <div class="intro-stack">
             <article class="intro-card reveal">
-              <span class="intro-kicker">
-                <span class="lang-zh">Who We Are</span>
-                <span class="lang-en">Who We Are</span>
-              </span>
               <h2>
                 <span class="lang-zh">我们是谁</span>
                 <span class="lang-en">Who We Are</span>
@@ -506,7 +466,7 @@
                   <span class="notice-type"><span class="lang-zh">活动计划</span><span class="lang-en">Planned sessions</span></span>
                   <time datetime="2027"><span class="lang-zh">2027 年秋季</span><span class="lang-en">Autumn 2027</span></time>
                 </span>
-                <strong><span class="lang-zh">面向高校学生的《周易》<span>占筮</span>与<span>交流反思活动</span>——2027年</span><span class="lang-en">I Ching Divination and Reflective Dialogue for University Students — 2027</span></strong>
+                <strong><span class="lang-zh">面向高校学生的《周易》<span>占筮</span>与<span>交流反思活动</span></span><span class="lang-en">I Ching Divination and Reflective Dialogue for University Students</span></strong>
                 <span class="notice-meta"><span class="lang-zh">免费参加 · 具体时间另行公布</span><span class="lang-en">Free of charge · Dates to be announced</span></span>
               </a>
             </div>
@@ -561,10 +521,6 @@
           </address>
         </section>
       </div>
-      <p class="container institute-note">
-        <span class="lang-zh">易经文明研究院是致力于《周易》与<span class="contact-unit">世界文明研究、</span><span class="contact-unit">学术活动、</span><span class="contact-unit">出版事业</span>及<span class="contact-unit">国际合作的主要机构。</span></span>
-        <span class="lang-en">The I Ching Civilization Institute is the principal institution dedicated to research, academic activities, publications, and international cooperation on the I&#160;Ching and world civilizations.</span>
-      </p>
       <p class="container copyright">
         <span class="lang-zh">©2027 易经文明研究院</span>
         <span class="lang-en">©2027 I Ching Civilization Institute</span>

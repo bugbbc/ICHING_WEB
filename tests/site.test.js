@@ -223,8 +223,8 @@ test("both cards place their bilingual introductions between the institution nam
   const intro = card => [...card.split("</h2>")[1].split("<dl")[0]
     .matchAll(/<p class="lang-(zh|en)">([^<]+)<\/p>/g)].map(m => m.slice(1));
   assert.deepEqual(intro(institute), [
-    ["zh", "易经文明研究院是致力于《周易》与世界文明研究、学术活动、出版事业及国际合作的主要机构。"],
-    ["en", "The I Ching Civilization Institute is the principal institution dedicated to research, academic activities, publications, and international cooperation on the I Ching and world civilizations."],
+    ["zh", "研究院是致力于《周易》与世界文明研究、学术活动、出版事业及国际合作的主要机构。"],
+    ["en", "The Institute is the principal institution dedicated to research, academic activities, publications, and international cooperation on the I Ching and world civilizations."],
   ]);
   assert.deepEqual(intro(shanghai), [
     ["zh", "易学与世界文明研究中心是研究院设于上海的学术基地，主要开展和支持研究项目、学术讲座、专题研讨、学术交流及教育活动。"],
@@ -248,21 +248,15 @@ test("Hong Kong links to the website and Shanghai links to the mailbox", async (
   assert.match(sh, /地址[\s\S]*Address[\s\S]*电子邮箱[\s\S]*Email[\s\S]*href="mailto:ichingciv@gmail\.com">ichingciv@gmail\.com<\/a>/);
 });
 
-test("the bilingual institute introduction appears once in the Hong Kong card and once just above the homepage copyright", () => {
+test("the bilingual institute introduction appears only on the contact page", () => {
   for (const slug of pages) {
     const html = fs.readFileSync(path.join(root, slug + ".html"), "utf8");
     const text = html.replace(/<[^>]*>/g, "").replaceAll("&#160;", " ");
     assert.doesNotMatch(text, /中[国國]香港/, slug);
-    const expected = ["index", "contact"].includes(slug) ? 1 : 0;
-    assert.equal((text.match(/易经文明研究院是致力于《周易》与世界文明研究、学术活动、出版事业及国际合作的主要机构。/g) || []).length, expected, slug);
-    assert.equal((text.match(/The I Ching Civilization Institute is the principal institution dedicated to research, academic activities, publications, and international cooperation on the I Ching and world civilizations\./g) || []).length, expected, slug);
-    if (slug === "index") {
-      const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)[1];
-      const note = footer.match(/<p class="container institute-note">([\s\S]*?)<\/p>\s*<p class="container copyright">/);
-      assert.ok(note && note.index > footer.lastIndexOf("</section>"));
-      assert.match(note[1], /class="lang-zh">易经文明研究院是致力于/);
-      assert.match(note[1], /class="lang-en">The I Ching Civilization Institute is the principal institution/);
-    }
+    const expected = slug === "contact" ? 1 : 0;
+    assert.doesNotMatch(text, /易经文明研究院是致力于|The I Ching Civilization Institute is the principal institution/, slug);
+    assert.equal((text.match(/研究院是致力于《周易》与世界文明研究、学术活动、出版事业及国际合作的主要机构。/g) || []).length, expected, slug);
+    assert.equal((text.match(/The Institute is the principal institution dedicated to research, academic activities, publications, and international cooperation on the I Ching and world civilizations\./g) || []).length, expected, slug);
   }
 });
 
@@ -274,6 +268,7 @@ test("the homepage footer matches both offices in both languages", async () => {
   const offices = [...footer.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g)];
   const contacts = [...page.matchAll(/<section class="contact-panel\b[^"]*"[^>]*>([\s\S]*?)<\/section>/g)];
   assert.equal(offices.length, 2);
+  assert.match(footer, /<\/section>\s*<\/div>\s*<p class="container copyright">/);
   for (const [i, [, office]] of offices.entries()) {
     const card = contacts[i][1];
     const header = card.split("</h2>")[0];
@@ -616,6 +611,36 @@ test("past activities and upcoming plans keep their chapter targets in reading o
 test("the lectures page excludes the retired June lecture series", () => {
   const html = fs.readFileSync(path.join(root, "lectures.html"), "utf8");
   assert.doesNotMatch(html, /六月系列|三场学术讲座系列|June 2026 series|june-2026/);
+});
+
+test("the two homepage introductions share one heading style without a repeated label", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const cards = [...html.matchAll(/<article class="intro-card[^"]*">\s*<h2>([\s\S]*?)<\/h2>/g)];
+  assert.deepEqual(cards.map(m => m[1].replace(/<[^>]*>/g, "").trim().split(/\s*\n\s*/)),
+    [["我们是谁", "Who We Are"], ["我们的使命", "Our Mission"]]);
+  assert.match(html, /\.intro-card h2::before\s*{/);
+  assert.doesNotMatch(html, /intro-kicker/);
+});
+
+test("student session titles omit the year while the dates keep it", () => {
+  for (const [slug, count] of [["index", 1], ["divination", 2]]) {
+    const html = fs.readFileSync(path.join(root, slug + ".html"), "utf8");
+    const titles = [...html.matchAll(/<(strong|h3)>(.*?)<\/\1>/g)]
+      .map(m => m[2].replace(/<span>([^<]*)<\/span>/g, "$1"))
+      .filter(text => text.includes("Reflective Dialogue for University Students"));
+    assert.equal(titles.length, count, slug);
+    for (const title of titles) {
+      assert.match(title, />面向高校学生的《周易》占筮与交流反思活动<\/span>/);
+      assert.match(title, />I Ching Divination and Reflective Dialogue for University Students<\/span>/);
+    }
+    assert.match(html, /<time datetime="2027">.*2027\s*年秋季.*Autumn 2027.*<\/time>/, slug);
+    if (slug === "divination") {
+      const summary = html.match(/<summary>(.*?)<\/summary>/)[1];
+      assert.match(summary, />面向高校学生的《周易》占筮与心理反思活动<\/span>/);
+      assert.match(summary, />I Ching Divination and Psychological Reflection for University Students<\/span>/);
+      assert.match(summary, /<small>.*2026年5月.*May 2026.*<\/small>/);
+    }
+  }
 });
 
 test("home lists only upcoming events in both languages", () => {

@@ -3703,12 +3703,12 @@ html:has(.cover-viewer[open]) {
   }
 
   .work-heading svg, .field-mark svg, .contact-row svg, .detail-list li::before,
-  .chapter-index::after, .contact-city::before, .mission-card h2::before,
+  .chapter-index::after, .contact-city::before, .intro-card h2::before,
   .about-mission {
     transition: transform 250ms var(--ease-out), color 180ms ease, border-color 250ms ease;
   }
 
-  .mission-card h2::before, .contact-city::before, .chapter-index::after {
+  .intro-card h2::before, .contact-city::before, .chapter-index::after {
     transform-origin: left;
   }
 
@@ -3745,7 +3745,7 @@ html:has(.cover-viewer[open]) {
       transform: scale(1.25);
     }
 
-    .mission-card:hover h2::before, .contact-panel:hover .contact-city::before,
+    .intro-card:hover h2::before, .contact-panel:hover .contact-city::before,
     .chapter-heading:hover .chapter-index::after {
       transform: scaleX(1.3);
     }
