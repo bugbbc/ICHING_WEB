@@ -130,6 +130,7 @@ function navigation(t, compact = false) {
     group.querySelector = selector => selector === ".nav-submenu" ? group.submenu : group.button;
   }
   const panel = element();
+  const menuToggle = element();
   panel.querySelector = selector => selector === ".nav-group.open"
     ? groups.find(group => group.classList.contains("open")) : null;
   const window = Object.assign(new EventTarget(), {
@@ -138,13 +139,15 @@ function navigation(t, compact = false) {
   });
   const document = Object.assign(new EventTarget(), {
     body: { dataset: {} }, documentElement: element(), links: [],
-    getElementById: id => ({ "nav-panel": panel, "menu-toggle": element() })[id],
+    getElementById: id => ({ "nav-panel": panel, "menu-toggle": menuToggle })[id],
     querySelector: () => null,
     querySelectorAll: selector => selector === ".nav-group" ? groups : [],
   });
   vm.runInNewContext(script, { window, document, URLSearchParams, setTimeout, clearTimeout });
-  window.dispatchEvent(new Event("pageshow"));
   return {
+    toggle: () => menuToggle.dispatchEvent(new Event("click")),
+    isOpen: () => panel.classList.contains("open"),
+    pageShow: persisted => window.dispatchEvent(Object.assign(new Event("pageshow"), { persisted })),
     enter: (i, pointerType = "mouse") => groups[i].dispatchEvent(Object.assign(new Event("pointerenter"), { pointerType })),
     leave: i => groups[i].dispatchEvent(Object.assign(new Event("pointerleave"), { pointerType: "mouse" })),
     click: i => groups[i].button.dispatchEvent(new Event("click")),
@@ -158,6 +161,18 @@ function navigation(t, compact = false) {
     },
   };
 }
+
+test("mobile menu stays open through first load and resets on history restore", t => {
+  const nav = navigation(t, true);
+  nav.toggle();
+  nav.click(1);
+  nav.pageShow(false);
+  assert.equal(nav.isOpen(), true);
+  nav.check(1);
+  nav.pageShow(true);
+  assert.equal(nav.isOpen(), false);
+  nav.check(null);
+});
 
 test("a quick pass or Escape before hover activation leaves no pending dropdown", t => {
   const nav = navigation(t);
