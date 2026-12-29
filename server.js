@@ -261,7 +261,7 @@ function readJsonBody(req) {
 function publicFile(pathname) {
   if (pathname === "/") return path.join(ROOT, "index.html");
   if (PAGES.has(pathname)) return path.join(ROOT, pathname.slice(1) + ".html");
-  if (["/site.js", "/subpages.css", "/d3.min.js"].includes(pathname) ||
+  if (["/site.js", "/subpages.css"].includes(pathname) ||
       /^\/images\/[\w-]+\.(?:png|jpe?g|webp|svg|ico)$/.test(pathname) ||
       /^\/publications\/[\w-]+\.pdf$/.test(pathname)) {
     return path.join(ROOT, pathname.slice(1));
